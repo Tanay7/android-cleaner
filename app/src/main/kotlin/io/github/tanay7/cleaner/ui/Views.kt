@@ -119,7 +119,8 @@ class Grid(c: Context, private val cell: Int, private val rowGap: Int) : ViewGro
         for (i in 0 until childCount) {
             val v = getChildAt(i)
             if (v.visibility == GONE) continue
-            v.measure(getChildMeasureSpec(cellSpec, 0, v.layoutParams.width), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+            // Each child's own height (a swatch is 38 dp with nothing inside it): an empty view measured without one is 0 high.
+            v.measure(getChildMeasureSpec(cellSpec, 0, v.layoutParams.width), getChildMeasureSpec(MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED), 0, v.layoutParams.height))
             if (shown % cols == 0 && shown > 0) {
                 height += rowHeight + rowGap
                 rowHeight = 0

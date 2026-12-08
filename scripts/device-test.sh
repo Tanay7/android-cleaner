@@ -151,6 +151,11 @@ tap '^Theme and colours$' && sleep 2 && shot 7-theme-and-colours
 seek '^Walnut$' && sleep 2 && shot 7-walnut-picked
 adb shell input keyevent KEYCODE_BACK && sleep 2
 python3 "$HERE/ui.py" '^Walnut · Teal$' >/dev/null && ok "Walnut picked, Teal kept" || fail "picking Walnut didn't keep the Teal accent"
+# Another accent, far down the 52: its swatch has to be there to be tapped.
+tap '^Theme and colours$' && sleep 2
+seek '^Cerulean accent$' && sleep 2 && shot 7-cerulean-picked
+adb shell input keyevent KEYCODE_BACK && sleep 2
+python3 "$HERE/ui.py" '^Walnut · Cerulean$' >/dev/null && ok "an accent picked from the 52" || fail "tapping the Cerulean accent didn't pick it"
 shot 7-settings-walnut
 adb shell input keyevent KEYCODE_BACK && sleep 1
 tap '^Home$' && sleep 1 && shot 8-home-walnut

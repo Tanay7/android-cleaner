@@ -246,15 +246,29 @@ class ScreensTest {
         val scroll = find(c.get().window.decorView) { it is android.widget.ScrollView } as android.widget.ScrollView
         scroll.scrollTo(0, scroll.getChildAt(0).height)
         shot(c.get(), "11-appearance-accents")
-        // Every background and every accent is offered.
+        // Every background and every accent is offered, each with a size of its own and a place of its own on screen
+        // (a swatch measured without its height was 0 high: only the selected one, with its check mark, showed).
         val root = c.get().window.decorView
-        assertEquals(Look.NAMES.size, Look.NAMES.count { n -> find(root) { it.contentDescription == "$n background" && it.isClickable } != null })
-        assertEquals(Look.ACCENT_NAMES.size, Look.ACCENT_NAMES.count { n -> find(root) { it.contentDescription == "$n accent" && it.isClickable } != null })
+        for ((names, kind) in listOf(Look.NAMES to "background", Look.ACCENT_NAMES to "accent")) {
+            val views = names.map { n -> find(root) { it.contentDescription == "$n $kind" && it.isClickable } }
+            assertTrue("every $kind is offered", views.all { it != null })
+            for ((i, v) in views.withIndex()) assertTrue("${names[i]} $kind: ${v!!.width}x${v.height}", v.width >= Kit.dp(c.get(), 36) && v.height >= Kit.dp(c.get(), 36))
+            val places = views.map { v -> IntArray(2).also { v!!.getLocationInWindow(it) }.toList() }
+            assertEquals("no $kind on top of another", names.size, places.toSet().size)
+        }
         // Another background keeps your accent; its own is a tap away.
         find(root) { it.contentDescription == "Mint background" && it.isClickable }!!.performClick()
         settle()
         assertEquals(17, Prefs(ctx).look)
         assertEquals(Look.TEAL, Prefs(ctx).accent)
+        // Any of the 52 accents.
+        val again = Robolectric.buildActivity(AppearanceActivity::class.java).setup()
+        shot(again.get(), "10-appearance-mint")
+        find(again.get().window.decorView) { it.contentDescription == "Cerulean accent" && it.isClickable }!!.performClick()
+        settle()
+        assertEquals(Look.ACCENT_NAMES.indexOf("Cerulean"), Prefs(ctx).accent)
+        assertEquals(17, Prefs(ctx).look)
+        Prefs(ctx).accent = Look.TEAL
         val a = main(17)
         shot(a, "12-home-mint")
     }
