@@ -166,10 +166,15 @@ class Scanner(
         val age = if (mtime > 0) now - mtime else 0L
         val ext = nameLower.substringAfterLast('.', "")
         fun item(note: String = "") = Item(path, size, mtime, Item.FILE, note)
-        appJunk?.match(rel, relLower)?.let { add(Cat.APP_JUNK, item(it.label)); return }
-        if (relLower in ANALYTICS_FILES) { add(Cat.APP_JUNK, item("Tracking ID file")); return }
+        val temp = isTemp(nameLower, ext, relLower)
+        // A temporary file changed in the last day may still be being written (a download in progress): nothing takes it,
+        // whatever an app junk rule says (SD Maid SE's database lists every Download/*.crdownload, of any age).
+        if (temp && age <= DAY) return
         // Android/media holds apps' media (WhatsApp's, Telegram's): only thumbnails are taken from there (as SD Maid SE).
         val appMedia = relLower.startsWith("android/")
+        // An old partial download is a temporary file, not an app's cache.
+        if (!temp || appMedia) appJunk?.match(rel, relLower)?.let { add(Cat.APP_JUNK, item(it.label)); return }
+        if (relLower in ANALYTICS_FILES) { add(Cat.APP_JUNK, item("Tracking ID file")); return }
         when {
             "/.thumbnails/" in "/$relLower" || nameLower.startsWith(".thumbdata") -> add(Cat.THUMBS, item())
             appMedia -> {}
@@ -181,7 +186,7 @@ class Scanner(
             relLower.startsWith("lost.dir/") -> add(Cat.LOST, item())
             nameLower in OS_JUNK_NAMES || (nameLower.startsWith("._") && size <= 4096) ||
                 OS_JUNK_DIRS.any { "/$it/" in "/$relLower" } || TRASH_DIR.containsMatchIn("/$relLower") -> add(Cat.COMPUTER, item())
-            isTemp(nameLower, ext, relLower) && age > DAY -> add(Cat.TEMP, item())
+            temp -> add(Cat.TEMP, item())
             LOG_NAME.matches(nameLower) && USER_FOLDERS.none { relLower.startsWith(it) } && LOG_KEEP.none { it in "/$relLower" } -> add(Cat.LOGS, item())
             // Installers kept in a backup or recovery folder were put there on purpose (SD Maid SE).
             ext in APK_EXT -> if (APK_KEEP.none { "/$it/" in "/$relLower" }) apks += item()

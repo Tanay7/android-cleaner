@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
 
 class ScannerTest {
     private fun scan(t: TestTree, installed: Set<String> = setOf("com.installed.app"), exclusions: List<String> = emptyList(),
@@ -48,6 +49,17 @@ class ScannerTest {
         assertEquals(total, s.dirs[t.root]!!.total)
         assertEquals(5000L, s.dirs[t.path("Big")]!!.total)
         assertEquals(total, s.bytes)
+    }
+
+    @Test
+    fun downloadsInProgressStay() = TestTree().use { t ->
+        // SD Maid SE's app junk database lists every Download/*.crdownload: one changed today may still be downloading.
+        t.file("Download/old.zip.crdownload", 50, daysAgo = 3)
+        t.file("Download/now.zip.crdownload", 50)
+        val junk = File("src/main/assets/appjunk.tsv").bufferedReader().useLines { AppJunk.parse(it) }
+        val s = Scanner(listOf(t.volume()), Guard(listOf(t.root)), null, junk, emptySet(), { null }, Scanner.Options(now = t.now)).run()
+        assertEquals(setOf(t.path("Download/old.zip.crdownload")), s.paths(Cat.TEMP))
+        assertTrue(s.found.none { f -> f.items.any { it.path == t.path("Download/now.zip.crdownload") } })
     }
 
     @Test

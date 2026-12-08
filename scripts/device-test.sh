@@ -42,7 +42,7 @@ here() { adb shell "[ -e '/sdcard/$1' ]" </dev/null; }
 
 SAFE=('DCIM/.thumbnails/t1.jpg' 'Music/.DS_Store' 'Music/Thumbs.db' 'Download/movie.mp4.crdownload' '.tlocalcookieid')
 KEEP=('DCIM/Camera/IMG_20260101_120000.jpg' 'Documents/Lease.pdf' 'Documents/notes/app.log' 'com.removed.game/saves/slot1.dat'
-  'Download/Map of Lisbon.pdf' 'Pictures/Screenshots/Screenshot_1.png')
+  'Download/Map of Lisbon.pdf' 'Pictures/Screenshots/Screenshot_1.png' 'Download/in-progress.zip.crdownload')
 mk "${SAFE[0]}" 200
 mk "${SAFE[1]}" 6
 mk "${SAFE[2]}" 18
@@ -54,6 +54,7 @@ mk "${KEEP[2]}" 4
 mk "${KEEP[3]}" 4000
 mk "${KEEP[4]}" 1200 202401010000
 mk "${KEEP[5]}" 700
+mk "${KEEP[6]}" 300  # a download still being written: changed just now
 mk 'Documents/Tax return.pdf' 500
 adb shell "mkdir -p /sdcard/Download && cp '/sdcard/Documents/Tax return.pdf' '/sdcard/Download/Tax return.pdf'"
 adb shell "mkdir -p '/sdcard/Old phone backup/2019'"
