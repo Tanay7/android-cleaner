@@ -201,8 +201,8 @@ class ScanService : Service() {
 
     companion object {
         private const val CHANNEL = "pc_scan"
-        // In File Explorer: notification numbers of its own. The other built-in apps' services share the process, and the
-        // same number would replace (and, when one finishes, remove) another's notification.
+        // Notification numbers of its own: a host app's other notifications in the same process never replace these (or
+        // remove them when they end).
         private const val NOTIFY_PROGRESS = 9201
         private const val NOTIFY_DONE = 9202
         private const val ACTION_CANCEL = "io.github.tanay7.photocleaner.CANCEL"

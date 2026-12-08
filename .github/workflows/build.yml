@@ -28,7 +28,9 @@ jobs:
       - name: Test report (failures in full)
         if: failure()
         run: |
-          for f in app/build/test-results/testDebugUnitTest/*.xml; do grep -B2 -A25 "<failure" "$f" || true; done
+          for f in app/build/test-results/testDebugUnitTest/*.xml photocleaner/build/test-results/testDebugUnitTest/*.xml; do
+            [ -f "$f" ] && grep -B2 -A25 "<failure" "$f" || true
+          done
       - name: APK size
         run: ls -l app/build/outputs/apk/release/
       - uses: actions/upload-artifact@v4

@@ -5,8 +5,8 @@ A storage cleaner for Android 16 and 17 that is careful about what it deletes. I
 | From | What it brings |
 |---|---|
 | [SD Maid SE](https://github.com/Tanay7/sdmaid-se) | The junk knowledge: its database of folders for 3,000+ apps (to find **leftovers of removed apps**), its app junk rules (crash logs, ad and tracking caches, hidden caches) and its system cleaner filters (thumbnails, temporary files, logs, junk from computers, trash, LOST.DIR, empty folders and files) |
-| [Duplicate Finder](https://github.com/Tanay7/Android-Duplicate-finder) | **Identical files** of any kind, compared byte for byte, with the original kept in every group |
-| [File Explorer](https://github.com/Tanay7/Android-File-explorer) | **Storage by size**, folder by folder, the **largest files**, **chat media** (WhatsApp, Telegram, Viber), the **bin** with put back, telling Android's media index what was deleted, and **Photo Cleaner** (look-alike, blurry and dark photos, built in) |
+| [Photo Cleaner](https://github.com/Tanay7/Android-Duplicate-finder) | The whole app (version 1.1), built in as File Explorer has it: in the folders you choose, **identical copies** of photos and videos, **look-alike photos** (resized, saved again, turned, mirrored or cropped), **burst shots** and **blurry, dark and badly exposed photos**, to swipe through and choose which to keep |
+| [File Explorer](https://github.com/Tanay7/Android-File-explorer) | **Storage by size**, folder by folder, the **largest files**, **identical files** of any kind (same size, then a sample of the content, then a SHA-256 of all of it), **chat media** (WhatsApp, Telegram, Viber), the **bin** with put back, cleaning on a schedule (Storage Sense) and telling Android's media index what was deleted |
 | [Budget Tracker / Task Tracker](https://github.com/Tanay7/android-task-tracker) | The look: the **Kraft paper** background (the default) and Budget Tracker's other 57 backgrounds (classic, light and pastel, dark, high contrast) by the same numbers, its 52 accent colours, rounded outlined cards, the gradient hero card with its ring, and the pill navigation bar |
 
 The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the theme picker, to `docs/screenshots` (CI keeps them as the `screen-tests` artifact; the device test keeps real screenshots from Android 16 and 17 emulators).
@@ -26,7 +26,7 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 - **Apps**: apps sorted by size, cache size or how long ago you last used them. From there you can open an app's page in Settings, uninstall it, or ask Android to clear every app's cache at once.
 - **Bin**: your own files (duplicates, large files, old downloads, leftovers, chat media, other installers, anything you delete from Files) wait in a bin for a week before they go for good; a month, or off, in Settings. Junk that apps make again (caches, thumbnails, temporary files, logs) is deleted at once, since freeing that space is the point. Moving to the bin is a rename on the same volume, so it takes no time whatever the size. Every report has Undo, and the bin is listed in Junk, where each item says where it came from and can be put back (under a new name if something took its place).
 - **Clean automatically** (in Settings, off unless you turn it on): once a day or a week, while the battery isn't low, as File Explorer's Storage Sense does. It deletes only the safe kinds you have ticked, never one that waits for a look, and empties what has waited its days in the bin, with the same checks as cleaning by hand, on two threads so the phone stays responsive. Home and Settings say when it last ran and what it freed; there's no notification.
-- **Photo Cleaner**: swipe through look-alike, blurry and dark photos and choose which to keep.
+- **Photo Cleaner**: in the folders you choose, identical copies of photos and videos, look-alike photos, burst shots and blurry, dark and badly exposed photos. Each group suggests the copy to keep and ticks only sure duplicates; ticked files go to Android's trash, where they stay for 30 days, and Undo brings them back.
 - **Theme and colours** (in Settings): Budget Tracker's 58 backgrounds in its three groups and its 52 accent colours, with a preview. Kraft paper and Teal are the defaults, and "Like the phone" is Kraft paper by day and Walnut at night. Picking a background keeps your accent, and the accent it was made with is one tap away. Text in the accent is darkened (or lightened) just enough to read on every background, at 4.5:1 or better.
 
 ## How it keeps your files safe
@@ -40,7 +40,7 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 - **Duplicates never lose the file.** Copies are deleted only from groups where a copy you kept is still there, unchanged.
 - **It asks before deleting.** Every deletion first shows a dialog with the count, the size and whether they go to the bin or for good, and then a report: what was freed, what was moved to the bin, what was left alone and what couldn't be deleted.
 - **The bin never loses a file.** Each item's note (where it was, when, its size) is written before it moves; one that can't be moved stays where it was and is reported, and is never deleted for good instead. Galleries skip the bin (`.nomedia`).
-- **Android's media index is told.** After every clean the deleted paths go to Android's media scanner, as File Explorer and Photo Cleaner do, so no gallery shows a photo that isn't there any more.
+- **Android's media index is told.** After every clean the deleted paths go to Android's media scanner, as File Explorer does, so no gallery shows a photo that isn't there any more.
 
 ## Light and fast
 
@@ -58,7 +58,8 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 | Usage access (optional) | App sizes, caches and when you last used each app |
 | Ask to delete apps | Android's own uninstall dialog |
 | Run at startup | Only so an automatic cleanup you turned on stays scheduled after the phone restarts |
-| Photos and videos (Photo Cleaner only) | Asked for when you open Photo Cleaner |
+| Photos and videos (Photo Cleaner only) | Asked for when you tap Allow access in Photo Cleaner, to list and compare your photos and videos (with their original bytes, not copies with the place a photo was taken blanked out) |
+| Notifications (Photo Cleaner only) | Asked for once, before the first photo scan, to show its progress while the app is closed |
 
 ## Building
 
@@ -77,4 +78,4 @@ The APK is signed with a committed key, so new builds install over old ones. Tha
 Lean Cleaner is free software under the **GNU GPL v3** (see [LICENSE](LICENSE)), the same licence as SD Maid SE, whose rule data it includes.
 
 - Junk rules and the leftovers database: [SD Maid SE](https://github.com/d4rken-org/sdmaid-se) by darken, GPL-3.0.
-- Duplicate Finder, File Explorer (with Photo Cleaner) and the Kraft paper theme from Budget Tracker / Task Tracker are Tanay7's apps.
+- Photo Cleaner, File Explorer and the Kraft paper theme from Budget Tracker / Task Tracker are Tanay7's apps.

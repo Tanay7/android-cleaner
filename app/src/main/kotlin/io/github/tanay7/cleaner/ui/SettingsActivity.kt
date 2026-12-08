@@ -159,7 +159,7 @@ class SettingsActivity : Activity() {
             "Its databases of app folders (corpse finder) and app junk, and its system cleaner filters. © darken, GPL-3.0.", null) {
             web("https://github.com/d4rken-org/sdmaid-se")
         }
-        Kit.settingRow(c, about, R.drawable.ic_image, "Photo Cleaner ${Bridge.VERSION}", "From File Explorer: look-alike, blurry and dark photos.", null) {
+        Kit.settingRow(c, about, R.drawable.ic_image, "Photo Cleaner ${Bridge.VERSION}", "Copies of photos and videos, look-alike photos, bursts, and blurry or dark photos.", null) {
             startActivity(Bridge.open(c))
         }
         Kit.settingRow(c, about, R.drawable.ic_info, "License: GPL-3.0", "Free software: use, study, share and change it under the GNU GPL v3.", null) {

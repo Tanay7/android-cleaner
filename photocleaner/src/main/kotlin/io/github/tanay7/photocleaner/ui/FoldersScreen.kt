@@ -556,7 +556,8 @@ class FoldersScreen(act: MainActivity) : Screen(act) {
 
     private fun showAbout() {
         val version = try {
-            io.github.tanay7.photocleaner.Bridge.VERSION + " in File Explorer " + ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
+            io.github.tanay7.photocleaner.Bridge.VERSION + " in " + io.github.tanay7.photocleaner.Bridge.hostName(ctx) + " " +
+                ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
         } catch (_: Exception) {
             ""
         }

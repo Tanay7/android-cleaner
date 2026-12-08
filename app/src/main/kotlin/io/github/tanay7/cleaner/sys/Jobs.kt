@@ -343,7 +343,7 @@ object Jobs {
     }
 
     /**
-     * Tells Android's media index what went, as File Explorer and Photo Cleaner do after deleting, so galleries and
+     * Tells Android's media index what went, as File Explorer's Disk Cleanup does after deleting, so galleries and
      * players don't show what isn't there any more. Android mostly knows already; this makes sure.
      */
     private fun tellMediaIndex(ctx: Context, paths: List<String>) {

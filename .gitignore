@@ -10,3 +10,4 @@ __pycache__/
 screen-*.png
 monkey-*.txt
 logcat.txt
+docs/screenshots/

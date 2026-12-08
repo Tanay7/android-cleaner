@@ -15,7 +15,7 @@ object Bridge {
     /** Its settings: the folders to search, the options, the photos you chose to keep. */
     const val PREFS = "photo_cleaner"
 
-    /** A folder of its own in File Explorer's private storage. */
+    /** A folder of its own in the host app's private storage. */
     @JvmStatic
     fun dataDir(ctx: Context): File = File(ctx.filesDir, "photo_cleaner").apply { mkdirs() }
 
@@ -37,4 +37,8 @@ object Bridge {
     /** Its window. */
     @JvmStatic
     fun open(ctx: Context): Intent = Intent(ctx, MainActivity::class.java)
+
+    /** The host app's name, as Android's Settings list it ("Lean Cleaner"): Photo Cleaner has no entry of its own there. */
+    @JvmStatic
+    fun hostName(ctx: Context): String = runCatching { ctx.applicationInfo.loadLabel(ctx.packageManager).toString() }.getOrDefault("this app")
 }

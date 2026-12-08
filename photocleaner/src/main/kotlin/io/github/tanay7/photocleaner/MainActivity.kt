@@ -244,7 +244,7 @@ class MainActivity : Activity() {
         try {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
         } catch (_: Exception) {
-            toast("Open Settings, then Apps, then Photo Cleaner, to allow access")
+            toast("Open Settings, then Apps, then ${io.github.tanay7.photocleaner.Bridge.hostName(this)}, to allow access")
         }
     }
 

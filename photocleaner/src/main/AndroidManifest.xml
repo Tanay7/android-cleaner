@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Photo Cleaner inside File Explorer: its window and the service that runs a scan in the background. No launcher
-  icon: it's in Start, Run, Command Prompt and a folder's menu. Unlike the standalone app, this manifest doesn't strip
-  the internet permission, which File Explorer's Wi-Fi sharing needs; Photo Cleaner never connects. It needs a large
-  heap for big photo libraries: File Explorer's application asks for one.
+  Photo Cleaner inside Lean Cleaner: its window and the service that runs a scan in the background. No launcher icon:
+  it opens from Home and Settings. Unlike the standalone app, this manifest doesn't strip the internet permission: the
+  host app decides (Lean Cleaner's manifest removes it, and Photo Cleaner never connects). It needs a large heap for
+  big photo libraries: Lean Cleaner's application asks for one.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />

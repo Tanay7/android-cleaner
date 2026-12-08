@@ -1,11 +1,11 @@
 package io.github.tanay7.photocleaner
 
 /**
- * Photo Cleaner's log lines: to Android's log exactly as in the standalone app, and to File Explorer's log through [sink],
- * which File Explorer sets (not part of the standalone app).
+ * Photo Cleaner's log lines: to Android's log exactly as in the standalone app, and to a host app's own log through
+ * [sink], if it sets one (File Explorer does; Lean Cleaner keeps no log of its own, so it doesn't).
  */
 object Log {
-    /** Where File Explorer takes the lines: Android's priority (Log.DEBUG...), the tag, the text, what was thrown. */
+    /** Where a host app takes the lines: Android's priority (Log.DEBUG...), the tag, the text, what was thrown. */
     fun interface Sink {
         fun log(priority: Int, tag: String, msg: String, tr: Throwable?)
     }
