@@ -1,6 +1,7 @@
 package io.github.tanay7.cleaner.sys
 
 import android.content.Context
+import android.media.MediaScannerConnection
 import android.os.Handler
 import android.os.Looper
 import io.github.tanay7.cleaner.core.AppJunk
@@ -168,6 +169,7 @@ object Jobs {
             try {
                 report = Deleter(guard(app)).delete(items) { d, _ -> cleanDone = d }
                 gone = items.filter { Stat.of(it.path) == null }
+                tellMediaIndex(app, gone.map { it.path })
                 Prefs(app).freedTotal = Prefs(app).freedTotal + report.freed
                 lastReport = report
             } finally {
@@ -180,6 +182,15 @@ object Jobs {
                 }
             }
         }
+    }
+
+    /**
+     * Tells Android's media index what went, as File Explorer and Photo Cleaner do after deleting, so galleries and
+     * players don't show what isn't there any more. Android mostly knows already; this makes sure.
+     */
+    private fun tellMediaIndex(ctx: Context, paths: List<String>) {
+        if (paths.isEmpty()) return
+        runCatching { MediaScannerConnection.scanFile(ctx, paths.take(2000).toTypedArray(), null, null) }
     }
 
     /** Takes deleted files and folders out of the scan: out of the lists, and their sizes out of every folder above. */

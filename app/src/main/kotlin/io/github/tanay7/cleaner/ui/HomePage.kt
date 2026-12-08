@@ -294,6 +294,7 @@ class HomePage(a: MainActivity) : Page(a) {
             Cat.LOST -> R.drawable.ic_warning
             Cat.EMPTY_FILES -> R.drawable.ic_file
             Cat.OLD_DOWNLOADS -> R.drawable.ic_download
+            Cat.CHAT_MEDIA -> R.drawable.ic_chat
         }
     }
 }

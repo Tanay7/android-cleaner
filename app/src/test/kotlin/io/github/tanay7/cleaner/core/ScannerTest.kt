@@ -63,6 +63,25 @@ class ScannerTest {
     }
 
     @Test
+    fun chatMediaSaysWhoseAndWhat() = TestTree().use { t ->
+        t.file("Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Video/VID-1.mp4", 900)
+        t.file("Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/Sent/IMG-1.jpg", 80)
+        t.file("Android/media/com.whatsapp/WhatsApp/Media/.Statuses/s.jpg", 80)
+        t.file("Android/media/com.whatsapp/WhatsApp/Media/.nomedia", 0)
+        t.file("Android/media/com.whatsapp/WhatsApp/Databases/msgstore.db.crypt14", 500)
+        t.file("WhatsApp Business/Media/WhatsApp Business Voice Notes/PTT-1.opus", 50)
+        t.file("Android/media/org.telegram.messenger/Telegram/Telegram Documents/Report.pdf", 70)
+        val s = scan(t, installed = setOf("com.whatsapp", "org.telegram.messenger"))
+        val notes = s.of(Cat.CHAT_MEDIA)!!.items.associate { it.name to it.note }
+        assertEquals(mapOf(
+            "VID-1.mp4" to "WhatsApp · Videos", "IMG-1.jpg" to "WhatsApp · Images", "s.jpg" to "WhatsApp · Statuses",
+            "PTT-1.opus" to "WhatsApp Business · Voice notes", "Report.pdf" to "Telegram · Documents",
+        ), notes)
+        // Chat backups are never offered.
+        assertTrue(s.found.none { f -> f.items.any { it.name.startsWith("msgstore") } })
+    }
+
+    @Test
     fun leftoversOfRemovedAppsOnly() = TestTree().use { t ->
         t.file("com.removed.app/data.bin", 300)
         t.file("com.installed.app/data.bin", 300)

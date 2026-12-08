@@ -175,8 +175,10 @@ class Scanner(
         // An old partial download is a temporary file, not an app's cache.
         if (!temp || appMedia) appJunk?.match(rel, relLower)?.let { add(Cat.APP_JUNK, item(it.label)); return }
         if (relLower in ANALYTICS_FILES) { add(Cat.APP_JUNK, item("Tracking ID file")); return }
+        val chat = if (nameLower != ".nomedia") chat(relLower) else null
         when {
             "/.thumbnails/" in "/$relLower" || nameLower.startsWith(".thumbdata") -> add(Cat.THUMBS, item())
+            chat != null -> add(Cat.CHAT_MEDIA, item(chat))
             appMedia -> {}
             nameLower.startsWith(".trashed-") -> {
                 val until = nameLower.removePrefix(".trashed-").substringBefore('-').toLongOrNull()?.times(1000)
@@ -194,6 +196,25 @@ class Scanner(
             (relLower.startsWith("download/") || relLower.startsWith("downloads/")) && age > options.oldDownloadDays * DAY ->
                 add(Cat.OLD_DOWNLOADS, item("Last changed " + Fmt.age(mtime, now)))
         }
+    }
+
+    /** "WhatsApp · Videos" for a file a messenger saved (File Explorer's rules), or null. */
+    private fun chat(relLower: String): String? {
+        val (dir, app) = MESSENGERS.firstOrNull { relLower.startsWith(it.first) } ?: return null
+        val folder = relLower.substring(dir.length).substringBefore('/', "")
+        val kind = when {
+            folder.isEmpty() -> "Other"
+            folder == ".statuses" -> "Statuses"
+            "voice" in folder -> "Voice notes"
+            "image" in folder || "photo" in folder -> "Images"
+            "video" in folder -> "Videos"
+            "gif" in folder -> "GIFs"
+            "sticker" in folder -> "Stickers"
+            "document" in folder || "file" in folder -> "Documents"
+            "audio" in folder || "music" in folder -> "Audio"
+            else -> "Other"
+        }
+        return "$app · $kind"
     }
 
     private fun isTemp(nameLower: String, ext: String, relLower: String): Boolean {
@@ -303,6 +324,19 @@ class Scanner(
         private val OS_JUNK_DIRS = setOf("__macosx", ".spotlight-v100", ".spotlight", ".trashes", ".fseventsd", ".temporaryitems", ".documentrevisions-v100")
         /** Linux desktops' trash folders (SD Maid SE). */
         private val TRASH_DIR = Regex("""/\.trash(-\d+)?/""")
+        /** Where messengers keep the media they saved (in Android/media since Android 11, at the top before). */
+        private val MESSENGERS = listOf(
+            "android/media/com.whatsapp/whatsapp/media/" to "WhatsApp",
+            "android/media/com.whatsapp.w4b/whatsapp business/media/" to "WhatsApp Business",
+            "whatsapp/media/" to "WhatsApp",
+            "whatsapp business/media/" to "WhatsApp Business",
+            "android/media/org.telegram.messenger/telegram/" to "Telegram",
+            "android/media/org.telegram.messenger.web/telegram/" to "Telegram",
+            "android/media/org.thunderdog.challegram/" to "Telegram X",
+            "telegram/" to "Telegram",
+            "android/media/com.viber.voip/" to "Viber",
+            "viber/media/" to "Viber",
+        )
         private val PACKAGE = Regex("""^[a-zA-Z][a-zA-Z0-9_]*(\.[a-zA-Z0-9_]+)+$""")
         /** How app names start, for top-level folders (a folder "Holiday.2024" is yours, not an app's). */
         private val PACKAGE_STARTS = setOf("com", "org", "net", "io", "app", "de", "eu", "me", "co", "cn", "ru", "jp", "tv", "uk", "fr", "in", "info", "dev", "air")

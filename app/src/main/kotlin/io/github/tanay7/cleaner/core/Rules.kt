@@ -122,6 +122,7 @@ enum class Cat(val title: String, val about: String, val safe: Boolean) {
     OTHER_APKS("Other app installers", "Packages of apps that aren't installed, newer versions and bundles. Keep the ones you still want to install.", false),
     EMPTY_FILES("Empty files", "Files of zero bytes. A few apps use empty files as markers, so look at the list first.", false),
     OLD_DOWNLOADS("Old downloads", "Files in Download that haven't changed for a long time. Make sure you don't need them.", false),
+    CHAT_MEDIA("Chat media", "Photos, videos, voice notes, documents and statuses that WhatsApp, Telegram and other messengers saved. Deleting them removes the copies on this phone only, not from your chats.", false),
 }
 
 /** Something to delete. FILE: one file, only if unchanged since the scan; TREE: a folder and all in it; EMPTY: empty folders only. */
