@@ -29,7 +29,7 @@ class HomePage(a: MainActivity) : Page(a) {
     private lateinit var rest: LinearLayout
     private var built: Any? = null
     private var space = LongArray(2)
-    private var spaceAt = 0L
+    private var spaceAt = -1L
 
     override fun title() = "Lean Cleaner"
 
@@ -92,7 +92,7 @@ class HomePage(a: MainActivity) : Page(a) {
         view()
         // Asking Android how full it is costs a call to it: not more than once a second while a job ticks.
         val now = android.os.SystemClock.elapsedRealtime()
-        if (now - spaceAt > 1000) {
+        if (spaceAt < 0 || now - spaceAt > 1000) {
             space = Storage.space(a)
             spaceAt = now
         }
@@ -180,7 +180,7 @@ class HomePage(a: MainActivity) : Page(a) {
         card.setPadding(dp(14), dp(4), dp(14), dp(4))
         for ((i, f) in found.take(5).withIndex()) {
             if (i > 0) card.addView(Kit.divider(a))
-            val row = Kit.listRow(a, Kit.glyph(a, iconOf(f.cat), col(if (f.cat.safe) R.color.primary else R.color.warning), 36), f.cat.title,
+            val row = Kit.listRow(a, Kit.glyph(a, iconOf(f.cat), if (f.cat.safe) Look.ink(a) else col(R.color.warning), 36), f.cat.title,
                 "${Fmt.count(f.count, "item")} · ${if (f.cat.safe) "safe to clean" else "look first"}", Fmt.size(f.bytes))
             Kit.clickable(row) { a.show(MainActivity.TAB_JUNK); (a.pageOf(MainActivity.TAB_JUNK) as? JunkPage)?.focus(f.cat) }
             card.addView(row)
@@ -256,7 +256,7 @@ class HomePage(a: MainActivity) : Page(a) {
         for ((i, t) in tiles.withIndex()) {
             val card = Kit.card(a)
             card.minimumHeight = dp(132)
-            card.addView(Kit.glyph(a, t.icon, col(R.color.primary), 40))
+            card.addView(Kit.glyph(a, t.icon, Look.ink(a), 40))
             card.addView(Kit.single(Kit.bold(a, t.title, 16f)).apply { setPadding(0, dp(12), 0, dp(2)) })
             card.addView(Kit.lines(Kit.text(a, t.sub, 13f, R.color.text3), 3))
             card.setBackgroundResource(R.drawable.bg_row_single)

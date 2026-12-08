@@ -50,8 +50,8 @@ class MainActivity : Activity() {
     enum class Access { NONE, PARTIAL, FULL }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // The host app's look (Lean Cleaner: Kraft paper or Walnut), before any view or dialog is made.
-        Bridge.theme?.let { pick -> runCatching { pick(this) }.getOrNull()?.let { setTheme(it) } }
+        // The host app's look (Lean Cleaner's background and accent), before any view or dialog is made.
+        Bridge.look?.let { apply -> runCatching { apply(this) } }
         super.onCreate(savedInstanceState)
         ui = Ui(this)
         root = FrameLayout(this)

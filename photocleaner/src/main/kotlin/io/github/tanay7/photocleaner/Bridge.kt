@@ -30,9 +30,9 @@ object Bridge {
     @JvmStatic
     var colors: ((Context) -> HostColors?)? = null
 
-    /** Set by the host app: the theme for Photo Cleaner's window (dialogs and menus), or null for its own. */
+    /** Set by the host app: lays its look (background and accent) over Photo Cleaner's window, or null for its own. */
     @JvmStatic
-    var theme: ((Context) -> Int?)? = null
+    var look: ((android.app.Activity) -> Unit)? = null
 
     /** Its window. */
     @JvmStatic

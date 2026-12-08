@@ -128,7 +128,7 @@ class DupesPage(a: MainActivity) : Page(a) {
     }
 
     private fun intro(): View = Kit.card(a).apply {
-        addView(Kit.glyph(a, R.drawable.ic_copy, col(R.color.primary), 44))
+        addView(Kit.glyph(a, R.drawable.ic_copy, Look.ink(a), 44))
         addView(Kit.bold(a, "Find identical files", 18f).apply { setPadding(0, dp(12), 0, dp(4)) })
         addView(Kit.text(a, "Files of the same size are compared by samples, then by a SHA-256 of all their bytes, so only true copies are shown. " +
             "Hidden files, caches and protected folders are left out. In each group the original stays: the camera's or your own folders' oldest copy.", 14f, R.color.text2))
@@ -139,7 +139,7 @@ class DupesPage(a: MainActivity) : Page(a) {
 
     private fun summary(groups: Int, copies: Int, wasted: Long, seen: Int): View = Kit.card(a).apply {
         val row = Kit.row(a)
-        row.addView(Kit.stat(a, "in copies", Fmt.size(wasted), col(R.color.primary)), Kit.weight(1f))
+        row.addView(Kit.stat(a, "in copies", Fmt.size(wasted), Look.ink(a)), Kit.weight(1f))
         row.addView(Kit.stat(a, "copies", Fmt.number(copies.toLong()), col(R.color.text)), Kit.weight(1f))
         row.addView(Kit.stat(a, "groups", Fmt.number(groups.toLong()), col(R.color.text)), Kit.weight(1f))
         addView(row)
@@ -156,7 +156,7 @@ class DupesPage(a: MainActivity) : Page(a) {
             title = "${g.files.size} × ${first.name}",
             subtitle = if (allTicked) "Every copy is ticked: untick the one to keep" else "${Fmt.size(g.size)} each",
             value = Fmt.size(g.wasted),
-            icon = R.drawable.ic_copy, tint = col(if (allTicked) R.color.danger else R.color.primary),
+            icon = R.drawable.ic_copy, tint = if (allTicked) col(R.color.danger) else Look.ink(a),
             thumb = if (Thumbs.has(first.name)) first.path else null,
             place = Entry.TOP, strong = true,
         )

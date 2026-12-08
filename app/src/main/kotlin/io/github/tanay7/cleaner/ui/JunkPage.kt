@@ -174,7 +174,7 @@ class JunkPage(a: MainActivity) : Page(a) {
             title = f.cat.title,
             subtitle = "${Fmt.count(f.count, "item")} · ${if (f.cat.safe) "safe to clean" else "look first"}",
             value = Fmt.size(f.bytes),
-            icon = HomePage.iconOf(f.cat), tint = col(if (f.cat.safe) R.color.primary else R.color.warning),
+            icon = HomePage.iconOf(f.cat), tint = if (f.cat.safe) Look.ink(a) else col(R.color.warning),
             tick = tick, place = if (open) Entry.TOP else Entry.SINGLE, strong = true, expanded = open,
             onClick = {
                 if (!expanded.remove(f.cat)) expanded += f.cat

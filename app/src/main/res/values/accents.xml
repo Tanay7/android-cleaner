@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Budget Tracker's accent colours (Settings → Theme and colours), laid over a background. Teal is the default. -->
+    <style name="Accent" />
+    <style name="Accent.Blue">
+        <item name="cPrimary">#FF2F6BFF</item>
+        <item name="cPrimaryContainer">#382F6BFF</item>
+        <item name="cRipple">#292F6BFF</item>
+        <item name="cHeroStart">#FF2F6BFF</item>
+        <item name="cHeroEnd">#FF7B4DFF</item>
+    </style>
+    <style name="Accent.Indigo">
+        <item name="cPrimary">#FF4F46E5</item>
+        <item name="cPrimaryContainer">#384F46E5</item>
+        <item name="cRipple">#294F46E5</item>
+        <item name="cHeroStart">#FF4F46E5</item>
+        <item name="cHeroEnd">#FF7C3AED</item>
+    </style>
+    <style name="Accent.Violet">
+        <item name="cPrimary">#FF7C3AED</item>
+        <item name="cPrimaryContainer">#387C3AED</item>
+        <item name="cRipple">#297C3AED</item>
+        <item name="cHeroStart">#FF7C3AED</item>
+        <item name="cHeroEnd">#FFC026D3</item>
+    </style>
+    <style name="Accent.Purple">
+        <item name="cPrimary">#FF9333EA</item>
+        <item name="cPrimaryContainer">#389333EA</item>
+        <item name="cRipple">#299333EA</item>
+        <item name="cHeroStart">#FF9333EA</item>
+        <item name="cHeroEnd">#FFDB2777</item>
+    </style>
+    <style name="Accent.Pink">
+        <item name="cPrimary">#FFDB2777</item>
+        <item name="cPrimaryContainer">#38DB2777</item>
+        <item name="cRipple">#29DB2777</item>
+        <item name="cHeroStart">#FFDB2777</item>
+        <item name="cHeroEnd">#FFF97316</item>
+    </style>
+    <style name="Accent.Rose">
+        <item name="cPrimary">#FFE11D48</item>
+        <item name="cPrimaryContainer">#38E11D48</item>
+        <item name="cRipple">#29E11D48</item>
+        <item name="cHeroStart">#FFE11D48</item>
+        <item name="cHeroEnd">#FFF59E0B</item>
+    </style>
+    <style name="Accent.Red">
+        <item name="cPrimary">#FFDC2626</item>
+        <item name="cPrimaryContainer">#38DC2626</item>
+        <item name="cRipple">#29DC2626</item>
+        <item name="cHeroStart">#FFDC2626</item>
+        <item name="cHeroEnd">#FFEA580C</item>
+    </style>
+    <style name="Accent.Orange">
+        <item name="cPrimary">#FFEA580C</item>
+        <item name="cPrimaryContainer">#38EA580C</item>
+        <item name="cRipple">#29EA580C</item>
+        <item name="cHeroStart">#FFEA580C</item>
+        <item name="cHeroEnd">#FFD97706</item>
+    </style>
+    <style name="Accent.Amber">
+        <item name="cPrimary">#FFB45309</item>
+        <item name="cPrimaryContainer">#38B45309</item>
+        <item name="cRipple">#29B45309</item>
+        <item name="cHeroStart">#FFB45309</item>
+        <item name="cHeroEnd">#FFDC2626</item>
+    </style>
+    <style name="Accent.Gold">
+        <item name="cPrimary">#FFA16207</item>
+        <item name="cPrimaryContainer">#38A16207</item>
+        <item name="cRipple">#29A16207</item>
+        <item name="cHeroStart">#FFA16207</item>
+        <item name="cHeroEnd">#FF65A30D</item>
+    </style>
+    <style name="Accent.Lime">
+        <item name="cPrimary">#FF4D7C0F</item>
+        <item name="cPrimaryContainer">#384D7C0F</item>
+        <item name="cRipple">#294D7C0F</item>
+        <item name="cHeroStart">#FF4D7C0F</item>
+        <item name="cHeroEnd">#FF0D9488</item>
+    </style>
+    <style name="Accent.Green">
+        <item name="cPrimary">#FF16A34A</item>
+        <item name="cPrimaryContainer">#3816A34A</item>
+        <item name="cRipple">#2916A34A</item>
+        <item name="cHeroStart">#FF16A34A</item>
+        <item name="cHeroEnd">#FF0891B2</item>
+    </style>
+    <style name="Accent.Emerald">
+        <item name="cPrimary">#FF059669</item>
+        <item name="cPrimaryContainer">#38059669</item>
+        <item name="cRipple">#29059669</item>
+        <item name="cHeroStart">#FF059669</item>
+        <item name="cHeroEnd">#FF2563EB</item>
+    </style>
+    <style name="Accent.Teal">
+        <item name="cPrimary">#FF0D9488</item>
+        <item name="cPrimaryContainer">#380D9488</item>
+        <item name="cRipple">#290D9488</item>
+        <item name="cHeroStart">#FF0D9488</item>
+        <item name="cHeroEnd">#FF4F46E5</item>
+    </style>
+    <style name="Accent.Cyan">
+        <item name="cPrimary">#FF0891B2</item>
+        <item name="cPrimaryContainer">#380891B2</item>
+        <item name="cRipple">#290891B2</item>
+        <item name="cHeroStart">#FF0891B2</item>
+        <item name="cHeroEnd">#FF6366F1</item>
+    </style>
+    <style name="Accent.Sky">
+        <item name="cPrimary">#FF0284C7</item>
+        <item name="cPrimaryContainer">#380284C7</item>
+        <item name="cRipple">#290284C7</item>
+        <item name="cHeroStart">#FF0284C7</item>
+        <item name="cHeroEnd">#FF16A34A</item>
+    </style>
+    <style name="Accent.Ocean">
+        <item name="cPrimary">#FF1D4ED8</item>
+        <item name="cPrimaryContainer">#381D4ED8</item>
+        <item name="cRipple">#291D4ED8</item>
+        <item name="cHeroStart">#FF1D4ED8</item>
+        <item name="cHeroEnd">#FF0891B2</item>
+    </style>
+    <style name="Accent.Slate">
+        <item name="cPrimary">#FF475569</item>
+        <item name="cPrimaryContainer">#38475569</item>
+        <item name="cRipple">#29475569</item>
+        <item name="cHeroStart">#FF475569</item>
+        <item name="cHeroEnd">#FF1E293B</item>
+    </style>
+    <style name="Accent.Coffee">
+        <item name="cPrimary">#FF92400E</item>
+        <item name="cPrimaryContainer">#3892400E</item>
+        <item name="cRipple">#2992400E</item>
+        <item name="cHeroStart">#FF92400E</item>
+        <item name="cHeroEnd">#FF7C2D12</item>
+    </style>
+    <style name="Accent.Berry">
+        <item name="cPrimary">#FFBE185D</item>
+        <item name="cPrimaryContainer">#38BE185D</item>
+        <item name="cRipple">#29BE185D</item>
+        <item name="cHeroStart">#FFBE185D</item>
+        <item name="cHeroEnd">#FF7E22CE</item>
+    </style>
+    <!-- Colours for spending and income (Settings → Appearance) -->
+    <!-- Vintage accents (5.2), each readable as white button text and as text on the paper backgrounds. -->
+    <style name="Accent.Terracotta">
+        <item name="cPrimary">#FFA44C2E</item>
+        <item name="cPrimaryContainer">#38A44C2E</item>
+        <item name="cRipple">#29A44C2E</item>
+        <item name="cHeroStart">#FFA44C2E</item>
+        <item name="cHeroEnd">#FF7F3826</item>
+    </style>
+    <style name="Accent.Ochre">
+        <item name="cPrimary">#FFA0680C</item>
+        <item name="cPrimaryContainer">#38A0680C</item>
+        <item name="cRipple">#29A0680C</item>
+        <item name="cHeroStart">#FFA0680C</item>
+        <item name="cHeroEnd">#FF6B4A0C</item>
+    </style>
+    <style name="Accent.Sage">
+        <item name="cPrimary">#FF4C6D52</item>
+        <item name="cPrimaryContainer">#384C6D52</item>
+        <item name="cRipple">#294C6D52</item>
+        <item name="cHeroStart">#FF4C6D52</item>
+        <item name="cHeroEnd">#FF3A5641</item>
+    </style>
+    <style name="Accent.Peacock">
+        <item name="cPrimary">#FF2A6A6C</item>
+        <item name="cPrimaryContainer">#382A6A6C</item>
+        <item name="cRipple">#292A6A6C</item>
+        <item name="cHeroStart">#FF2A6A6C</item>
+        <item name="cHeroEnd">#FF1E4A5C</item>
+    </style>
+    <style name="Accent.Ink">
+        <item name="cPrimary">#FF2F4A6E</item>
+        <item name="cPrimaryContainer">#382F4A6E</item>
+        <item name="cRipple">#292F4A6E</item>
+        <item name="cHeroStart">#FF2F4A6E</item>
+        <item name="cHeroEnd">#FF1F2D47</item>
+    </style>
+    <!-- More accents (5.3): Rosewood for light backgrounds; Jade, Coral, Lagoon and Lilac also for dark ones. -->
+    <style name="Accent.Rosewood">
+        <item name="cPrimary">#FF9C3B54</item>
+        <item name="cPrimaryContainer">#389C3B54</item>
+        <item name="cRipple">#299C3B54</item>
+        <item name="cHeroStart">#FF9C3B54</item>
+        <item name="cHeroEnd">#FF6B2539</item>
+    </style>
+    <style name="Accent.Jade">
+        <item name="cPrimary">#FF2E7D62</item>
+        <item name="cPrimaryContainer">#382E7D62</item>
+        <item name="cRipple">#292E7D62</item>
+        <item name="cHeroStart">#FF2E7D62</item>
+        <item name="cHeroEnd">#FF1D5443</item>
+    </style>
+    <style name="Accent.Coral">
+        <item name="cPrimary">#FFB9503E</item>
+        <item name="cPrimaryContainer">#38B9503E</item>
+        <item name="cRipple">#29B9503E</item>
+        <item name="cHeroStart">#FFB9503E</item>
+        <item name="cHeroEnd">#FF86362A</item>
+    </style>
+    <style name="Accent.Lagoon">
+        <item name="cPrimary">#FF1F7889</item>
+        <item name="cPrimaryContainer">#381F7889</item>
+        <item name="cRipple">#291F7889</item>
+        <item name="cHeroStart">#FF1F7889</item>
+        <item name="cHeroEnd">#FF15515D</item>
+    </style>
+    <style name="Accent.Lilac">
+        <item name="cPrimary">#FF8656B0</item>
+        <item name="cPrimaryContainer">#388656B0</item>
+        <item name="cRipple">#298656B0</item>
+        <item name="cHeroStart">#FF8656B0</item>
+        <item name="cHeroEnd">#FF5C3A7A</item>
+    </style>
+    <!-- 6.3 -->
+    <style name="Accent.Ruby">
+        <item name="cPrimary">#FFA8183F</item>
+        <item name="cPrimaryContainer">#38A8183F</item>
+        <item name="cRipple">#29A8183F</item>
+        <item name="cHeroStart">#FFA8183F</item>
+        <item name="cHeroEnd">#FF71102A</item>
+    </style>
+    <style name="Accent.Wine">
+        <item name="cPrimary">#FF7A1F45</item>
+        <item name="cPrimaryContainer">#387A1F45</item>
+        <item name="cRipple">#297A1F45</item>
+        <item name="cHeroStart">#FF7A1F45</item>
+        <item name="cHeroEnd">#FF52152E</item>
+    </style>
+    <style name="Accent.Mahogany">
+        <item name="cPrimary">#FF7D3426</item>
+        <item name="cPrimaryContainer">#387D3426</item>
+        <item name="cRipple">#297D3426</item>
+        <item name="cHeroStart">#FF7D3426</item>
+        <item name="cHeroEnd">#FF542319</item>
+    </style>
+    <style name="Accent.Cocoa">
+        <item name="cPrimary">#FF6E4B38</item>
+        <item name="cPrimaryContainer">#386E4B38</item>
+        <item name="cRipple">#296E4B38</item>
+        <item name="cHeroStart">#FF6E4B38</item>
+        <item name="cHeroEnd">#FF4A3226</item>
+    </style>
+    <style name="Accent.Bronze">
+        <item name="cPrimary">#FF7E5A12</item>
+        <item name="cPrimaryContainer">#387E5A12</item>
+        <item name="cRipple">#297E5A12</item>
+        <item name="cHeroStart">#FF7E5A12</item>
+        <item name="cHeroEnd">#FF543C0C</item>
+    </style>
+    <style name="Accent.Olive">
+        <item name="cPrimary">#FF5F6A1C</item>
+        <item name="cPrimaryContainer">#385F6A1C</item>
+        <item name="cRipple">#295F6A1C</item>
+        <item name="cHeroStart">#FF5F6A1C</item>
+        <item name="cHeroEnd">#FF404713</item>
+    </style>
+    <style name="Accent.Evergreen">
+        <item name="cPrimary">#FF2E6040</item>
+        <item name="cPrimaryContainer">#382E6040</item>
+        <item name="cRipple">#292E6040</item>
+        <item name="cHeroStart">#FF2E6040</item>
+        <item name="cHeroEnd">#FF1F402B</item>
+    </style>
+    <style name="Accent.Spruce">
+        <item name="cPrimary">#FF1E5A5A</item>
+        <item name="cPrimaryContainer">#381E5A5A</item>
+        <item name="cRipple">#291E5A5A</item>
+        <item name="cHeroStart">#FF1E5A5A</item>
+        <item name="cHeroEnd">#FF143C3C</item>
+    </style>
+    <style name="Accent.Cerulean">
+        <item name="cPrimary">#FF1773B8</item>
+        <item name="cPrimaryContainer">#381773B8</item>
+        <item name="cRipple">#291773B8</item>
+        <item name="cHeroStart">#FF1773B8</item>
+        <item name="cHeroEnd">#FF0F4D7B</item>
+    </style>
+    <style name="Accent.Royal">
+        <item name="cPrimary">#FF3A3F9E</item>
+        <item name="cPrimaryContainer">#383A3F9E</item>
+        <item name="cRipple">#293A3F9E</item>
+        <item name="cHeroStart">#FF3A3F9E</item>
+        <item name="cHeroEnd">#FF272A6A</item>
+    </style>
+    <style name="Accent.Grape">
+        <item name="cPrimary">#FF5B2D8E</item>
+        <item name="cPrimaryContainer">#385B2D8E</item>
+        <item name="cRipple">#295B2D8E</item>
+        <item name="cHeroStart">#FF5B2D8E</item>
+        <item name="cHeroEnd">#FF3D1E5F</item>
+    </style>
+    <style name="Accent.Amethyst">
+        <item name="cPrimary">#FF7442A8</item>
+        <item name="cPrimaryContainer">#387442A8</item>
+        <item name="cRipple">#297442A8</item>
+        <item name="cHeroStart">#FF7442A8</item>
+        <item name="cHeroEnd">#FF4E2C71</item>
+    </style>
+    <style name="Accent.Fuchsia">
+        <item name="cPrimary">#FFBC20B4</item>
+        <item name="cPrimaryContainer">#38BC20B4</item>
+        <item name="cRipple">#29BC20B4</item>
+        <item name="cHeroStart">#FFBC20B4</item>
+        <item name="cHeroEnd">#FF7E1579</item>
+    </style>
+    <style name="Accent.Mauve">
+        <item name="cPrimary">#FF925E82</item>
+        <item name="cPrimaryContainer">#38925E82</item>
+        <item name="cRipple">#29925E82</item>
+        <item name="cHeroStart">#FF925E82</item>
+        <item name="cHeroEnd">#FF623F57</item>
+    </style>
+    <style name="Accent.Onyx">
+        <item name="cPrimary">#FF33363D</item>
+        <item name="cPrimaryContainer">#3833363D</item>
+        <item name="cRipple">#2933363D</item>
+        <item name="cHeroStart">#FF33363D</item>
+        <item name="cHeroEnd">#FF222429</item>
+    </style>
+    <!-- 6.6 -->
+    <style name="Accent.NavyInk">
+        <item name="cPrimary">#FF2A386E</item>
+        <item name="cPrimaryContainer">#382A386E</item>
+        <item name="cRipple">#292A386E</item>
+        <item name="cHeroStart">#FF2A386E</item>
+        <item name="cHeroEnd">#FF1C264A</item>
+    </style>
+    <!-- 6.6 -->
+    <style name="Accent.Oxblood">
+        <item name="cPrimary">#FF5A2E2F</item>
+        <item name="cPrimaryContainer">#385A2E2F</item>
+        <item name="cRipple">#295A2E2F</item>
+        <item name="cHeroStart">#FF5A2E2F</item>
+        <item name="cHeroEnd">#FF3C1F1F</item>
+    </style>
+    <!-- 6.6 -->
+    <style name="Accent.Walnut">
+        <item name="cPrimary">#FF623C27</item>
+        <item name="cPrimaryContainer">#38623C27</item>
+        <item name="cRipple">#29623C27</item>
+        <item name="cHeroStart">#FF623C27</item>
+        <item name="cHeroEnd">#FF42281A</item>
+    </style>
+    <!-- 6.6 -->
+    <style name="Accent.Plum">
+        <item name="cPrimary">#FF6B2F55</item>
+        <item name="cPrimaryContainer">#386B2F55</item>
+        <item name="cRipple">#296B2F55</item>
+        <item name="cHeroStart">#FF6B2F55</item>
+        <item name="cHeroEnd">#FF481F39</item>
+    </style>
+    <!-- 6.6 -->
+    <style name="Accent.DeepIndigo">
+        <item name="cPrimary">#FF362E95</item>
+        <item name="cPrimaryContainer">#38362E95</item>
+        <item name="cRipple">#29362E95</item>
+        <item name="cHeroStart">#FF362E95</item>
+        <item name="cHeroEnd">#FF241F64</item>
+    </style>
+    <!-- 6.6 -->
+    <style name="Accent.DeepPlum">
+        <item name="cPrimary">#FF511F5A</item>
+        <item name="cPrimaryContainer">#38511F5A</item>
+        <item name="cRipple">#29511F5A</item>
+        <item name="cHeroStart">#FF511F5A</item>
+        <item name="cHeroEnd">#FF36153C</item>
+    </style>
+    <!-- 6.6 -->
+    <style name="Accent.SignalBlue">
+        <item name="cPrimary">#FF1F63E0</item>
+        <item name="cPrimaryContainer">#381F63E0</item>
+        <item name="cRipple">#291F63E0</item>
+        <item name="cHeroStart">#FF1F63E0</item>
+        <item name="cHeroEnd">#FF154296</item>
+    </style>
+</resources>

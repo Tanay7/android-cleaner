@@ -70,7 +70,7 @@ class AppsPage(a: MainActivity) : Page(a) {
         stats.addView(Kit.stat(a, "apps", Fmt.number(list.size.toLong()), col(R.color.text)), Kit.weight(1f))
         if (usage) {
             stats.addView(Kit.stat(a, "in all", Fmt.size(size), col(R.color.text)), Kit.weight(1f))
-            stats.addView(Kit.stat(a, "in caches", Fmt.size(cache), col(R.color.primary)), Kit.weight(1f))
+            stats.addView(Kit.stat(a, "in caches", Fmt.size(cache), Look.ink(a)), Kit.weight(1f))
         }
         totals.addView(stats)
         val buttons = Kit.row(a)

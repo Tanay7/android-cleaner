@@ -9,6 +9,6 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         Bridge.colors = { Look.hostColors(it) }
-        Bridge.theme = { Look.theme(it) }
+        Bridge.look = { Look.apply(it) }
     }
 }

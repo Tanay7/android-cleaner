@@ -1,15 +1,15 @@
 # Lean Cleaner
 
-A storage cleaner for Android 16 and 17 that is careful about what it deletes. It brings four apps together and uses the **Kraft paper** look from Budget Tracker (with **Walnut** as the dark theme):
+A storage cleaner for Android 16 and 17 that is careful about what it deletes. It brings four apps together and uses the look of Budget Tracker: **Kraft paper** with a **Teal** accent by default, or any of its 58 backgrounds and 52 accent colours:
 
 | From | What it brings |
 |---|---|
 | [SD Maid SE](https://github.com/Tanay7/sdmaid-se) | The junk knowledge: its database of folders for 3,000+ apps (to find **leftovers of removed apps**), its app junk rules (crash logs, ad and tracking caches, hidden caches) and its system cleaner filters (thumbnails, temporary files, logs, junk from computers, trash, LOST.DIR, empty folders and files) |
 | [Duplicate Finder](https://github.com/Tanay7/Android-Duplicate-finder) | **Identical files** of any kind, compared byte for byte, with the original kept in every group |
 | [File Explorer](https://github.com/Tanay7/Android-File-explorer) | **Storage by size**, folder by folder, the **largest files**, and **Photo Cleaner** (look-alike, blurry and dark photos, built in) |
-| [Budget Tracker / Task Tracker](https://github.com/Tanay7/android-task-tracker) | The **Kraft paper** theme: warm paper colours, a coffee-brown accent, rounded outlined cards, the gradient hero card with its ring, and the pill navigation bar |
+| [Budget Tracker / Task Tracker](https://github.com/Tanay7/android-task-tracker) | The look: the **Kraft paper** background (the default) and Budget Tracker's other 57 backgrounds (classic, light and pastel, dark, high contrast) by the same numbers, its 52 accent colours, rounded outlined cards, the gradient hero card with its ring, and the pill navigation bar |
 
-The screen tests draw every screen, in both themes, to `docs/screenshots` (CI keeps them as the `screen-tests` artifact; the device test keeps real screenshots from Android 16 and 17 emulators).
+The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the theme picker, to `docs/screenshots` (CI keeps them as the `screen-tests` artifact; the device test keeps real screenshots from Android 16 and 17 emulators).
 
 ## What it does
 
@@ -25,6 +25,7 @@ The screen tests draw every screen, in both themes, to `docs/screenshots` (CI ke
 - **Files**: your storage folder by folder, biggest first, with the sizes from the last scan, so nothing is measured twice. It also lists the largest files on the phone (10 MB and up). You can open, share, protect or delete anything.
 - **Apps**: apps sorted by size, cache size or how long ago you last used them. From there you can open an app's page in Settings, uninstall it, or ask Android to clear every app's cache at once.
 - **Photo Cleaner**: swipe through look-alike, blurry and dark photos and choose which to keep.
+- **Theme and colours** (in Settings): Budget Tracker's 58 backgrounds in its three groups and its 52 accent colours, with a preview. Kraft paper and Teal are the defaults, and "Like the phone" is Kraft paper by day and Walnut at night. Picking a background keeps your accent, and the accent it was made with is one tap away. Text in the accent is darkened (or lightened) just enough to read on every background, at 4.5:1 or better.
 
 ## How it keeps your files safe
 

@@ -8,10 +8,19 @@ import io.github.tanay7.cleaner.core.Cat
 class Prefs(context: Context) {
     private val p: SharedPreferences = context.applicationContext.getSharedPreferences("cleaner", Context.MODE_PRIVATE)
 
-    /** 0 Kraft paper, 1 Walnut (dark), 2 as the phone is set (Kraft by day, Walnut at night). */
-    var theme: Int
-        get() = p.getInt("theme", THEME_KRAFT).coerceIn(0, 2)
-        set(v) = p.edit().putInt("theme", v).apply()
+    /**
+     * The background, by Budget Tracker's numbers (Look.NAMES): Kraft paper unless you pick another. 0 is "Like the
+     * phone". An older choice of three (Kraft, Walnut, like the phone) carries over.
+     */
+    var look: Int
+        get() = p.getInt("look", -1).takeIf { it in 0 until LOOK_COUNT }
+            ?: when (p.getInt("theme", 0)) { 1 -> LOOK_WALNUT; 2 -> LOOK_SYSTEM; else -> LOOK_KRAFT }
+        set(v) = p.edit().putInt("look", v).remove("theme").apply()
+
+    /** The accent colour, by Budget Tracker's numbers (Look.ACCENT_NAMES): Teal unless you pick another. */
+    var accent: Int
+        get() = p.getInt("accent", ACCENT_TEAL).let { if (it in 0 until ACCENT_COUNT) it else ACCENT_TEAL }
+        set(v) = p.edit().putInt("accent", v).apply()
 
     var tab: Int
         get() = p.getInt("tab", 0)
@@ -55,9 +64,12 @@ class Prefs(context: Context) {
     fun tick(cat: Cat, on: Boolean) = p.edit().putBoolean("tick." + cat.name, on).apply()
 
     companion object {
-        const val THEME_KRAFT = 0
-        const val THEME_WALNUT = 1
-        const val THEME_SYSTEM = 2
+        const val LOOK_SYSTEM = 0
+        const val LOOK_WALNUT = 11
+        const val LOOK_KRAFT = 47
+        const val LOOK_COUNT = 59
+        const val ACCENT_TEAL = 13
+        const val ACCENT_COUNT = 52
         val DUPE_SIZES = longArrayOf(1, 100_000, 1_000_000, 10_000_000)
         val DUPE_SIZE_NAMES = arrayOf("All", "100 KB+", "1 MB+", "10 MB+")
     }

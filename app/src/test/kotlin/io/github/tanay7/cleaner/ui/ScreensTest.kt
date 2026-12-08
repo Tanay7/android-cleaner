@@ -199,8 +199,9 @@ class ScreensTest {
         File(dir, "$name.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    private fun main(theme: Int = Prefs.THEME_KRAFT): MainActivity {
-        Prefs(ctx).theme = theme
+    private fun main(look: Int = Look.KRAFT, accent: Int = Look.TEAL): MainActivity {
+        Prefs(ctx).look = look
+        Prefs(ctx).accent = accent
         Prefs(ctx).tab = 0
         return Robolectric.buildActivity(MainActivity::class.java).setup().get()
     }
@@ -227,8 +228,37 @@ class ScreensTest {
     }
 
     @Test
+    fun themeAndColours() {
+        // Kraft paper with the Teal accent, unless you pick others.
+        assertEquals(Look.KRAFT, Prefs(ctx).look)
+        assertEquals(Look.TEAL, Prefs(ctx).accent)
+        val c = Robolectric.buildActivity(AppearanceActivity::class.java).setup()
+        shot(c.get(), "10-appearance")
+        val scroll = find(c.get().window.decorView) { it is android.widget.ScrollView } as android.widget.ScrollView
+        scroll.scrollTo(0, scroll.getChildAt(0).height)
+        shot(c.get(), "11-appearance-accents")
+        // Every background and every accent is offered.
+        val root = c.get().window.decorView
+        assertEquals(Look.NAMES.size, Look.NAMES.count { n -> find(root) { it.contentDescription == "$n background" && it.isClickable } != null })
+        assertEquals(Look.ACCENT_NAMES.size, Look.ACCENT_NAMES.count { n -> find(root) { it.contentDescription == "$n accent" && it.isClickable } != null })
+        // Another background keeps your accent; its own is a tap away.
+        find(root) { it.contentDescription == "Mint background" && it.isClickable }!!.performClick()
+        settle()
+        assertEquals(17, Prefs(ctx).look)
+        assertEquals(Look.TEAL, Prefs(ctx).accent)
+        val a = main(17)
+        shot(a, "12-home-mint")
+    }
+
+    private fun find(v: View, test: (View) -> Boolean): View? {
+        if (test(v)) return v
+        if (v is ViewGroup) for (i in 0 until v.childCount) find(v.getChildAt(i), test)?.let { return it }
+        return null
+    }
+
+    @Test
     fun walnutTheDarkOne() {
-        val a = main(Prefs.THEME_WALNUT)
+        val a = main(Look.WALNUT)
         shot(a, "8-home-walnut")
         a.show(MainActivity.TAB_JUNK)
         shot(a, "9-junk-walnut")
@@ -240,7 +270,7 @@ class ScreensTest {
         // Rotating or a new theme makes the screen again on the tab you were on: the other tabs aren't made when the
         // window's insets come, and one made later takes them then (here with the rail, where the page keeps room for
         // the gesture bar).
-        Prefs(ctx).theme = Prefs.THEME_KRAFT
+        Prefs(ctx).look = Look.KRAFT
         Prefs(ctx).tab = MainActivity.TAB_APPS
         val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
         settle()

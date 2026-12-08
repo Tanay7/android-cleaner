@@ -23,7 +23,7 @@
         android:label="@string/app_name"
         android:largeHeap="true"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Cleaner.Kraft">
+        android:theme="@style/Theme.Cleaner.KraftPaper">
 
         <activity
             android:name=".ui.MainActivity"
@@ -40,6 +40,11 @@
             android:name=".ui.SettingsActivity"
             android:exported="false"
             android:label="Settings" />
+
+        <activity
+            android:name=".ui.AppearanceActivity"
+            android:exported="false"
+            android:label="Theme and colours" />
 
         <!-- Opens or shares one file the person chose, read only, with the app they pick. -->
         <provider

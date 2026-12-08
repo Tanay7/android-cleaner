@@ -200,7 +200,7 @@ class FilesPage(a: MainActivity) : Page(a) {
             val used = sp[0] - sp[1]
             out += Entry(
                 title = v.name, subtitle = "${Fmt.size(sp[1])} free of ${Fmt.size(sp[0])}", value = Fmt.size(used),
-                icon = R.drawable.ic_storage, tint = col(R.color.primary), share = if (sp[0] > 0) used.toFloat() / sp[0] else 0f,
+                icon = R.drawable.ic_storage, tint = Look.ink(a), share = if (sp[0] > 0) used.toFloat() / sp[0] else 0f,
                 place = Entry.place(i, vols.size), onClick = { openAt(v.path) },
             )
         }
@@ -255,7 +255,7 @@ class FilesPage(a: MainActivity) : Page(a) {
             title = c.name,
             subtitle = if (c.files >= 0) "${Fmt.count(c.files, "file")}${if (known) " · " + Fmt.percent(c.size, whole) else ""}" else Fmt.age(c.mtime),
             value = if (known) Fmt.size(c.size) else null,
-            icon = R.drawable.ic_folder, tint = col(R.color.primary),
+            icon = R.drawable.ic_folder, tint = Look.ink(a),
             share = if (known && sort == SORT_SIZE) c.size.toFloat() / whole else -1f,
             place = place,
             onClick = { remember(); openAt(c.path) },

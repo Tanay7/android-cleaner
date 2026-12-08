@@ -7,6 +7,7 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.view.View
+import android.view.ViewGroup
 
 /** A progress ring with a big number in the middle and a caption under it (Task Tracker's). Made in code only. */
 @SuppressLint("ViewConstructor")
@@ -98,4 +99,57 @@ class StackBar(c: Context, private val trackColor: Int) : View(c) {
         }
         c.restoreToCount(save)
     }
+}
+
+/**
+ * Children in rows of equal cells, as many as fit (each at least [cell] wide), each child centred in its cell: tiles
+ * and swatches spread evenly at any width.
+ */
+@SuppressLint("ViewConstructor")
+class Grid(c: Context, private val cell: Int, private val rowGap: Int) : ViewGroup(c) {
+    private fun columns(width: Int) = ((width - paddingLeft - paddingRight) / cell).coerceAtLeast(1)
+
+    override fun onMeasure(widthSpec: Int, heightSpec: Int) {
+        val width = MeasureSpec.getSize(widthSpec)
+        val cols = columns(width)
+        val cellSpec = MeasureSpec.makeMeasureSpec((width - paddingLeft - paddingRight) / cols, MeasureSpec.AT_MOST)
+        var height = 0
+        var rowHeight = 0
+        var shown = 0
+        for (i in 0 until childCount) {
+            val v = getChildAt(i)
+            if (v.visibility == GONE) continue
+            v.measure(getChildMeasureSpec(cellSpec, 0, v.layoutParams.width), MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
+            if (shown % cols == 0 && shown > 0) {
+                height += rowHeight + rowGap
+                rowHeight = 0
+            }
+            rowHeight = maxOf(rowHeight, v.measuredHeight)
+            shown++
+        }
+        setMeasuredDimension(width, resolveSize(height + rowHeight + paddingTop + paddingBottom, heightSpec))
+    }
+
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        val cols = columns(r - l)
+        val cellWidth = (r - l - paddingLeft - paddingRight) / cols
+        var y = paddingTop
+        var rowHeight = 0
+        var shown = 0
+        for (i in 0 until childCount) {
+            val v = getChildAt(i)
+            if (v.visibility == GONE) continue
+            val col = shown % cols
+            if (col == 0 && shown > 0) {
+                y += rowHeight + rowGap
+                rowHeight = 0
+            }
+            val x = paddingLeft + col * cellWidth + (cellWidth - v.measuredWidth) / 2
+            v.layout(x, y, x + v.measuredWidth, y + v.measuredHeight)
+            rowHeight = maxOf(rowHeight, v.measuredHeight)
+            shown++
+        }
+    }
+
+    override fun generateDefaultLayoutParams() = LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT)
 }

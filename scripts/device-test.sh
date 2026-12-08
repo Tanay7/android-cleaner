@@ -69,6 +69,19 @@ unblock() {
   xy=$(python3 "$HERE/ui.py" '^Close app$') && adb shell input tap "$xy"
   sleep 2
 }
+seek() {  # swipe up until a view whose text or description matches $1 is on screen, then tap it
+  local xy="" size w h
+  size=$(adb shell wm size </dev/null | grep -o '[0-9]*x[0-9]*' | tail -1)
+  w=${size%x*} h=${size#*x}
+  for _ in $(seq 1 12); do
+    unblock
+    xy=$(python3 "$HERE/ui.py" "$1") && break
+    adb shell input swipe $((w / 2)) $((h * 3 / 4)) $((w / 2)) $((h / 3)) 400 </dev/null
+    sleep 1
+  done
+  if [ -z "$xy" ]; then echo "nothing on screen matches '$1' after scrolling"; return 1; fi
+  adb shell input tap "$xy"
+}
 tap() {  # tap the first view whose text or description matches $1
   local xy=""
   for _ in 1 2 3 4 5; do unblock; xy=$(python3 "$HERE/ui.py" "$1") && break; sleep 2; done
@@ -113,7 +126,14 @@ here "${KEEP[0]}" && ok "the photo stayed" || fail "the photo went with the dupl
 tap '^Files$' && sleep 2 && shot 5-files
 tap '^Largest files$' && sleep 1
 tap '^Apps$' && sleep 3 && shot 6-apps
-tap '^Settings$' && sleep 1 && tap '^Walnut$' && sleep 2 && shot 7-settings-walnut
+tap '^Settings$' && sleep 1
+python3 "$HERE/ui.py" '^Kraft paper · Teal$' >/dev/null && ok "Kraft paper and Teal by default" || fail "the default look isn't Kraft paper and Teal"
+tap '^Theme and colours$' && sleep 2 && shot 7-theme-and-colours
+# The Walnut background's tile (the Walnut accent's swatch is labelled "Walnut accent"): further down.
+seek '^Walnut$' && sleep 2 && shot 7-walnut-picked
+adb shell input keyevent KEYCODE_BACK && sleep 2
+python3 "$HERE/ui.py" '^Walnut · Teal$' >/dev/null && ok "Walnut picked, Teal kept" || fail "picking Walnut didn't keep the Teal accent"
+shot 7-settings-walnut
 adb shell input keyevent KEYCODE_BACK && sleep 1
 tap '^Home$' && sleep 1 && shot 8-home-walnut
 

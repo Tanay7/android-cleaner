@@ -21,12 +21,12 @@ import io.github.tanay7.photocleaner.Bridge
 class SettingsActivity : Activity() {
     private lateinit var prefs: Prefs
     private lateinit var list: LinearLayout
-    private var themeApplied = 0
+    private var lookApplied = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         prefs = Prefs(this)
-        themeApplied = Look.theme(this)
-        setTheme(themeApplied)
+        lookApplied = Look.key(this)
+        Look.apply(this)
         super.onCreate(savedInstanceState)
         window.setDecorFitsSystemWindows(false)
 
@@ -54,6 +54,11 @@ class SettingsActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        // Back from Theme and colours: made again in the new look.
+        if (Look.key(this) != lookApplied) {
+            recreate()
+            return
+        }
         build()
     }
 
@@ -61,16 +66,10 @@ class SettingsActivity : Activity() {
         val c = this
         list.removeAllViews()
 
-        list.addView(Kit.label(c, "Look"))
-        val look = Kit.card(c)
-        look.addView(Kit.segmented(c, arrayOf("Kraft paper", "Walnut", "Like the phone"), prefs.theme) { i ->
-            prefs.theme = i
-            if (Look.theme(c) != themeApplied) recreate()
-        }, Kit.lp(MATCH, WRAP))
-        look.addView(Kit.text(c, "Kraft paper is Budget Tracker's warm paper look; Walnut is its dark companion. \"Like the phone\" follows Android's dark theme.", 13f, R.color.text3).apply {
-            setPadding(Kit.dp(c, 2), Kit.dp(c, 10), 0, 0)
-        })
-        list.addView(look, Kit.lp(MATCH, WRAP))
+        val look = Kit.section(c, list, "Look")
+        Kit.settingRow(c, look, R.drawable.ic_palette, "Theme and colours", Look.NAMES[prefs.look] + " · " + Look.ACCENT_NAMES[prefs.accent], null) {
+            startActivity(Intent(c, AppearanceActivity::class.java))
+        }
 
         val clean = Kit.section(c, list, "What scans offer")
         Kit.settingSwitch(c, clean, "Leftovers that may hold your files",
@@ -101,7 +100,7 @@ class SettingsActivity : Activity() {
         val prot = Kit.section(c, list, "Protected")
         val ex = prefs.exclusions.sorted()
         if (ex.isEmpty()) {
-            prot.addView(Kit.listRow(c, Kit.glyph(c, R.drawable.ic_lock, getColor(R.color.primary), 36), "Nothing protected yet",
+            prot.addView(Kit.listRow(c, Kit.glyph(c, R.drawable.ic_lock, Look.ink(c), 36), "Nothing protected yet",
                 "Protect a folder or file from its menu (⋮) in Files or Junk: it's never offered or deleted, nor is anything in it.", null))
         } else for (p in ex) {
             val row = Kit.settingRow(c, prot, R.drawable.ic_lock, p.substringAfterLast('/'), p, null, null)

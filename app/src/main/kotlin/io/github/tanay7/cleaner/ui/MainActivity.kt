@@ -42,7 +42,7 @@ class MainActivity : Activity() {
     private val navItems = ArrayList<View>()
     private lateinit var pages: Array<Page>
     private var tab = 0
-    private var themeApplied = 0
+    private var lookApplied = 0
     private var wide = false
     /** Bottom inset pages keep clear (navigation bar, on wide screens; the bottom bar pads itself otherwise). */
     var pageBottomInset = 0
@@ -52,8 +52,8 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         prefs = Prefs(this)
-        themeApplied = Look.theme(this)
-        setTheme(themeApplied)
+        lookApplied = Look.key(this)
+        Look.apply(this)
         super.onCreate(savedInstanceState)
         window.setDecorFitsSystemWindows(false)
         pages = arrayOf(HomePage(this), JunkPage(this), DupesPage(this), FilesPage(this), AppsPage(this))
@@ -195,7 +195,7 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        if (Look.theme(this) != themeApplied) {
+        if (Look.key(this) != lookApplied) {
             recreate()
             return
         }

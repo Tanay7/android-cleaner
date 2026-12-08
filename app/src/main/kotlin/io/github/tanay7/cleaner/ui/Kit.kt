@@ -2,12 +2,10 @@ package io.github.tanay7.cleaner.ui
 
 import android.content.Context
 import android.content.res.ColorStateList
-import android.content.res.Configuration
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.text.TextUtils
 import android.util.TypedValue
-import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -18,45 +16,10 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.TextView
 import io.github.tanay7.cleaner.R
-import io.github.tanay7.cleaner.sys.Prefs
-import io.github.tanay7.photocleaner.Bridge
 import kotlin.math.roundToInt
 
 const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
 const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
-
-/** The look: Budget Tracker's Kraft paper (or Walnut, its dark companion), as Task Tracker draws it. */
-object Look {
-    fun dark(c: Context): Boolean = when (Prefs(c).theme) {
-        Prefs.THEME_WALNUT -> true
-        Prefs.THEME_SYSTEM -> (c.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
-        else -> false
-    }
-
-    fun theme(c: Context): Int = if (dark(c)) R.style.Theme_Cleaner_Walnut else R.style.Theme_Cleaner_Kraft
-
-    /** The app's colours for Photo Cleaner's screens. */
-    fun hostColors(c: Context): Bridge.HostColors {
-        val t = ContextThemeWrapper(c.applicationContext, theme(c))
-        fun col(res: Int) = t.getColor(res)
-        val primary = col(R.color.primary)
-        return Bridge.HostColors(
-            dark = dark(c), primary = primary, onPrimary = col(R.color.on_primary),
-            primaryContainer = blend(col(R.color.primary_container), col(R.color.surface)), onPrimaryContainer = col(R.color.text),
-            secondaryContainer = col(R.color.surface2), onSecondaryContainer = col(R.color.text),
-            background = col(R.color.bg), surface = col(R.color.surface), surfaceHigh = col(R.color.surface2),
-            onSurface = col(R.color.text), onSurfaceVariant = col(R.color.text2), outline = col(R.color.outline),
-            danger = col(R.color.danger), keep = col(R.color.success),
-        )
-    }
-
-    /** A translucent colour laid on an opaque one. */
-    fun blend(top: Int, under: Int): Int {
-        val a = (top ushr 24) / 255f
-        fun ch(s: Int) = (((top shr s) and 0xFF) * a + ((under shr s) and 0xFF) * (1 - a)).roundToInt()
-        return (0xFF shl 24) or (ch(16) shl 16) or (ch(8) shl 8) or ch(0)
-    }
-}
 
 /** Small builders for every screen's views, ported from Task Tracker's Kit. */
 object Kit {
@@ -132,7 +95,8 @@ object Kit {
         setPadding(0, 0, 0, dp(c, 8))
         addView(single(bold(c, title, 16f)), weight(1f))
         if (action != null && onAction != null) {
-            addView(bold(c, action, 14f, R.color.primary).apply {
+            addView(bold(c, action, 14f).apply {
+                setTextColor(Look.ink(c))
                 setPadding(dp(c, 8), dp(c, 4), dp(c, 4), dp(c, 4))
                 setBackgroundResource(R.drawable.bg_drawer_item)
                 setOnClickListener { onAction() }
@@ -218,7 +182,7 @@ object Kit {
     }
 
     fun settingRow(c: Context, card: LinearLayout, icon: Int, title: CharSequence, subtitle: CharSequence?, value: CharSequence?, onClick: (() -> Unit)?): LinearLayout {
-        val row = listRow(c, if (icon == 0) null else glyph(c, icon, color(c, R.color.primary), 36), title, subtitle, value)
+        val row = listRow(c, if (icon == 0) null else glyph(c, icon, Look.ink(c), 36), title, subtitle, value)
         if (onClick != null) clickable(row) { onClick() }
         if (card.childCount > 0) card.addView(divider(c))
         card.addView(row)
@@ -247,7 +211,8 @@ object Kit {
     // ------------------------------------------------------------------ controls
 
     fun chip(c: Context, s: CharSequence, selected: Boolean, onClick: ((View) -> Unit)?): TextView =
-        bold(c, s, 14f, if (selected) R.color.primary else R.color.text2).apply {
+        bold(c, s, 14f, R.color.text2).apply {
+            if (selected) setTextColor(Look.ink(c))
             setBackgroundResource(R.drawable.bg_chip)
             isSelected = selected
             gravity = Gravity.CENTER
@@ -285,7 +250,9 @@ object Kit {
 
     /** style 0 filled, 1 tonal, 2 text. */
     fun button(c: Context, s: CharSequence, style: Int, onClick: (View) -> Unit): TextView =
-        bold(c, s, 15f, if (style == 0) R.color.on_primary else R.color.primary).apply {
+        bold(c, s, 15f, R.color.on_primary).apply {
+            // Text in the accent is made dark (or light) enough to read; on a filled button it stays white.
+            if (style != 0) setTextColor(Look.ink(c))
             gravity = Gravity.CENTER
             minHeight = dp(c, 46)
             setPadding(dp(c, 18), 0, dp(c, 18), 0)
@@ -295,7 +262,7 @@ object Kit {
 
     /** A white button for the hero card. */
     fun heroButton(c: Context, s: CharSequence, onClick: (View) -> Unit): TextView = bold(c, s, 15f).apply {
-        setTextColor(color(c, R.color.primary))
+        setTextColor(Look.readable(color(c, R.color.primary), 0xFFFFFFFF.toInt()))
         gravity = Gravity.CENTER
         minHeight = dp(c, 46)
         setPadding(dp(c, 20), 0, dp(c, 20), 0)
