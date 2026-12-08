@@ -105,6 +105,20 @@ class ScannerTest {
     }
 
     @Test
+    fun onlyTheOutermostLeftoverAndNeverOneHoldingAnInstalledAppsFolder() = TestTree().use { t ->
+        val clutter = Clutter.parse(sequenceOf(
+            "OldApp\t\tcom.gone.one", "OldApp/Sub\t\tcom.gone.two",
+            "Mixed\t\tcom.gone.three", "Mixed/Keep\t\tcom.installed.app", "Mixed/Other\t\tcom.gone.four",
+        ))
+        t.file("OldApp/Sub/a.bin", 10)
+        t.file("OldApp/b.bin", 10)
+        t.file("Mixed/Keep/c.bin", 10)
+        t.file("Mixed/Other/d.bin", 10)
+        // OldApp/Sub goes with OldApp; Mixed holds an installed app's folder, so only its other removed app's goes.
+        assertEquals(setOf(t.path("OldApp"), t.path("Mixed/Other")), scan(t, clutter = clutter).paths(Cat.LEFTOVERS))
+    }
+
+    @Test
     fun noLeftoversWhenAppsCantBeRead() = TestTree().use { t ->
         t.file("com.removed.app/data.bin", 300)
         assertNull(scan(t, installed = emptySet()).of(Cat.LEFTOVERS))

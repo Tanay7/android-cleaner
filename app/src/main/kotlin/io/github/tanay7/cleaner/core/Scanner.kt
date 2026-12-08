@@ -152,6 +152,8 @@ class Scanner(
 
     private fun depth(rel: String): Int = rel.count { it == '/' } + 1
 
+    private fun parent(path: String): String = path.substringBeforeLast('/', "")
+
     private fun marker(path: String, relLower: String, isDir: Boolean, size: Long, m: Clutter.Marker) {
         val owned = m.custodian || m.ownedBy(installed)
         // Your media folders (DCIM, Pictures, Documents…) hold what you made: what an app put there counts as yours.
@@ -250,16 +252,29 @@ class Scanner(
     private fun leftovers(): List<Item> {
         if (installed.isEmpty()) return emptyList()
         val all = hits.toList()
-        val alive = all.filter { it.alive }.mapTo(HashSet()) { it.path.lowercase() }
+        // The folders installed apps have, and every folder above one (each is added with all above it, so a folder
+        // already there ends the climb).
+        val alive = HashSet<String>()
+        val aboveAlive = HashSet<String>()
+        for (h in all) if (h.alive) {
+            val p = h.path.lowercase()
+            alive += p
+            var up = parent(p)
+            while (up.isNotEmpty() && aboveAlive.add(up)) up = parent(up)
+        }
         val dead = all.filter { !it.alive }.distinctBy { it.path.lowercase() }.filter { h ->
             val p = h.path.lowercase()
             // Not a folder an installed app has (one marker can say an app is gone while another says the folder is an
             // installed app's own), nor one holding such a folder: that would go too.
-            p !in alive && alive.none { it.startsWith("$p/") } && !guard.holdsExcluded(h.path) &&
+            p !in alive && p !in aboveAlive && !guard.holdsExcluded(h.path) &&
                 guard.relOf(h.path)?.let { !Guard.isProtectedRel(it) } == true
         }
-        val deadPaths = dead.map { it.path.lowercase() }
-        val outer = dead.filter { h -> val p = h.path.lowercase(); deadPaths.none { p.startsWith("$it/") } }
+        val deadPaths = dead.mapTo(HashSet()) { it.path.lowercase() }
+        val outer = dead.filter { h ->
+            var up = parent(h.path.lowercase())
+            while (up.isNotEmpty() && up !in deadPaths) up = parent(up)
+            up.isEmpty()
+        }
         val items = outer.map { h ->
             if (h.isDir) Item(h.path, dirs[h.path]?.total ?: 0, 0, Item.TREE, h.note)
             else Item(h.path, h.size, 0, Item.TREE, h.note)

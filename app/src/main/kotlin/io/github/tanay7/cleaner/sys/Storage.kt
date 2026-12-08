@@ -64,7 +64,7 @@ object Storage {
     /** Usage access: what lets the app read every app's size, cache and when it was last used. */
     fun hasUsage(ctx: Context): Boolean = forceUsage ?: runCatching {
         val ops = ctx.getSystemService(AppOpsManager::class.java)
-        val mode = ops.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), ctx.packageName)
+        val mode = ops.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), ctx.packageName)
         if (mode == AppOpsManager.MODE_DEFAULT) ctx.checkSelfPermission(android.Manifest.permission.PACKAGE_USAGE_STATS) == android.content.pm.PackageManager.PERMISSION_GRANTED
         else mode == AppOpsManager.MODE_ALLOWED
     }.getOrDefault(false)

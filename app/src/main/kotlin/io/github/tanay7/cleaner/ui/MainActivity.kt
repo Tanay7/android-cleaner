@@ -55,7 +55,6 @@ class MainActivity : Activity() {
         lookApplied = Look.key(this)
         Look.apply(this)
         super.onCreate(savedInstanceState)
-        window.setDecorFitsSystemWindows(false)
         pages = arrayOf(HomePage(this), JunkPage(this), DupesPage(this), FilesPage(this), AppsPage(this))
         savedInstanceState?.let { b -> pages.forEach { it.restore(b) } }
         wide = resources.configuration.screenWidthDp >= 600

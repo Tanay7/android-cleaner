@@ -29,7 +29,6 @@ class SettingsActivity : Activity() {
         lookApplied = Look.key(this)
         Look.apply(this)
         super.onCreate(savedInstanceState)
-        window.setDecorFitsSystemWindows(false)
 
         val root = Kit.column(this)
         val bar = Kit.row(this)

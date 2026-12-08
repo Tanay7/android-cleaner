@@ -28,7 +28,6 @@ class AppearanceActivity : Activity() {
         prefs = Prefs(this)
         Look.apply(this)
         super.onCreate(state)
-        window.setDecorFitsSystemWindows(false)
 
         val root = Kit.column(this)
         val bar = Kit.row(this)

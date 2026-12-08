@@ -168,10 +168,14 @@ object Jobs {
     /**
      * Deletes [items] (each checked once more as it goes), then takes what's gone out of what the scan found, so every
      * screen is right at once without scanning again; [done] gets what was freed. With the bin on, what [mine] picks
-     * (by default, junk of the kinds that may hold your files) goes to the bin instead. False (and [done] isn't called)
-     * if there's nothing to delete or another cleanup is running.
+     * (by default, junk of the kinds that may hold your files) goes to the bin instead. [left] hears, on the main thread
+     * and before [done], the paths of [items] that are gone. False (and neither is called) if there's nothing to delete
+     * or another cleanup is running.
      */
-    fun clean(ctx: Context, items: List<Item>, mine: ((Item) -> Boolean)? = null, done: (Report) -> Unit = {}): Boolean {
+    fun clean(
+        ctx: Context, items: List<Item>, mine: ((Item) -> Boolean)? = null, left: (gone: Set<String>) -> Unit = {},
+        done: (Report) -> Unit = {},
+    ): Boolean {
         if (items.isEmpty() || !claim()) return false
         val app = ctx.applicationContext
         if (scanning) {
@@ -210,6 +214,7 @@ object Jobs {
                     forget(gone, moved) { p -> guard?.rootOf(p)?.let { "$it/${Bin.DIR}" } }
                     binItems?.let { showBin(it) }
                     cleaning = false
+                    left(gone.mapTo(HashSet()) { it.path })
                     done(report)
                     if (wantScan && !scanning) scan(app)
                     changed()
@@ -476,19 +481,18 @@ object Jobs {
     /** Deletes [dupesToDelete] (your own files: to the bin, when it's on). False if nothing goes or another cleanup runs. */
     fun cleanDupes(ctx: Context, done: (Report) -> Unit): Boolean {
         val items = dupesToDelete()
-        return clean(ctx, items, { true }) { report ->
+        return clean(ctx, items, { true }, left = { gone ->
             val r = dupes
             if (r != null) {
-                // Drop what's gone; a group with one copy left isn't a group any more.
+                // Drop what's gone (known, so no file is looked at again here); a group with one copy left isn't a group.
                 val groups = r.groups.mapNotNull { g ->
-                    val left = g.files.filter { Stat.of(it.path) != null }
+                    val left = g.files.filter { it.path !in gone }
                     if (left.size > 1) DupeGroup(g.size, left) else null
                 }
                 dupes = DupeResult(groups, r.filesSeen, r.tookMs, r.at, r.minSize)
                 dupeTicked.retainAll(groups.flatMap { g -> g.files.map { it.path } }.toSet())
             }
-            done(report)
-        }
+        }, done = done)
     }
 
     // ------------------------------------------------------------------ apps

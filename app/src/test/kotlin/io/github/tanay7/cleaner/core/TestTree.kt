@@ -13,7 +13,7 @@ class TestTree : AutoCloseable {
     /** A file of [size] bytes (sparse, so big ones cost nothing), last changed [daysAgo] days ago. */
     fun file(rel: String, size: Long = 10, daysAgo: Int = 0, fill: Byte? = null): File {
         val f = File(dir, rel)
-        f.parentFile.mkdirs()
+        f.parentFile!!.mkdirs()
         if (fill != null) f.writeBytes(ByteArray(size.toInt()) { fill }) else RandomAccessFile(f, "rw").use { it.setLength(size) }
         f.setLastModified(now - daysAgo * 86_400_000L)
         return f
@@ -21,7 +21,7 @@ class TestTree : AutoCloseable {
 
     fun bytes(rel: String, data: ByteArray, daysAgo: Int = 0): File {
         val f = File(dir, rel)
-        f.parentFile.mkdirs()
+        f.parentFile!!.mkdirs()
         f.writeBytes(data)
         f.setLastModified(now - daysAgo * 86_400_000L)
         return f

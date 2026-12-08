@@ -78,7 +78,7 @@ class BinTest {
         t.file("x.bin", 10)
         val bin = Bin(Guard(listOf(t.root)))
         val at = bin.put(t.path("x.bin"), 10)!!
-        val note = File(File(at).parent + ".from")
+        val note = File(File(at).parent!! + ".from")
         note.writeText(note.readText().substringBeforeLast('\n') + "\n/etc/x.bin")
         val e = bin.list().single()
         assertEquals(t.path("Download/x.bin"), e.origin)
