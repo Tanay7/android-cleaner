@@ -26,6 +26,7 @@ import io.github.tanay7.cleaner.core.Snapshot
 import io.github.tanay7.cleaner.core.Stat
 import io.github.tanay7.cleaner.core.TestTree
 import io.github.tanay7.cleaner.sys.AppRow
+import io.github.tanay7.cleaner.sys.Apps
 import io.github.tanay7.cleaner.sys.AutoClean
 import io.github.tanay7.cleaner.sys.Jobs
 import io.github.tanay7.cleaner.sys.Prefs
@@ -67,6 +68,8 @@ class ScreensTest {
         Storage.forceUsage = true
         Storage.forceVolumes = listOf(t.volume())
         Storage.forceSpace = longArrayOf(256_000_000_000, 97_400_000_000)
+        Apps.forceInstalled = INSTALLED
+        Apps.forceApkInfo = APK
         Jobs.wantScan = false
         Jobs.lastReport = null
         Jobs.unticked.clear()
@@ -86,6 +89,8 @@ class ScreensTest {
         Storage.forceUsage = null
         Storage.forceVolumes = null
         Storage.forceSpace = null
+        Apps.forceInstalled = null
+        Apps.forceApkInfo = null
         Jobs.snapshot = null
         Jobs.dupes = null
         Jobs.apps = null
@@ -138,9 +143,7 @@ class ScreensTest {
     private fun scan(): Snapshot {
         val clutter = File("src/main/assets/clutter.tsv").bufferedReader().useLines { Clutter.parse(it) }
         val junk = File("src/main/assets/appjunk.tsv").bufferedReader().useLines { AppJunk.parse(it) }
-        val installed = setOf("com.whatsapp", "org.mozilla.firefox", "com.spotify.music", "com.android.chrome")
-        val apk = { p: String -> if (p.endsWith("firefox-148.apk")) ApkInfo("org.mozilla.firefox", "Firefox", true, true) else null }
-        return Scanner(listOf(t.volume()), Guard(listOf(t.root)), clutter, junk, installed, apk, Scanner.Options(now = t.now)).run()
+        return Scanner(listOf(t.volume()), Guard(listOf(t.root)), clutter, junk, INSTALLED, APK, Scanner.Options(now = t.now)).run()
     }
 
     private fun dupes(): DupeResult {
@@ -315,9 +318,12 @@ class ScreensTest {
         assertTrue(has(Cat.EMPTY, "Pictures/Empty album"))
         assertTrue(has(Cat.EMPTY, "Old phone backup"))
         assertTrue(has(Cat.APP_JUNK, ".tlocalcookieid"))
-        // Installed apps' folders and your own files are never offered.
-        val all = s.found.flatMap { f -> f.items.map { it.path } }
+        // Installed apps' folders and your own files are never offered as junk; what a messenger saved waits for a look.
+        val all = s.found.filter { it.cat != Cat.CHAT_MEDIA }.flatMap { f -> f.items.map { it.path } }
         assertFalse(all.any { it.contains("com.whatsapp") || it.contains("com.spotify.music") })
+        val chat = s.of(Cat.CHAT_MEDIA)!!.items
+        assertEquals(36, chat.size)
+        assertEquals(setOf("WhatsApp · Images", "WhatsApp · Videos"), chat.map { it.note }.toSet())
         assertFalse(all.any { it.contains("/DCIM/Camera/") || it.contains("/Documents/") || it.contains("/Music/Album") })
     }
 
@@ -417,8 +423,8 @@ class ScreensTest {
         assertEquals(7 * 86_400_000L, job.intervalMillis)
         assertTrue(job.isPersisted)
         assertTrue(job.isRequireBatteryNotLow)
-        // A run: the safe kinds go (installers are judged by the phone's own apps here), the others stay.
-        val safe = Jobs.safeJunk().filter { s -> Jobs.snapshot!!.of(Cat.APKS)?.items?.none { it.path == s.path } != false }
+        // A run: the safe kinds go, the others stay.
+        val safe = Jobs.safeJunk()
         val risky = Jobs.snapshot!!.found.filter { !it.cat.safe }.flatMap { it.items }
         assertTrue(safe.isNotEmpty())
         assertTrue(Jobs.autoClean(ctx))
@@ -428,7 +434,7 @@ class ScreensTest {
         for (it in risky) assertNotNull(it.path, Stat.of(it.path))
         assertEquals(safe.sumOf { it.size }, Prefs(ctx).autoFreed)
         assertTrue(Prefs(ctx).autoLast > 0)
-        assertTrue(Jobs.safeJunk().all { s -> Jobs.snapshot!!.of(Cat.APKS)!!.items.any { it.path == s.path } })
+        assertTrue(Jobs.safeJunk().isEmpty())
         val a = main()
         shot(a, "14-home-after-auto-clean")
         val st = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
@@ -453,5 +459,10 @@ class ScreensTest {
         if (v is android.widget.TextView && v.text.toString().startsWith(start) && v.hasOnClickListeners()) return v
         if (v is android.view.ViewGroup) for (i in 0 until v.childCount) findText(v.getChildAt(i), start)?.let { return it }
         return null
+    }
+
+    companion object {
+        private val INSTALLED = setOf("com.whatsapp", "org.mozilla.firefox", "com.spotify.music", "com.android.chrome")
+        private val APK = { p: String -> if (p.endsWith("firefox-148.apk")) ApkInfo("org.mozilla.firefox", "Firefox", true, true) else null }
     }
 }

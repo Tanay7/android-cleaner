@@ -23,11 +23,15 @@ class AppRow(val pkg: String, val label: String, val system: Boolean, val versio
 }
 
 object Apps {
+    /** For the screen tests: the apps and installers of the pretend phone. */
+    @Volatile var forceInstalled: Set<String>? = null
+    @Volatile var forceApkInfo: ((String) -> ApkInfo?)? = null
+
     /**
      * Every package the phone knows: installed, archived (Android 15+, coming back with its data) or removed but keeping
      * its data, as SD Maid SE counts them; empty if the list can't be read. None of their folders is a leftover.
      */
-    fun installed(ctx: Context): Set<String> = runCatching {
+    fun installed(ctx: Context): Set<String> = forceInstalled ?: runCatching {
         val flags = PackageManager.MATCH_UNINSTALLED_PACKAGES.toLong() or PackageManager.MATCH_ARCHIVED_PACKAGES
         ctx.packageManager.getInstalledPackages(PackageManager.PackageInfoFlags.of(flags))
             .mapTo(HashSet()) { it.packageName }
@@ -69,6 +73,7 @@ object Apps {
 
     /** What an installer file is and whether its app is installed already (null: not a readable package). */
     fun apkInfo(ctx: Context, path: String): ApkInfo? {
+        forceApkInfo?.let { return it(path) }
         val pm = ctx.packageManager
         val info = pm.getPackageArchiveInfo(path, PackageManager.PackageInfoFlags.of(0)) ?: return null
         info.applicationInfo?.let { it.sourceDir = path; it.publicSourceDir = path }
