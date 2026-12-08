@@ -145,10 +145,10 @@ class ScreensTest {
             return to
         }
         val groups = ArrayList<DupeGroup>()
-        val photo = "DCIM/Camera/IMG_20260311_100003.jpg"
+        val photo = "DCIM/Camera/" + File(t.path("DCIM/Camera")).list()!!.sorted().first { it.endsWith(".jpg") }
         groups += DupeGroup(File(t.path(photo)).length(), DupeFinder.orderForKeeping(listOf(item(photo),
             item(copy(photo, "Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/Sent/IMG-20260311-WA0007.jpg", 2)),
-            item(copy(photo, "Pictures/IMG_20260311_100003 (1).jpg", 1)))))
+            item(copy(photo, "Pictures/" + photo.substringAfterLast('/').replace(".jpg", " (1).jpg"), 1)))))
         val movie = "Movies/Concert.mkv"
         groups += DupeGroup(File(t.path(movie)).length(), DupeFinder.orderForKeeping(listOf(item(movie), item(copy(movie, "Download/Concert.mkv", 20)))))
         val pdf = "Documents/Tax return 2025.pdf"
