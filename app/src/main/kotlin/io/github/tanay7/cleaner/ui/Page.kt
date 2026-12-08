@@ -356,8 +356,12 @@ object Thumbs {
         v.setTag(R.id.thumb, null)
     }
 
+    /** For the screen tests, whose pretend files hold no pictures: nothing is decoded. */
+    @Volatile var off = false
+
     fun load(v: ImageView, key: String, px: Int) {
         v.setTag(R.id.thumb, key)
+        if (off) return
         cache.get(key)?.let { show(v, it); return }
         if (key in failed) return
         val ref = WeakReference(v)

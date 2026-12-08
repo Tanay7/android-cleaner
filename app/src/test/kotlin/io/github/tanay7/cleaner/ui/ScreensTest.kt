@@ -70,6 +70,9 @@ class ScreensTest {
         Storage.forceSpace = longArrayOf(256_000_000_000, 97_400_000_000)
         Apps.forceInstalled = INSTALLED
         Apps.forceApkInfo = APK
+        // The pretend photos and videos hold no pictures, and decoding them on the thumbnail threads before anything
+        // is drawn can bring Robolectric's native layer down.
+        Thumbs.off = true
         Jobs.wantScan = false
         Jobs.lastReport = null
         Jobs.unticked.clear()
@@ -91,6 +94,7 @@ class ScreensTest {
         Storage.forceSpace = null
         Apps.forceInstalled = null
         Apps.forceApkInfo = null
+        Thumbs.off = false
         Jobs.snapshot = null
         Jobs.dupes = null
         Jobs.apps = null

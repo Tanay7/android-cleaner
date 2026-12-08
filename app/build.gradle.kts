@@ -46,6 +46,8 @@ android {
             isIncludeAndroidResources = true
             all {
                 it.maxHeapSize = "3g"
+                // Each test's start in the log: if the process ever dies, the last one named is where.
+                it.testLogging.events("started", "failed")
                 it.systemProperty("robolectric.graphicsMode", "NATIVE")
                 it.systemProperty("screenshots.dir", rootProject.layout.projectDirectory.dir("docs/screenshots").asFile.absolutePath)
             }
