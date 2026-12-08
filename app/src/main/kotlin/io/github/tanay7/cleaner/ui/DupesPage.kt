@@ -50,12 +50,10 @@ class DupesPage(a: MainActivity) : Page(a) {
         deleteButton = Kit.button(a, "Delete", 0) { deleteTicked() }
         bottom.addView(deleteButton)
         frame.addView(bottom, FrameLayout.LayoutParams(MATCH, WRAP, Gravity.BOTTOM).apply { setMargins(dp(12), 0, dp(12), dp(12)) })
-        insets()
         return frame
     }
 
     override fun insets() {
-        if (!::bottom.isInitialized) return
         (bottom.layoutParams as FrameLayout.LayoutParams).bottomMargin = dp(12) + a.pageBottomInset
         bottom.requestLayout()
         listView.setPadding(dp(16), dp(4), dp(16), dp(96) + a.pageBottomInset)

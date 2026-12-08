@@ -115,7 +115,7 @@ class MainActivity : Activity() {
                 pageBottomInset = 0
             }
             Snack.bottomInset = pageBottomInset
-            pages.forEach { it.insets() }
+            pages.forEach { if (it.made) it.insets() }
             insets
         }
         frame.requestApplyInsets()

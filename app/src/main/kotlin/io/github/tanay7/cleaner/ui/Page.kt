@@ -41,7 +41,11 @@ abstract class Page(val a: MainActivity) {
     protected abstract fun make(): View
     abstract fun refresh()
 
-    fun view(): View = root ?: make().also { root = it }
+    /** Made on first use, and given the window's insets at once (they may have come before it existed). */
+    fun view(): View = root ?: make().also { root = it; insets() }
+
+    /** Whether [view] was made: the window's insets only go to pages that exist. */
+    val made: Boolean get() = root != null
 
     open fun actions(bar: LinearLayout) {}
     open fun shown() {}

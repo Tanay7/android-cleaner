@@ -5,9 +5,12 @@ import android.app.AlertDialog
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.graphics.Insets
 import android.os.Looper
 import android.os.SystemClock
 import android.view.View
+import android.view.ViewGroup
+import android.view.WindowInsets
 import io.github.tanay7.cleaner.core.AppJunk
 import io.github.tanay7.cleaner.core.ApkInfo
 import io.github.tanay7.cleaner.core.Cat
@@ -229,6 +232,27 @@ class ScreensTest {
         shot(a, "8-home-walnut")
         a.show(MainActivity.TAB_JUNK)
         shot(a, "9-junk-walnut")
+    }
+
+    @Test
+    @Config(qualifiers = "+w900dp-h600dp-land")
+    fun startingOnAnotherTab() {
+        // Rotating or a new theme makes the screen again on the tab you were on: the other tabs aren't made when the
+        // window's insets come, and one made later takes them then (here with the rail, where the page keeps room for
+        // the gesture bar).
+        Prefs(ctx).theme = Prefs.THEME_KRAFT
+        Prefs(ctx).tab = MainActivity.TAB_APPS
+        val a = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        settle()
+        val home = a.pageOf(MainActivity.TAB_HOME)
+        assertFalse(home.made)
+        val root = a.findViewById<ViewGroup>(android.R.id.content).getChildAt(0)
+        root.dispatchApplyWindowInsets(WindowInsets.Builder().setInsets(WindowInsets.Type.systemBars(), Insets.of(0, 0, 0, 48)).build())
+        assertEquals(48, a.pageBottomInset)
+        a.show(MainActivity.TAB_HOME)
+        settle()
+        assertTrue(home.made)
+        assertEquals(Kit.dp(a, 24) + 48, (home.view() as ViewGroup).getChildAt(0).paddingBottom)
     }
 
     @Test

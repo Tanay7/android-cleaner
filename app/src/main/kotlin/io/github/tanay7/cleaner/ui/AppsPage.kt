@@ -28,7 +28,7 @@ class AppsPage(a: MainActivity) : Page(a) {
     }
 
     override fun insets() {
-        if (::listView.isInitialized) listView.setPadding(dp(16), dp(4), dp(16), dp(24) + a.pageBottomInset)
+        listView.setPadding(dp(16), dp(4), dp(16), dp(24) + a.pageBottomInset)
     }
 
     override fun actions(bar: LinearLayout) {
