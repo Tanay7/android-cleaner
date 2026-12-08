@@ -95,6 +95,16 @@ class ScannerTest {
     }
 
     @Test
+    fun anInstalledAppsFolderIsNeverALeftoverWhateverAMarkerSays() = TestTree().use { t ->
+        // The database names an old owner for the folder of an installed app, and an installed owner for the folder
+        // of a removed one: either way, a folder an installed app has stays.
+        val clutter = Clutter.parse(sequenceOf("Android/media/com.installed.app\t\tcom.installed.app.old", "Android/media/com.gone.app\t\tcom.installed.app"))
+        t.file("Android/media/com.installed.app/a.jpg", 200)
+        t.file("Android/media/com.gone.app/a.jpg", 200)
+        assertNull(scan(t, clutter = clutter).of(Cat.LEFTOVERS))
+    }
+
+    @Test
     fun noLeftoversWhenAppsCantBeRead() = TestTree().use { t ->
         t.file("com.removed.app/data.bin", 300)
         assertNull(scan(t, installed = emptySet()).of(Cat.LEFTOVERS))

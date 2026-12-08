@@ -73,6 +73,12 @@ object Jobs {
 
     fun guard(ctx: Context): Guard = Guard(Storage.volumes(ctx).map { it.path }, Prefs(ctx).exclusions)
 
+    /**
+     * Held while the bin changes: the scan's emptying of what waited its days never meets a cleanup moving files in
+     * (tidying a holder made a moment before its file moves) or a put back.
+     */
+    private val binLock = Any()
+
     // ------------------------------------------------------------------ the scan: junk, folder sizes, largest files
 
     @Volatile var snapshot: Snapshot? = null
@@ -109,7 +115,7 @@ object Jobs {
                 val guard = Guard(volumes.map { it.path }, prefs.exclusions)
                 // What has waited its days in the bin goes for good first (a week, if the bin was turned off since).
                 val bin = Bin(guard)
-                runCatching { bin.expire(prefs.binDays.takeIf { it > 0 } ?: 7) }.getOrNull()?.let { r ->
+                synchronized(binLock) { runCatching { bin.expire(prefs.binDays.takeIf { it > 0 } ?: 7) }.getOrNull() }?.let { r ->
                     if (r.freed > 0) prefs.freedTotal = prefs.freedTotal + r.freed
                 }
                 val scanner = Scanner(
@@ -142,11 +148,15 @@ object Jobs {
         return s.found.filter { prefs.ticked(it.cat) }.flatMap { f -> f.items.filter { it.path !in unticked } }
     }
 
-    fun selectedBytes(ctx: Context): Long = selected(ctx).sumOf { it.size }
-
-    /** The safe kinds only, all of them (Home's one-tap clean). */
-    fun safeJunk(snap: Snapshot? = snapshot): List<Item> =
-        snap?.found?.filter { it.cat.safe }?.flatMap { f -> f.items.filter { it.path !in unticked } }.orEmpty()
+    /**
+     * The safe kinds you haven't unticked, less what you unticked one by one, kind by kind: what Home's one-tap clean
+     * and the automatic cleanup delete.
+     */
+    fun safeJunk(ctx: Context, snap: Snapshot? = snapshot): List<Found> {
+        val prefs = Prefs(ctx)
+        return snap?.found.orEmpty().filter { it.cat.safe && prefs.ticked(it.cat) }
+            .mapNotNull { f -> f.items.filter { it.path !in unticked }.takeIf { it.isNotEmpty() }?.let { Found(f.cat, it) } }
+    }
 
     // ------------------------------------------------------------------ cleaning
 
@@ -158,10 +168,11 @@ object Jobs {
     /**
      * Deletes [items] (each checked once more as it goes), then takes what's gone out of what the scan found, so every
      * screen is right at once without scanning again; [done] gets what was freed. With the bin on, what [mine] picks
-     * (by default, junk of the kinds that may hold your files) goes to the bin instead.
+     * (by default, junk of the kinds that may hold your files) goes to the bin instead. False (and [done] isn't called)
+     * if there's nothing to delete or another cleanup is running.
      */
-    fun clean(ctx: Context, items: List<Item>, mine: ((Item) -> Boolean)? = null, done: (Report) -> Unit = {}) {
-        if (items.isEmpty() || !claim()) return
+    fun clean(ctx: Context, items: List<Item>, mine: ((Item) -> Boolean)? = null, done: (Report) -> Unit = {}): Boolean {
+        if (items.isEmpty() || !claim()) return false
         val app = ctx.applicationContext
         if (scanning) {
             // What a scan finds while files go wouldn't be right: it starts again once they're gone.
@@ -178,22 +189,25 @@ object Jobs {
             var gone: List<Item> = emptyList()
             var moved: Set<String> = emptySet()
             var binItems: List<Item>? = null
-            val guard = guard(app)
+            var guard: Guard? = null
             try {
+                val g = guard(app).also { guard = it }
                 val prefs = Prefs(app)
-                val bin = Bin(guard)
+                val bin = Bin(g)
                 val binOn = prefs.binDays > 0
-                report = Deleter(guard, bin = bin.takeIf { binOn }, toBin = toBin).delete(items) { d, _ -> cleanDone = d }
+                synchronized(binLock) {
+                    report = Deleter(g, bin = bin.takeIf { binOn }, toBin = toBin).delete(items) { d, _ -> cleanDone = d }
+                    runCatching { bin.tidy() }
+                }
                 gone = items.filter { Stat.of(it.path) == null }
                 if (report.inBin.isNotEmpty()) moved = gone.filter { toBin(it) && !inBin(it.path) }.map { it.path }.toHashSet()
                 tellMediaIndex(app, gone.map { it.path } + report.inBin)
-                runCatching { bin.tidy() }
                 if (report.inBin.isNotEmpty() || items.any { inBin(it.path) }) binItems = bin.items(Storage.volumes(app))
                 prefs.freedTotal = prefs.freedTotal + report.freed
                 lastReport = report
             } finally {
                 main.post {
-                    forget(gone, moved) { p -> guard.rootOf(p)?.let { "$it/${Bin.DIR}" } }
+                    forget(gone, moved) { p -> guard?.rootOf(p)?.let { "$it/${Bin.DIR}" } }
                     binItems?.let { showBin(it) }
                     cleaning = false
                     done(report)
@@ -202,6 +216,7 @@ object Jobs {
                 }
             }
         }
+        return true
     }
 
     /** Takes the right to delete: one cleanup at a time, by hand or on a schedule. */
@@ -236,14 +251,14 @@ object Jobs {
             val volumes = Storage.volumes(app)
             val guard = Guard(volumes.map { it.path }, prefs.exclusions)
             val bin = Bin(guard)
-            val expired = runCatching { bin.expire(prefs.binDays.takeIf { it > 0 } ?: 7) }.getOrDefault(Report.NONE)
+            val expired = synchronized(binLock) { runCatching { bin.expire(prefs.binDays.takeIf { it > 0 } ?: 7) }.getOrDefault(Report.NONE) }
             if (expired.deleted > 0) binItems = bin.items(volumes)
             val found = Scanner(
                 volumes, guard, clutter, appJunk, Apps.installed(app), { path -> Apps.apkInfo(app, path) },
                 Scanner.Options(oldDownloadDays = prefs.oldDownloadDays, largeCount = 0), Walker(threads = 2, cancel = cancel),
             ).run()
             if (cancel.get()) return false
-            val items = found.found.filter { it.cat.safe && prefs.ticked(it.cat) }.flatMap { f -> f.items.filter { it.path !in unticked } }
+            val items = safeJunk(app, found).flatMap { it.items }
             cleanTotal = items.size
             val report = Deleter(guard, cancel).delete(items) { d, _ -> cleanDone = d }
             gone = items.filter { Stat.of(it.path) == null }
@@ -255,7 +270,9 @@ object Jobs {
             return !cancel.get()
         } finally {
             main.post {
-                forget(gone)
+                // Out of what the app found before, only what it had found: what's new since was never counted there.
+                val known = snapshot?.found?.flatMapTo(HashSet()) { f -> f.items.map { it.path } }.orEmpty()
+                forget(gone.filter { it.path in known })
                 binItems?.let { showBin(it) }
                 cleaning = false
                 if (wantScan && !scanning) scan(app)
@@ -281,9 +298,9 @@ object Jobs {
         return items.count { toBin(it) && !inBin(it.path) }
     }
 
-    /** Puts items back from the bin, then scans again so they're counted where they are. */
-    fun putBack(ctx: Context, paths: List<String>, done: (back: Int, failed: Int) -> Unit) {
-        if (paths.isEmpty() || !claim()) return
+    /** Puts items back from the bin, then scans again so they're counted where they are. False if another cleanup runs. */
+    fun putBack(ctx: Context, paths: List<String>, done: (back: Int, failed: Int) -> Unit): Boolean {
+        if (paths.isEmpty() || !claim()) return false
         val app = ctx.applicationContext
         cleanDone = 0
         cleanTotal = paths.size
@@ -292,11 +309,13 @@ object Jobs {
             val back = ArrayList<String>()
             try {
                 val bin = Bin(guard(app))
-                for (p in paths) {
-                    runCatching { bin.at(p)?.let { bin.restore(it) } }.getOrNull()?.let { back += it }
-                    cleanDone++
+                synchronized(binLock) {
+                    for (p in paths) {
+                        runCatching { bin.at(p)?.let { bin.restore(it) } }.getOrNull()?.let { back += it }
+                        cleanDone++
+                    }
+                    runCatching { bin.tidy() }
                 }
-                runCatching { bin.tidy() }
                 // Galleries and players show them again.
                 tellMediaIndex(app, back)
             } finally {
@@ -311,6 +330,7 @@ object Jobs {
                 }
             }
         }
+        return true
     }
 
     /** The bin's kind in what the scan found, as it is now. */
@@ -453,9 +473,10 @@ object Jobs {
         return out
     }
 
-    fun cleanDupes(ctx: Context, done: (Report) -> Unit) {
+    /** Deletes [dupesToDelete] (your own files: to the bin, when it's on). False if nothing goes or another cleanup runs. */
+    fun cleanDupes(ctx: Context, done: (Report) -> Unit): Boolean {
         val items = dupesToDelete()
-        clean(ctx, items, { true }) { report ->
+        return clean(ctx, items, { true }) { report ->
             val r = dupes
             if (r != null) {
                 // Drop what's gone; a group with one copy left isn't a group any more.
@@ -463,7 +484,7 @@ object Jobs {
                     val left = g.files.filter { Stat.of(it.path) != null }
                     if (left.size > 1) DupeGroup(g.size, left) else null
                 }
-                dupes = DupeResult(groups, r.filesSeen, r.tookMs, r.at)
+                dupes = DupeResult(groups, r.filesSeen, r.tookMs, r.at, r.minSize)
                 dupeTicked.retainAll(groups.flatMap { g -> g.files.map { it.path } }.toSet())
             }
             done(report)
@@ -493,7 +514,4 @@ object Jobs {
             }
         }
     }
-
-    /** Bytes of junk in a kind, less what was unticked. */
-    fun bytesOf(cat: Cat): Long = snapshot?.of(cat)?.items?.filter { it.path !in unticked }?.sumOf { it.size } ?: 0
 }

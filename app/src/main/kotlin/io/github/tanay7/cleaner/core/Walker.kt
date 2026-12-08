@@ -124,7 +124,11 @@ class Walker(
             } catch (_: Throwable) {
                 // An unreadable or vanished folder: the rest of the walk goes on.
             }
-            if (sub.isNotEmpty()) ForkJoinTask.invokeAll(sub)
+            // Nor does a subfolder's failure end it (folders nested a thousand deep can run a thread out of stack).
+            if (sub.isNotEmpty()) try {
+                ForkJoinTask.invokeAll(sub)
+            } catch (_: Throwable) {
+            }
         }
     }
 

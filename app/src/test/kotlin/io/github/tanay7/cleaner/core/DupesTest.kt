@@ -48,6 +48,29 @@ class DupesTest {
     }
 
     @Test
+    fun theProgressEndsAtItsEnd() = TestTree().use { t ->
+        // Every way a file is settled counts it once: a sample of its own, a small file read whole, a full hash that
+        // agrees and one that doesn't.
+        val big = Random(4).nextBytes(100_000)
+        t.bytes("a/big.bin", big)
+        t.bytes("b/big.bin", big)
+        t.bytes("c/big.bin", big.copyOf().also { it[30_000] = (it[30_000] + 1).toByte() })
+        t.bytes("d/other.bin", Random(5).nextBytes(100_000))
+        t.bytes("e/small.txt", ByteArray(700) { 7 })
+        t.bytes("f/small.txt", ByteArray(700) { 7 })
+        // And one that can't be read (where reading can fail at all: not for root).
+        val locked = t.bytes("g/big.bin", big).apply { setReadable(false, false) }
+        val lockedSize = if (locked.canRead()) 0L else 100_000L
+        if (lockedSize == 0L) locked.delete()
+        val f = DupeFinder(listOf(t.volume()), Guard(listOf(t.root)), 1)
+        val r = f.run()
+        assertEquals(2, r.groups.size)
+        assertEquals(setOf(t.path("a/big.bin"), t.path("b/big.bin")), r.groups.first { it.size == 100_000L }.files.map { it.path }.toSet())
+        assertEquals(4 * 100_000L + 2 * 700L + lockedSize, f.toHash.get())
+        assertEquals(f.toHash.get(), f.hashed.get())
+    }
+
+    @Test
     fun copyNamesRankLower() {
         val camera = DupeFinder.rank("/s/DCIM/Camera/IMG_20240101_101010.jpg")
         val copy = DupeFinder.rank("/s/DCIM/Camera/IMG_20240101_101010 (1).jpg")

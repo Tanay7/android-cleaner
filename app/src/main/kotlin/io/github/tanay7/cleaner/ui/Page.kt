@@ -416,10 +416,10 @@ object Thumbs {
     }
 }
 
-/** Small jobs for the screens, off the main thread (reading a folder, say); [done] runs on the main thread. */
+/** Small jobs for the screens, one at a time, off the main thread (reading a folder, say); [done] runs on the main thread. */
 object Bg {
     private val main = Handler(Looper.getMainLooper())
-    private val pool = ThreadPoolExecutor(1, 2, 20, TimeUnit.SECONDS, java.util.concurrent.LinkedBlockingQueue()) { r ->
+    private val pool = ThreadPoolExecutor(1, 1, 20, TimeUnit.SECONDS, java.util.concurrent.LinkedBlockingQueue()) { r ->
         Thread(r, "screens").apply { isDaemon = true }
     }.apply { allowCoreThreadTimeOut(true) }
 

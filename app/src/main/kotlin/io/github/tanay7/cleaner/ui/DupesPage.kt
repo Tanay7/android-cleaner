@@ -106,7 +106,7 @@ class DupesPage(a: MainActivity) : Page(a) {
         }
         if (r.groups.isEmpty()) {
             val card = Kit.card(a)
-            card.addView(Kit.empty(a, "✨", "No identical files", "Looked at ${Fmt.count(r.filesSeen, "file")} of ${Prefs.DUPE_SIZE_NAMES[prefs.dupeMin].lowercase()} size.", "Look again") { Jobs.findDupes(a) })
+            card.addView(Kit.empty(a, "✨", "No identical files", "Looked at ${Fmt.count(r.filesSeen, "file")}${if (r.minSize > 1) " of ${smallest(r.minSize)} or more" else ""}.", "Look again") { Jobs.findDupes(a) })
             out += block(card, 4, 8)
             out += block(intro(), 4, 8)
             rows.set(out)
@@ -127,11 +127,15 @@ class DupesPage(a: MainActivity) : Page(a) {
         rows.set(out)
     }
 
+    /** "100 KB", as Settings name the sizes. */
+    private fun smallest(bytes: Long): String =
+        Prefs.DUPE_SIZES.indexOf(bytes).takeIf { it >= 0 }?.let { Prefs.DUPE_SIZE_NAMES[it].removeSuffix("+") } ?: Fmt.size(bytes)
+
     private fun intro(): View = Kit.card(a).apply {
         addView(Kit.glyph(a, R.drawable.ic_copy, Look.ink(a), 44))
         addView(Kit.bold(a, "Find identical files", 18f).apply { setPadding(0, dp(12), 0, dp(4)) })
         addView(Kit.text(a, "Files of the same size are compared by samples, then by a SHA-256 of all their bytes, so only true copies are shown. " +
-            "Hidden files, caches and protected folders are left out. In each group the original stays: the camera's or your own folders' oldest copy.", 14f, R.color.text2))
+            "Hidden files and folders (thumbnail caches among them) and protected folders are left out. In each group the original stays: the camera's or your own folders' oldest copy.", 14f, R.color.text2))
         addView(Kit.bold(a, "Smallest file to compare", 14f, R.color.text2).apply { setPadding(0, dp(16), 0, dp(8)) })
         addView(Kit.segmented(a, Prefs.DUPE_SIZE_NAMES, prefs.dupeMin) { prefs.dupeMin = it }, Kit.lp(MATCH, WRAP))
         addView(Kit.button(a, "Find duplicates", 0) { Jobs.findDupes(a) }, Kit.margins(a, MATCH, WRAP, 0, 16, 0, 2))
@@ -235,7 +239,7 @@ class DupesPage(a: MainActivity) : Page(a) {
         val bytes = del.sumOf { it.size }
         a.confirm("Delete ${Fmt.count(del.size, "copy", "copies")}?",
             "${Fmt.size(bytes)}. One copy of every file stays where it is. " + a.binNote(Jobs.binCount(a, del) { true }, del.size), "Delete") {
-            Jobs.cleanDupes(a) { a.reportCleaned(it) }
+            if (!Jobs.cleanDupes(a) { a.reportCleaned(it) }) a.snack(MainActivity.BUSY)
         }
     }
 }

@@ -347,12 +347,15 @@ class ScreensTest {
 
     @Test
     fun cleaningTheSafeJunkFromHome() {
+        // A safe kind you unticked in Junk stays, whatever button you press.
+        Prefs(ctx).tick(Cat.THUMBS, false)
         val a = main()
         settle()
-        val safe = Jobs.safeJunk()
+        val safe = Jobs.safeJunk(ctx).flatMap { it.items }
         val bytes = safe.sumOf { it.size }
         assertTrue(safe.isNotEmpty())
-        val risky = Jobs.snapshot!!.found.filter { !it.cat.safe }.flatMap { it.items }
+        val kept = Jobs.snapshot!!.found.filter { !it.cat.safe || it.cat == Cat.THUMBS }.flatMap { it.items }
+        assertTrue(kept.any { it.path == t.path("DCIM/.thumbnails/1.jpg") })
         // Home's big button asks first…
         val home = a.pageOf(MainActivity.TAB_HOME).view()
         val button = findText(home, "Clean ")
@@ -370,9 +373,12 @@ class ScreensTest {
         assertFalse(Jobs.cleaning)
         assertEquals(bytes, Jobs.lastReport!!.freed)
         for (it in safe) assertNull(it.path, Stat.of(it.path))
-        for (it in risky) assertNotNull(it.path, Stat.of(it.path))
-        assertTrue(Jobs.safeJunk().isEmpty())
+        for (it in kept) assertNotNull(it.path, Stat.of(it.path))
+        assertTrue(Jobs.safeJunk(ctx).isEmpty())
         assertEquals(bytes, Prefs(ctx).freedTotal)
+        // Every safe kind unticked: Home says so, and leads to where they're ticked.
+        settle()
+        assertNotNull(findText(home, "Open Junk"))
         assertTrue(File(t.path("DCIM/Camera")).list()!!.isNotEmpty())
     }
 
@@ -442,17 +448,25 @@ class ScreensTest {
         assertTrue(job.isPersisted)
         assertTrue(job.isRequireBatteryNotLow)
         // A run: the safe kinds go, the others stay.
-        val safe = Jobs.safeJunk()
+        val safe = Jobs.safeJunk(ctx).flatMap { it.items }
         val risky = Jobs.snapshot!!.found.filter { !it.cat.safe }.flatMap { it.items }
         assertTrue(safe.isNotEmpty())
+        // Junk made since the last scan goes too, but the sizes the app showed never counted it: they lose only
+        // what they had.
+        val dcim = t.path("DCIM")
+        val dcimBefore = Jobs.snapshot!!.dirs.getValue(dcim).total
+        val knownInDcim = safe.filter { it.path.startsWith("$dcim/") }.sumOf { it.size }
+        t.file("DCIM/.thumbnails/new.jpg", 5_000_000)
         assertTrue(Jobs.autoClean(ctx))
         shadowOf(Looper.getMainLooper()).idle()
         assertFalse(Jobs.cleaning)
+        assertNull(Stat.of(t.path("DCIM/.thumbnails/new.jpg")))
+        assertEquals(dcimBefore - knownInDcim, Jobs.snapshot!!.dirs.getValue(dcim).total)
         for (it in safe) assertNull(it.path, Stat.of(it.path))
         for (it in risky) assertNotNull(it.path, Stat.of(it.path))
-        assertEquals(safe.sumOf { it.size }, Prefs(ctx).autoFreed)
+        assertEquals(safe.sumOf { it.size } + 5_000_000, Prefs(ctx).autoFreed)
         assertTrue(Prefs(ctx).autoLast > 0)
-        assertTrue(Jobs.safeJunk().isEmpty())
+        assertTrue(Jobs.safeJunk(ctx).isEmpty())
         val a = main()
         shot(a, "14-home-after-auto-clean")
         val st = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
@@ -471,6 +485,61 @@ class ScreensTest {
         Prefs(ctx).autoDays = 0
         AutoClean.schedule(ctx)
         assertNull(js.getPendingJob(AutoClean.JOB_ID))
+    }
+
+    @Test
+    fun homeShowsWhatFillsTheStorage() {
+        // The biggest folders at the top of the phone's storage, each opening in Files.
+        val a = main()
+        settle()
+        val home = a.pageOf(MainActivity.TAB_HOME).view()
+        for (name in listOf("Movies", "DCIM", "Music")) assertNotNull(name, find(home) { it is android.widget.TextView && it.text.toString() == name })
+        (find(home) { it is android.widget.TextView && it.text.toString() == "Movies" }!!.parent as View).performClick()
+        settle()
+        assertEquals(MainActivity.TAB_FILES, Prefs(ctx).tab)
+        assertTrue(a.pageOf(MainActivity.TAB_FILES).canGoBack())
+    }
+
+    @Test
+    fun madeAgainOnTheTabYouWereOn() {
+        // Opened on a tab (as Photo Cleaner opens the app), then moved on, then rotated: still where you moved to.
+        val c = Robolectric.buildActivity(MainActivity::class.java, MainActivity.open(ctx, MainActivity.TAB_JUNK)).setup()
+        assertEquals(MainActivity.TAB_JUNK, Prefs(ctx).tab)
+        c.get().show(MainActivity.TAB_FILES)
+        c.recreate()
+        settle()
+        assertEquals(MainActivity.TAB_FILES, Prefs(ctx).tab)
+    }
+
+    @Test
+    fun oneCleanupAtATime() {
+        val a = main()
+        settle()
+        Jobs.cleaning = true
+        try {
+            assertFalse(Jobs.clean(ctx, Jobs.safeJunk(ctx).flatMap { it.items }))
+            assertFalse(Jobs.cleanDupes(ctx) {})
+            assertFalse(Jobs.putBack(ctx, listOf(t.path("x"))) { _, _ -> })
+            // Asked by hand while another runs (one on its own, say): told so, nothing happens.
+            a.deleteWithConfirm(listOf(Jobs.safeJunk(ctx).first().items.first()), "it")
+            (ShadowDialog.getLatestDialog() as AlertDialog).getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+            settle()
+            assertNotNull(find(a.window.decorView) { it is android.widget.TextView && it.text.toString() == MainActivity.BUSY })
+        } finally {
+            Jobs.cleaning = false
+        }
+        assertNotNull(Stat.of(Jobs.safeJunk(ctx).first().items.first().path))
+    }
+
+    @Test
+    fun backFromAFolderOfACardTakenOut() {
+        val a = main()
+        val files = a.pageOf(MainActivity.TAB_FILES)
+        a.openFolder("/storage/0A1B-2C3D/DCIM/Camera")
+        settle()
+        assertTrue(files.canGoBack())
+        files.goBack()
+        assertFalse("back where the tab starts", files.canGoBack())
     }
 
     private fun findText(v: View, start: String): View? {

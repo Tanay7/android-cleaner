@@ -60,7 +60,8 @@ class MainActivity : Activity() {
         savedInstanceState?.let { b -> pages.forEach { it.restore(b) } }
         wide = resources.configuration.screenWidthDp >= 600
         build()
-        show(intent?.getIntExtra(EXTRA_TAB, -1)?.takeIf { it >= 0 } ?: prefs.tab.coerceIn(0, pages.size - 1))
+        // A tab asked for opens once: made again (rotated, a new look), the screen stays on the tab you were on.
+        show(intent?.getIntExtra(EXTRA_TAB, -1)?.takeIf { it >= 0 && savedInstanceState == null } ?: prefs.tab.coerceIn(0, pages.size - 1))
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -272,10 +273,11 @@ class MainActivity : Activity() {
         val bytes = items.sumOf { it.size }
         confirm("Delete $what?", "${Fmt.count(items.size, "item")}${if (bytes > 0) ", " + Fmt.size(bytes) else ""}. " +
             binNote(Jobs.binCount(this, items, mine), items.size) + " Anything that changed since the scan is left alone.", "Delete") {
-            Jobs.clean(this, items, mine) { r ->
+            val started = Jobs.clean(this, items, mine) { r ->
                 reportCleaned(r)
                 after()
             }
+            if (!started) snack(BUSY)
         }
     }
 
@@ -304,16 +306,13 @@ class MainActivity : Activity() {
 
     /** Takes items out of the bin, back where they were. */
     fun putBack(paths: List<String>) {
-        if (Jobs.cleaning) {
-            snack("Wait until cleaning is done")
-            return
-        }
-        Jobs.putBack(this, paths) { back, failed ->
+        val started = Jobs.putBack(this, paths) { back, failed ->
             snack(buildString {
                 append(if (back > 0) "${Fmt.count(back, "item")} put back" else "Nothing put back")
                 if (failed > 0) append(" · ${Fmt.count(failed, "item")} couldn't be")
             })
         }
+        if (!started) snack(BUSY)
     }
 
     /** A small menu of actions for one file or folder. */
@@ -413,6 +412,8 @@ class MainActivity : Activity() {
     }
 
     companion object {
+        /** When a cleanup (by hand or on its own) is running already. */
+        const val BUSY = "Wait until cleaning is done"
         const val EXTRA_TAB = "tab"
         private const val REQ_CLEAR_CACHES = 7
         const val TAB_HOME = 0

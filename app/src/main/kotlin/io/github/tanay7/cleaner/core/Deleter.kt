@@ -41,7 +41,7 @@ class Deleter(
             if (cancel.get()) break
             val r = try {
                 one(item)
-            } catch (t: Throwable) {
+            } catch (_: Throwable) {
                 Report(0, 0, 0, listOf(item.path))
             }
             freed += r.freed

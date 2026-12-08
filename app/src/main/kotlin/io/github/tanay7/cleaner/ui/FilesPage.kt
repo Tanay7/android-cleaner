@@ -109,7 +109,13 @@ class FilesPage(a: MainActivity) : Page(a) {
         } else {
             val p = path ?: return
             val vols = volumes()
-            path = if (vols.any { it.path == p }) (if (vols.size > 1) null else p) else p.substringBeforeLast('/')
+            val vol = vols.firstOrNull { p == it.path || p.startsWith(it.path + "/") }
+            path = when {
+                // On a card that was taken out: back where the tab starts.
+                vol == null -> home()
+                p == vol.path -> if (vols.size > 1) null else p
+                else -> p.substringBeforeLast('/')
+            }
         }
         changed()
     }
@@ -215,7 +221,7 @@ class FilesPage(a: MainActivity) : Page(a) {
         val name = vol?.name ?: p.substringAfterLast('/')
         head.addView(Kit.single(Kit.bold(a, name, 20f)))
         val sub = when {
-            d != null -> "${Fmt.size(d.total)} · ${Fmt.count(d.totalFiles, "file")}" + (snap?.let { " · measured ${Fmt.age(it.at).let { s -> if (s == "today") "today" else s }}" } ?: "")
+            d != null -> "${Fmt.size(d.total)} · ${Fmt.count(d.totalFiles, "file")}" + (snap?.let { " · measured ${Fmt.age(it.at)}" } ?: "")
             snap == null && Jobs.scanning -> "Measuring your storage…"
             snap == null -> "Scan to see the size of every folder"
             else -> "Not measured: new since the scan"

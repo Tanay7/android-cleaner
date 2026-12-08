@@ -55,7 +55,10 @@ class Guard(roots: Collection<String>, exclusions: Collection<String> = emptyLis
             "notifications", "photos", "pictures", "podcasts", "recordings", "ringtones", "video",
         )
 
-        /** Android's own tree: the folder, and what apps keep privately (Android/data, Android/obb). */
+        /**
+         * What's never deleted itself: the standard top-level folders (Android among them), Android/media, Android/data
+         * and Android/obb with all in the last two (apps' private files), and the bin's own folders.
+         */
         fun isProtectedRel(rel: String): Boolean {
             val r = rel.lowercase()
             if ('/' !in r && r in STANDARD_DIRS) return true

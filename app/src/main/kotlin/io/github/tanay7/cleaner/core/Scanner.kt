@@ -250,11 +250,13 @@ class Scanner(
     private fun leftovers(): List<Item> {
         if (installed.isEmpty()) return emptyList()
         val all = hits.toList()
-        val alive = all.filter { it.alive }.map { it.path.lowercase() }
+        val alive = all.filter { it.alive }.mapTo(HashSet()) { it.path.lowercase() }
         val dead = all.filter { !it.alive }.distinctBy { it.path.lowercase() }.filter { h ->
             val p = h.path.lowercase()
-            // An installed app's folder inside it would go too.
-            alive.none { it.startsWith("$p/") } && !guard.holdsExcluded(h.path) && guard.relOf(h.path)?.let { !Guard.isProtectedRel(it) } == true
+            // Not a folder an installed app has (one marker can say an app is gone while another says the folder is an
+            // installed app's own), nor one holding such a folder: that would go too.
+            p !in alive && alive.none { it.startsWith("$p/") } && !guard.holdsExcluded(h.path) &&
+                guard.relOf(h.path)?.let { !Guard.isProtectedRel(it) } == true
         }
         val deadPaths = dead.map { it.path.lowercase() }
         val outer = dead.filter { h -> val p = h.path.lowercase(); deadPaths.none { p.startsWith("$it/") } }

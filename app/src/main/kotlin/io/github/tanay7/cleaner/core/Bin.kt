@@ -104,30 +104,35 @@ class Bin(private val guard: Guard) {
 
     /**
      * Puts an item back where it was, under a new name if something has taken its place (as File Explorer does), and
-     * makes the folders on the way if they went too. Returns where it is now, or null if it couldn't.
+     * makes the folders on the way if they went too; if they can't be made (a file has taken a folder's name), into
+     * Download. Returns where it is now, or null if it couldn't.
      */
     fun restore(e: Entry): String? {
         if (Stat.of(e.path) == null) return null
-        val target = free(e.origin)
-        val parent = File(target).parentFile ?: return null
-        if (!parent.isDirectory && !parent.mkdirs()) return null
-        if (!File(e.path).renameTo(File(target))) return null
-        File(e.holder).delete()
-        File(e.holder + NOTE).delete()
-        return target
+        val root = guard.rootOf(e.path) ?: return null
+        for (to in listOf(e.origin, "$root/Download/${e.itemName}")) {
+            val target = free(to, e.dir)
+            val parent = File(target).parentFile ?: continue
+            if (!parent.isDirectory && !parent.mkdirs()) continue
+            if (!File(e.path).renameTo(File(target))) continue
+            File(e.holder).delete()
+            File(e.holder + NOTE).delete()
+            return target
+        }
+        return null
     }
 
-    /** [path], or "name (2).ext" and so on beside it if that's taken. */
-    private fun free(path: String): String {
+    /** [path], or "name (2).ext" ("name (2)" for a [dir]) and so on beside it if that's taken. */
+    private fun free(path: String, dir: Boolean): String {
         if (Stat.of(path) == null) return path
-        val dir = path.substringBeforeLast('/')
+        val parent = path.substringBeforeLast('/')
         val name = path.substringAfterLast('/')
-        val dot = name.lastIndexOf('.').takeIf { it > 0 } ?: name.length
+        val dot = name.lastIndexOf('.').takeIf { it > 0 && !dir } ?: name.length
         val base = name.substring(0, dot)
         val ext = name.substring(dot)
         var n = 2
         while (true) {
-            val p = "$dir/$base ($n)$ext"
+            val p = "$parent/$base ($n)$ext"
             if (Stat.of(p) == null) return p
             n++
         }

@@ -14,15 +14,16 @@ class DupeGroup(val size: Long, val files: List<Item>) {
     val wasted: Long get() = size * (files.size - 1)
 }
 
-class DupeResult(val groups: List<DupeGroup>, val filesSeen: Int, val tookMs: Long, val at: Long = System.currentTimeMillis()) {
+/** What a search found, among [filesSeen] files, comparing those of [minSize] bytes or more. */
+class DupeResult(val groups: List<DupeGroup>, val filesSeen: Int, val tookMs: Long, val at: Long = System.currentTimeMillis(), val minSize: Long = 1) {
     val wasted: Long = groups.sumOf { it.wasted }
     val copies: Int = groups.sumOf { it.files.size - 1 }
 }
 
 /**
  * Finds identical files of any kind: files of one size are compared by samples of their start, middle and end, and
- * those that still agree by a SHA-256 of their whole content, read on several threads. Hidden files and folders,
- * thumbnail caches, Android's trash and protected folders are left out.
+ * those that still agree by a SHA-256 of their whole content, read on several threads. Hidden files and folders (so
+ * thumbnail caches, Android's trash and the bin), files of no bytes and protected folders are left out.
  */
 class DupeFinder(
     private val volumes: List<Volume>,
@@ -67,13 +68,15 @@ class DupeFinder(
             pool.shutdownNow()
         }
         groups.sortByDescending { it.wasted }
-        return DupeResult(groups, walker.progress.files.get(), System.currentTimeMillis() - started)
+        return DupeResult(groups, walker.progress.files.get(), System.currentTimeMillis() - started, minSize = minSize.coerceAtLeast(1))
     }
 
     private fun split(same: List<Item>): List<DupeGroup> {
         if (cancel.get()) return emptyList()
         val size = same[0].size
         val bySample = same.groupBy { runCatching { sample(it.path, size) }.getOrNull() }.filterKeys { it != null }
+        // Files that couldn't be read count as read, so the progress reaches its end.
+        hashed.addAndGet(size * (same.size - bySample.values.sumOf { it.size }))
         val out = ArrayList<DupeGroup>()
         for ((_, files) in bySample) {
             if (files.size < 2) {
@@ -85,7 +88,7 @@ class DupeFinder(
                 hashed.addAndGet(size * files.size)
                 mapOf("all" to files)
             } else {
-                files.groupBy { runCatching { fullHash(it.path) }.getOrNull() }.filterKeys { it != null }
+                files.groupBy { fullHash(it.path, size) }.filterKeys { it != null }
             }
             for ((_, copies) in byHash) if (copies.size > 1) out += DupeGroup(size, orderForKeeping(copies))
         }
@@ -110,25 +113,34 @@ class DupeFinder(
         return md.digest().toHex()
     }
 
-    private fun fullHash(path: String): String {
-        val md = MessageDigest.getInstance("SHA-256")
-        RandomAccessFile(path, "r").use { f ->
-            val buf = ByteArray(1 shl 18)
-            while (true) {
-                if (cancel.get()) throw InterruptedException()
-                val n = f.read(buf)
-                if (n < 0) break
-                md.update(buf, 0, n)
-                hashed.addAndGet(n.toLong())
+    /** The SHA-256 of a whole file, or null if it couldn't be read; what it didn't read counts as read, for the progress. */
+    private fun fullHash(path: String, size: Long): String? {
+        var read = 0L
+        try {
+            val md = MessageDigest.getInstance("SHA-256")
+            RandomAccessFile(path, "r").use { f ->
+                val buf = ByteArray(1 shl 18)
+                while (true) {
+                    if (cancel.get()) return null
+                    val n = f.read(buf)
+                    if (n < 0) break
+                    md.update(buf, 0, n)
+                    read += n
+                    hashed.addAndGet(n.toLong())
+                }
             }
+            return md.digest().toHex()
+        } catch (_: Exception) {
+            return null
+        } finally {
+            if (read < size) hashed.addAndGet(size - read)
         }
-        return md.digest().toHex()
     }
 
     companion object {
         const val SAMPLE = 16 * 1024
 
-        private fun ByteArray.toHex(): String = joinToString("") { "%02x".format(it) }
+        private fun ByteArray.toHex(): String = java.util.HexFormat.of().formatHex(this)
 
         /**
          * The copy to keep first: one in the camera or your own folders over one in Download, a chat app's media or a

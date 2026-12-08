@@ -32,7 +32,8 @@ class AppsPage(a: MainActivity) : Page(a) {
     }
 
     override fun actions(bar: LinearLayout) {
-        a.addAction(bar, R.drawable.ic_sort, "Sort") { v ->
+        // Without usage access there's nothing to sort by but the name, which is how the list is then.
+        if (Storage.hasUsage(a)) a.addAction(bar, R.drawable.ic_sort, "Sort") { v ->
             a.itemMenu(v, SORTS.mapIndexed { i, s -> s to { prefs.appSort = i; changed() } })
         }
     }

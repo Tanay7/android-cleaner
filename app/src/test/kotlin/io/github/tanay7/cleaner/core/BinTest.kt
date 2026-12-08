@@ -54,6 +54,26 @@ class BinTest {
     }
 
     @Test
+    fun whenItsFolderCantBeMadeAgainItGoesToDownload() = TestTree().use { t ->
+        t.file("Notes/2026/list.txt", 10)
+        t.file("Albums/Trip.2025/a.jpg", 20)
+        val bin = Bin(Guard(listOf(t.root)))
+        bin.put(t.path("Notes/2026/list.txt"), 10)!!
+        bin.put(t.path("Albums/Trip.2025"), 20)!!
+        // A file now has the name of the folder it was in.
+        File(t.path("Notes/2026")).deleteRecursively()
+        t.file("Notes/2026", 5)
+        // And a folder has the name of the one that went: the one put back is "Trip.2025 (2)", not "Trip (2).2025".
+        t.folder("Albums/Trip.2025")
+        val es = bin.list().associateBy { it.itemName }
+        assertEquals(t.path("Download/list.txt"), bin.restore(es.getValue("list.txt")))
+        assertEquals(10L, File(t.path("Download/list.txt")).length())
+        assertEquals(t.path("Albums/Trip.2025 (2)"), bin.restore(es.getValue("Trip.2025")))
+        assertTrue(File(t.path("Albums/Trip.2025 (2)/a.jpg")).exists())
+        assertTrue(bin.list().isEmpty())
+    }
+
+    @Test
     fun aNoteLeadingElsewhereSendsItToDownload() = TestTree().use { t ->
         t.file("x.bin", 10)
         val bin = Bin(Guard(listOf(t.root)))

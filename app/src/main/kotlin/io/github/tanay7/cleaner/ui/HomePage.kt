@@ -151,20 +151,27 @@ class HomePage(a: MainActivity) : Page(a) {
                 heroButton.setOnClickListener { Jobs.scan(a) }
             }
             else -> {
-                val safe = Jobs.safeJunk(snap)
-                val bytes = safe.sumOf { it.size }
-                if (safe.isEmpty()) {
+                // The safe kinds, as ticked in Junk: what you unticked there stays.
+                val safe = Jobs.safeJunk(a, snap)
+                val items = safe.sumOf { it.count }
+                val bytes = safe.sumOf { it.bytes }
+                if (safe.isEmpty() && snap.found.any { it.cat.safe }) {
+                    state.text = "Nothing ticked to clean"
+                    sub.text = "You unticked the safe junk in Junk. Tick it there to clean it from here."
+                    heroButton.text = "Open Junk"
+                    heroButton.setOnClickListener { a.show(MainActivity.TAB_JUNK) }
+                } else if (safe.isEmpty()) {
                     state.text = "No junk to clean"
                     sub.text = "Nothing safe to delete was found. Have a look at duplicates and large files to free more."
                     heroButton.text = "Find duplicates"
                     heroButton.setOnClickListener { a.show(MainActivity.TAB_DUPES) }
                 } else {
                     state.text = "${Fmt.size(bytes)} of junk can go"
-                    val kinds = snap.found.filter { it.cat.safe && it.items.isNotEmpty() }.joinToString(", ") { it.cat.title.lowercase() }
-                    sub.text = "${Fmt.count(safe.size, "item")}: ${kinds.replaceFirstChar { it.uppercase() }}. Apps make what they need again; nothing you made."
+                    val kinds = safe.joinToString(", ") { it.cat.title.lowercase() }
+                    sub.text = "${Fmt.count(items, "item")}: ${kinds.replaceFirstChar { it.uppercase() }}. Apps make what they need again; nothing you made."
                     heroButton.text = "Clean ${Fmt.size(bytes)}"
                     heroButton.setOnClickListener {
-                        a.deleteWithConfirm(Jobs.safeJunk(), "the safe junk")
+                        a.deleteWithConfirm(Jobs.safeJunk(a).flatMap { it.items }, "the safe junk")
                     }
                 }
             }
@@ -200,7 +207,7 @@ class HomePage(a: MainActivity) : Page(a) {
         rest.addView(Kit.label(a, "What fills your storage"))
         val card = Kit.card(a)
         val colors = intArrayOf(col(R.color.primary), col(R.color.info), col(R.color.success), col(R.color.warning))
-        val top = root.subdirs.mapNotNull { snap.dirs[it] }.filter { it.total > 0 }.sortedByDescending { it.total }.take(4)
+        val top = root.subdirs.mapNotNull { snap.dirs["${vol.path}/$it"] }.filter { it.total > 0 }.sortedByDescending { it.total }.take(4)
         val other = (root.total - top.sumOf { it.total }).coerceAtLeast(0)
         val system = (usedBytes - root.total).coerceAtLeast(0)
         val parts = ArrayList<Pair<Float, Int>>()
