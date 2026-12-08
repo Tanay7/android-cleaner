@@ -53,6 +53,20 @@ class Prefs(context: Context) {
         get() = p.getInt("binDays", 7)
         set(v) = p.edit().putInt("binDays", v).apply()
 
+    /** Days between automatic cleanups ([AutoClean]); 0: off, the default. */
+    var autoDays: Int
+        get() = p.getInt("autoDays", 0)
+        set(v) = p.edit().putInt("autoDays", v).apply()
+
+    /** When the last automatic cleanup ran, and what it freed. */
+    var autoLast: Long
+        get() = p.getLong("autoLast", 0)
+        set(v) = p.edit().putLong("autoLast", v).apply()
+
+    var autoFreed: Long
+        get() = p.getLong("autoFreed", 0)
+        set(v) = p.edit().putLong("autoFreed", v).apply()
+
     /** Space freed by this app, in all. */
     var freedTotal: Long
         get() = p.getLong("freedTotal", 0)
@@ -75,6 +89,8 @@ class Prefs(context: Context) {
         const val LOOK_COUNT = 59
         const val ACCENT_TEAL = 13
         const val ACCENT_COUNT = 52
+        val AUTO_DAYS = intArrayOf(0, 1, 7)
+        val AUTO_DAY_NAMES = arrayOf("Off", "Every day", "Every week")
         val BIN_DAYS = intArrayOf(0, 7, 30)
         val BIN_DAY_NAMES = arrayOf("Off: delete for good at once", "1 week", "1 month")
         val DUPE_SIZES = longArrayOf(1, 100_000, 1_000_000, 10_000_000)

@@ -2,6 +2,7 @@ package io.github.tanay7.cleaner.ui
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.app.job.JobScheduler
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -25,6 +26,7 @@ import io.github.tanay7.cleaner.core.Snapshot
 import io.github.tanay7.cleaner.core.Stat
 import io.github.tanay7.cleaner.core.TestTree
 import io.github.tanay7.cleaner.sys.AppRow
+import io.github.tanay7.cleaner.sys.AutoClean
 import io.github.tanay7.cleaner.sys.Jobs
 import io.github.tanay7.cleaner.sys.Prefs
 import io.github.tanay7.cleaner.sys.Storage
@@ -401,6 +403,50 @@ class ScreensTest {
         assertEquals(copies.sumOf { it.size }, Jobs.lastReport!!.freed)
         assertTrue(Jobs.lastReport!!.inBin.isEmpty())
         assertNull(Jobs.snapshot!!.of(Cat.BIN))
+    }
+
+    @Test
+    fun cleaningOnItsOwn() {
+        // Off unless you turn it on; then on a schedule that survives a restart, while the battery isn't low.
+        val js = ctx.getSystemService(JobScheduler::class.java)
+        AutoClean.schedule(ctx)
+        assertNull(js.getPendingJob(AutoClean.JOB_ID))
+        Prefs(ctx).autoDays = 7
+        AutoClean.schedule(ctx)
+        val job = js.getPendingJob(AutoClean.JOB_ID)!!
+        assertEquals(7 * 86_400_000L, job.intervalMillis)
+        assertTrue(job.isPersisted)
+        assertTrue(job.isRequireBatteryNotLow)
+        // A run: the safe kinds go (installers are judged by the phone's own apps here), the others stay.
+        val safe = Jobs.safeJunk().filter { s -> Jobs.snapshot!!.of(Cat.APKS)?.items?.none { it.path == s.path } != false }
+        val risky = Jobs.snapshot!!.found.filter { !it.cat.safe }.flatMap { it.items }
+        assertTrue(safe.isNotEmpty())
+        assertTrue(Jobs.autoClean(ctx))
+        shadowOf(Looper.getMainLooper()).idle()
+        assertFalse(Jobs.cleaning)
+        for (it in safe) assertNull(it.path, Stat.of(it.path))
+        for (it in risky) assertNotNull(it.path, Stat.of(it.path))
+        assertEquals(safe.sumOf { it.size }, Prefs(ctx).autoFreed)
+        assertTrue(Prefs(ctx).autoLast > 0)
+        assertTrue(Jobs.safeJunk().all { s -> Jobs.snapshot!!.of(Cat.APKS)!!.items.any { it.path == s.path } })
+        val a = main()
+        shot(a, "14-home-after-auto-clean")
+        val st = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        shot(st, "15-settings")
+        // Down to Deleting: the bin and the automatic cleanup, with when it last ran.
+        val scroll = find(st.window.decorView) { it is android.widget.ScrollView } as android.widget.ScrollView
+        var v = find(scroll) { it is android.widget.TextView && it.text.toString() == "Bin" }!!
+        var y = 0
+        while (v !== scroll) {
+            y += v.top
+            v = v.parent as View
+        }
+        scroll.scrollTo(0, y - Kit.dp(st, 96))
+        assertNotNull(find(scroll) { it is android.widget.TextView && it.text.toString().contains("Last: today, freed ") })
+        shot(st, "15-settings-deleting")
+        Prefs(ctx).autoDays = 0
+        AutoClean.schedule(ctx)
+        assertNull(js.getPendingJob(AutoClean.JOB_ID))
     }
 
     private fun findText(v: View, start: String): View? {

@@ -89,13 +89,15 @@ object Jobs {
     val unticked: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
     fun scan(ctx: Context) {
-        if (scanning || cleaning) return
         val app = ctx.applicationContext
-        wantScan = false
         val cancel = AtomicBoolean()
-        scanCancel = cancel
         val walker = Walker(cancel = cancel)
-        scanProgress = walker.progress
+        synchronized(this) {
+            if (scanning || cleaning) return
+            scanProgress = walker.progress
+        }
+        wantScan = false
+        scanCancel = cancel
         scanError = null
         changed()
         ticking { scanning }
@@ -159,7 +161,7 @@ object Jobs {
      * (by default, junk of the kinds that may hold your files) goes to the bin instead.
      */
     fun clean(ctx: Context, items: List<Item>, mine: ((Item) -> Boolean)? = null, done: (Report) -> Unit = {}) {
-        if (cleaning || items.isEmpty()) return
+        if (items.isEmpty() || !claim()) return
         val app = ctx.applicationContext
         if (scanning) {
             // What a scan finds while files go wouldn't be right: it starts again once they're gone.
@@ -167,7 +169,6 @@ object Jobs {
             wantScan = true
         }
         val toBin = mine ?: yours(snapshot)
-        cleaning = true
         cleanDone = 0
         cleanTotal = items.size
         changed()
@@ -203,6 +204,66 @@ object Jobs {
         }
     }
 
+    /** Takes the right to delete: one cleanup at a time, by hand or on a schedule. */
+    @Synchronized
+    private fun claim(): Boolean {
+        if (cleaning) return false
+        cleaning = true
+        return true
+    }
+
+    /**
+     * Cleaning on a schedule, as File Explorer's Storage Sense does (run by [AutoClean] on a thread of its own): a scan
+     * on two threads, so the phone stays responsive, then the safe kinds you have ticked go, with the same checks as
+     * cleaning by hand, and so does what has waited its days in the bin. Never a kind you have to look at first:
+     * nobody looks during an automatic run. False if the app was busy or it was stopped: it's tried again later.
+     */
+    fun autoClean(ctx: Context, cancel: AtomicBoolean = AtomicBoolean()): Boolean {
+        val app = ctx.applicationContext
+        if (!Storage.hasAllFiles()) return true
+        synchronized(this) {
+            if (scanning || cleaning) return false
+            cleaning = true
+        }
+        cleanDone = 0
+        cleanTotal = 0
+        changed()
+        var gone: List<Item> = emptyList()
+        var binItems: List<Item>? = null
+        try {
+            rules(app)
+            val prefs = Prefs(app)
+            val volumes = Storage.volumes(app)
+            val guard = Guard(volumes.map { it.path }, prefs.exclusions)
+            val bin = Bin(guard)
+            val expired = runCatching { bin.expire(prefs.binDays.takeIf { it > 0 } ?: 7) }.getOrDefault(Report.NONE)
+            if (expired.deleted > 0) binItems = bin.items(volumes)
+            val found = Scanner(
+                volumes, guard, clutter, appJunk, Apps.installed(app), { path -> Apps.apkInfo(app, path) },
+                Scanner.Options(oldDownloadDays = prefs.oldDownloadDays, largeCount = 0), Walker(threads = 2, cancel = cancel),
+            ).run()
+            if (cancel.get()) return false
+            val items = found.found.filter { it.cat.safe && prefs.ticked(it.cat) }.flatMap { f -> f.items.filter { it.path !in unticked } }
+            cleanTotal = items.size
+            val report = Deleter(guard, cancel).delete(items) { d, _ -> cleanDone = d }
+            gone = items.filter { Stat.of(it.path) == null }
+            tellMediaIndex(app, gone.map { it.path })
+            val freed = report.freed + expired.freed
+            prefs.freedTotal = prefs.freedTotal + freed
+            prefs.autoLast = System.currentTimeMillis()
+            prefs.autoFreed = freed
+            return !cancel.get()
+        } finally {
+            main.post {
+                forget(gone)
+                binItems?.let { showBin(it) }
+                cleaning = false
+                if (wantScan && !scanning) scan(app)
+                changed()
+            }
+        }
+    }
+
     /** Whether [path] lies in the bin (what's there goes for good). */
     fun inBin(path: String): Boolean = path.contains("/${Bin.DIR}/", ignoreCase = true)
 
@@ -222,9 +283,8 @@ object Jobs {
 
     /** Puts items back from the bin, then scans again so they're counted where they are. */
     fun putBack(ctx: Context, paths: List<String>, done: (back: Int, failed: Int) -> Unit) {
-        if (cleaning || paths.isEmpty()) return
+        if (paths.isEmpty() || !claim()) return
         val app = ctx.applicationContext
-        cleaning = true
         cleanDone = 0
         cleanTotal = paths.size
         changed()

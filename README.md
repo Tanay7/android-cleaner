@@ -25,6 +25,7 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 - **Files**: your storage folder by folder, biggest first, with the sizes from the last scan, so nothing is measured twice. It also lists the largest files on the phone (10 MB and up). You can open, share, protect or delete anything.
 - **Apps**: apps sorted by size, cache size or how long ago you last used them. From there you can open an app's page in Settings, uninstall it, or ask Android to clear every app's cache at once.
 - **Bin**: your own files (duplicates, large files, old downloads, leftovers, chat media, other installers, anything you delete from Files) wait in a bin for a week before they go for good; a month, or off, in Settings. Junk that apps make again (caches, thumbnails, temporary files, logs) is deleted at once, since freeing that space is the point. Moving to the bin is a rename on the same volume, so it takes no time whatever the size. Every report has Undo, and the bin is listed in Junk, where each item says where it came from and can be put back (under a new name if something took its place).
+- **Clean automatically** (in Settings, off unless you turn it on): once a day or a week, while the battery isn't low, as File Explorer's Storage Sense does. It deletes only the safe kinds you have ticked, never one that waits for a look, and empties what has waited its days in the bin, with the same checks as cleaning by hand, on two threads so the phone stays responsive. Home and Settings say when it last ran and what it freed; there's no notification.
 - **Photo Cleaner**: swipe through look-alike, blurry and dark photos and choose which to keep.
 - **Theme and colours** (in Settings): Budget Tracker's 58 backgrounds in its three groups and its 52 accent colours, with a preview. Kraft paper and Teal are the defaults, and "Like the phone" is Kraft paper by day and Walnut at night. Picking a background keeps your accent, and the accent it was made with is one tap away. Text in the accent is darkened (or lightened) just enough to read on every background, at 4.5:1 or better.
 
@@ -56,6 +57,7 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 | See all apps | To tell which folders belong to apps that were removed |
 | Usage access (optional) | App sizes, caches and when you last used each app |
 | Ask to delete apps | Android's own uninstall dialog |
+| Run at startup | Only so an automatic cleanup you turned on stays scheduled after the phone restarts |
 | Photos and videos (Photo Cleaner only) | Asked for when you open Photo Cleaner |
 
 ## Building

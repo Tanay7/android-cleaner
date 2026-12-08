@@ -106,7 +106,7 @@ class HomePage(a: MainActivity) : Page(a) {
 
         // The cards below change only when there's something new to show.
         val snap = Jobs.snapshot
-        val key = listOf(hasFiles(), snap, Jobs.dupes, Jobs.apps?.size, Prefs(a).freedTotal, Look.dark(a))
+        val key = listOf(hasFiles(), snap, Jobs.dupes, Jobs.apps?.size, Prefs(a).freedTotal, Prefs(a).autoLast, Look.dark(a))
         if (key != built) {
             built = key
             rest.removeAllViews()
@@ -271,6 +271,7 @@ class HomePage(a: MainActivity) : Page(a) {
         val p = Prefs(a)
         val lines = ArrayList<String>()
         if (p.freedTotal > 0) lines += "Freed with Lean Cleaner so far: ${Fmt.size(p.freedTotal)}"
+        if (p.autoLast > 0) lines += "Cleaned on its own ${Fmt.age(p.autoLast)}: freed ${Fmt.size(p.autoFreed)}"
         if (snap != null) lines += "Last scan: ${Fmt.count(snap.files, "file")} in ${String.format(java.util.Locale.US, "%.1f", snap.tookMs / 1000.0)} s"
         lines += "No internet access: what's on your phone stays there."
         rest.addView(Kit.text(a, lines.joinToString("\n"), 13f, R.color.text3).apply {

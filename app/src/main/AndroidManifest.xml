@@ -3,6 +3,7 @@
   Lean Cleaner. No internet permission: nothing leaves the phone.
   All files access: to find and delete junk anywhere in shared storage (Android/data and Android/obb stay closed).
   Every installed app: to tell which folders belong to removed apps. Usage access (optional): app and cache sizes.
+  Start at boot: only so an automatic cleanup you turned on stays scheduled after the phone restarts.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
@@ -12,6 +13,7 @@
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
 
     <application
@@ -45,6 +47,12 @@
             android:name=".ui.AppearanceActivity"
             android:exported="false"
             android:label="Theme and colours" />
+
+        <!-- The automatic cleanup (Settings › Clean automatically), run by Android's job scheduler. -->
+        <service
+            android:name=".sys.AutoClean"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- Opens or shares one file the person chose, read only, with the app they pick. -->
         <provider

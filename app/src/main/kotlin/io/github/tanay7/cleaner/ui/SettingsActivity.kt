@@ -12,6 +12,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import io.github.tanay7.cleaner.R
 import io.github.tanay7.cleaner.core.Fmt
+import io.github.tanay7.cleaner.sys.AutoClean
 import io.github.tanay7.cleaner.sys.Jobs
 import io.github.tanay7.cleaner.sys.Prefs
 import io.github.tanay7.cleaner.sys.Storage
@@ -103,6 +104,19 @@ class SettingsActivity : Activity() {
             Prefs.BIN_DAY_NAMES[Prefs.BIN_DAYS.indexOf(prefs.binDays).coerceAtLeast(0)]) {
             AlertDialog.Builder(c).setTitle("Keep deleted files in the bin").setSingleChoiceItems(Prefs.BIN_DAY_NAMES, Prefs.BIN_DAYS.indexOf(prefs.binDays)) { d, i ->
                 prefs.binDays = Prefs.BIN_DAYS[i]
+                d.dismiss()
+                build()
+            }.setNegativeButton(android.R.string.cancel, null).show()
+        }
+
+        val autoAt = prefs.autoLast
+        Kit.settingRow(c, deleting, R.drawable.ic_history, "Clean automatically",
+            "The safe kinds you have ticked, and what has waited its days in the bin, while the battery isn't low" +
+                if (autoAt > 0) ". Last: ${Fmt.age(autoAt)}, freed ${Fmt.size(prefs.autoFreed)}" else "",
+            Prefs.AUTO_DAY_NAMES[Prefs.AUTO_DAYS.indexOf(prefs.autoDays).coerceAtLeast(0)]) {
+            AlertDialog.Builder(c).setTitle("Clean automatically").setSingleChoiceItems(Prefs.AUTO_DAY_NAMES, Prefs.AUTO_DAYS.indexOf(prefs.autoDays)) { d, i ->
+                prefs.autoDays = Prefs.AUTO_DAYS[i]
+                AutoClean.schedule(c)
                 d.dismiss()
                 build()
             }.setNegativeButton(android.R.string.cancel, null).show()
