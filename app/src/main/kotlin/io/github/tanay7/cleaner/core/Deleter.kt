@@ -3,9 +3,10 @@ package io.github.tanay7.cleaner.core
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** What a cleanup did. */
-class Report(val freed: Long, val deleted: Int, val skipped: Int, val failed: List<String>) {
-    operator fun plus(o: Report) = Report(freed + o.freed, deleted + o.deleted, skipped + o.skipped, failed + o.failed)
+/** What a cleanup did: what was freed and deleted for good, and what was moved to the bin ([inBin]: where each lies now). */
+class Report(val freed: Long, val deleted: Int, val skipped: Int, val failed: List<String>, val binned: Long = 0, val inBin: List<String> = emptyList()) {
+    operator fun plus(o: Report) =
+        Report(freed + o.freed, deleted + o.deleted, skipped + o.skipped, failed + o.failed, binned + o.binned, inBin + o.inBin)
 
     companion object {
         val NONE = Report(0, 0, 0, emptyList())
@@ -18,14 +19,24 @@ class Report(val freed: Long, val deleted: Int, val skipped: Int, val failed: Li
  * without ever following a link (a link is removed as the link itself), and anything protected inside it is kept,
  * with the folders that lead to it. EMPTY removes only folders that are still empty. Errors never stop a cleanup:
  * they're counted and listed.
+ *
+ * With a [bin], what [toBin] picks (your own files, not junk) is moved there whole after the same checks, instead of
+ * being deleted; one that can't be moved is left where it is and listed as failed, never deleted for good instead.
  */
-class Deleter(private val guard: Guard, private val cancel: AtomicBoolean = AtomicBoolean(false)) {
+class Deleter(
+    private val guard: Guard,
+    private val cancel: AtomicBoolean = AtomicBoolean(false),
+    private val bin: Bin? = null,
+    private val toBin: (Item) -> Boolean = { false },
+) {
 
     fun delete(items: List<Item>, onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): Report {
         var freed = 0L
         var deleted = 0
         var skipped = 0
+        var binned = 0L
         val failed = ArrayList<String>()
+        val inBin = ArrayList<String>()
         for ((i, item) in items.withIndex()) {
             if (cancel.get()) break
             val r = try {
@@ -37,28 +48,41 @@ class Deleter(private val guard: Guard, private val cancel: AtomicBoolean = Atom
             deleted += r.deleted
             skipped += r.skipped
             failed += r.failed
+            binned += r.binned
+            inBin += r.inBin
             onProgress(i + 1, items.size)
         }
-        return Report(freed, deleted, skipped, failed)
+        return Report(freed, deleted, skipped, failed, binned, inBin)
     }
 
     private fun one(item: Item): Report {
         if (guard.check(item.path) != null) return Report(0, 0, 1, emptyList())
         val st = Stat.of(item.path) ?: return Report.NONE // already gone
+        // What's in the bin already goes for good.
+        val keep = bin != null && item.kind != Item.EMPTY && toBin(item) && guard.relOf(item.path)?.let { !Bin.isBinRel(it) } == true
         return when (item.kind) {
             Item.FILE -> {
                 // Only the very file the scan found: not one put in its place, and not one that was written to since.
                 if (st.type != Stat.FILE || st.size != item.size || (item.mtime > 0 && st.mtime != item.mtime)) Report(0, 0, 1, emptyList())
+                else if (keep) binned(item.path, st.size)
                 else if (File(item.path).delete()) Report(st.size, 1, 0, emptyList())
                 else Report(0, 0, 0, listOf(item.path))
             }
             Item.EMPTY -> if (st.type == Stat.DIR) emptyTree(item.path) else Report(0, 0, 1, emptyList())
-            else -> when (st.type) {
-                Stat.DIR -> tree(item.path)
-                Stat.FILE, Stat.LINK -> if (File(item.path).delete()) Report(st.size, 1, 0, emptyList()) else Report(0, 0, 0, listOf(item.path))
+            else -> when {
+                keep && st.type == Stat.DIR -> binned(item.path, item.size)
+                keep && st.type == Stat.FILE -> binned(item.path, st.size)
+                st.type == Stat.DIR -> tree(item.path)
+                st.type == Stat.FILE || st.type == Stat.LINK ->
+                    if (File(item.path).delete()) Report(st.size, 1, 0, emptyList()) else Report(0, 0, 0, listOf(item.path))
                 else -> Report(0, 0, 1, emptyList())
             }
         }
+    }
+
+    private fun binned(path: String, size: Long): Report {
+        val now = bin?.put(path, size) ?: return Report(0, 0, 0, listOf(path))
+        return Report(0, 0, 0, emptyList(), size, listOf(now))
     }
 
     /** Deletes [dir] and everything in it, bottom up; returns what was freed. Keeps protected paths. */

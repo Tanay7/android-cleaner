@@ -107,22 +107,26 @@ class AppJunk private constructor(private val bySegment: HashMap<String, Mutable
     }
 }
 
-/** The kinds of junk, in the order they're listed. Safe ones are ticked for you; the others wait for you to look. */
-enum class Cat(val title: String, val about: String, val safe: Boolean) {
+/**
+ * The kinds of junk, in the order they're listed. Safe ones are ticked for you; the others wait for you to look.
+ * [yours]: they may hold what you made or saved, so with the bin on they go there first instead of for good.
+ */
+enum class Cat(val title: String, val about: String, val safe: Boolean, val yours: Boolean = false) {
     APP_JUNK("App junk", "Crash logs, ad and tracking files, and hidden caches that apps leave in your storage (SD Maid SE's database of 3,000+ apps). Apps make new ones when they need them.", true),
     THUMBS("Thumbnail caches", "Small copies of pictures and videos that galleries keep so they open quickly. They're made again when needed.", true),
     TEMP("Temporary files", "Unfinished downloads, lock files and other temporary files more than a day old.", true),
     LOGS("Logs", "Log files apps wrote to your storage. Logs in your own folders (Documents, Download, Pictures and the like) are left alone.", true),
     COMPUTER("Junk from computers", "Thumbs.db, desktop.ini, .DS_Store, __MACOSX and the like that Windows, macOS and Linux leave behind. Android doesn't use them.", true),
     APKS("Installers of installed apps", "App packages (APK) of apps installed with the same or a newer version. Download them again if you ever need them.", true),
-    LEFTOVERS("Leftovers of removed apps", "Folders apps made and left behind when they were uninstalled. They may hold things you made with those apps, so look first.", false),
+    LEFTOVERS("Leftovers of removed apps", "Folders apps made and left behind when they were uninstalled. They may hold things you made with those apps, so look first.", false, yours = true),
     EMPTY("Empty folders", "Folders with no file anywhere inside. Some apps make theirs again when they start.", false),
     TRASH("Android trash", "Files you deleted in Photos, Files and similar apps. Android empties each one 30 days after you delete it.", false),
-    LOST("Recovered fragments", "Pieces of files that Android rescued into LOST.DIR after a memory card was removed while in use.", false),
-    OTHER_APKS("Other app installers", "Packages of apps that aren't installed, newer versions and bundles. Keep the ones you still want to install.", false),
+    LOST("Recovered fragments", "Pieces of files that Android rescued into LOST.DIR after a memory card was removed while in use.", false, yours = true),
+    OTHER_APKS("Other app installers", "Packages of apps that aren't installed, newer versions and bundles. Keep the ones you still want to install.", false, yours = true),
     EMPTY_FILES("Empty files", "Files of zero bytes. A few apps use empty files as markers, so look at the list first.", false),
-    OLD_DOWNLOADS("Old downloads", "Files in Download that haven't changed for a long time. Make sure you don't need them.", false),
-    CHAT_MEDIA("Chat media", "Photos, videos, voice notes, documents and statuses that WhatsApp, Telegram and other messengers saved. Deleting them removes the copies on this phone only, not from your chats.", false),
+    OLD_DOWNLOADS("Old downloads", "Files in Download that haven't changed for a long time. Make sure you don't need them.", false, yours = true),
+    CHAT_MEDIA("Chat media", "Photos, videos, voice notes, documents and statuses that WhatsApp, Telegram and other messengers saved. Deleting them removes the copies on this phone only, not from your chats.", false, yours = true),
+    BIN("Bin", "Your own files you deleted here: duplicates, large files, downloads and the like. Each goes for good after the days set in Settings; put back the ones you want from their menu. Cleaning this deletes them for good.", false),
 }
 
 /** Something to delete. FILE: one file, only if unchanged since the scan; TREE: a folder and all in it; EMPTY: empty folders only. */

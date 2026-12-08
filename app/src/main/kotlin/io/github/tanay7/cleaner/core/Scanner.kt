@@ -45,6 +45,8 @@ class Scanner(
     private val apkInfo: (String) -> ApkInfo?,
     private val options: Options = Options(),
     private val walker: Walker = Walker(),
+    /** What's in the bin, listed as a kind of its own (look first): cleaning it deletes for good. */
+    private val bin: Bin? = null,
 ) {
     class Options(
         /** Also offer leftovers that may hold your files or that other apps may share (SD Maid SE's keeper and common). */
@@ -92,6 +94,7 @@ class Scanner(
         apks.removeIf { insideTree(it.path) }
         emptyFolders(::insideTree)
         judgeApks()
+        bin?.let { listBin(it) }
         val found = Cat.entries.mapNotNull { cat ->
             val items = buckets[cat]?.sortedByDescending { it.size } ?: return@mapNotNull null
             if (items.isEmpty()) null else Found(cat, items)
@@ -107,6 +110,8 @@ class Scanner(
 
     private val sink = object : Walker.Sink {
         override fun file(root: String, dir: String, rel: String, name: String, size: Long, mtime: Long) {
+            // The bin counts in the sizes; what's in it is listed from its notes, below.
+            if (Bin.isBinRel(rel)) return
             val path = "$dir/$name"
             if (size >= options.largeMin && options.largeCount > 0) synchronized(large) {
                 val smallest = large.peek()
@@ -126,7 +131,7 @@ class Scanner(
 
         override fun folder(root: String, path: String, rel: String, bytes: Long, files: Int, subdirs: List<String>, others: Int, listed: Boolean) {
             dirs[path] = Dir(path, bytes, files, subdirs, others, listed)
-            if (rel.isEmpty() || guard.isExcluded(path)) return
+            if (rel.isEmpty() || guard.isExcluded(path) || Bin.isBinRel(rel)) return
             val relLower = rel.lowercase()
             val name = rel.substringAfterLast('/')
             if ('/' !in rel && relLower in AD_DIRS) adDirs += path
@@ -284,7 +289,7 @@ class Scanner(
                     if (s.equals(".stfolder", ignoreCase = true)) continue
                     val child = "$path/$s"
                     val rel = guard.relOf(child) ?: continue
-                    if (rel.lowercase().let { it == "android" || it.startsWith("android/") }) continue
+                    if (rel.lowercase().let { it == "android" || it.startsWith("android/") } || Bin.isBinRel(rel)) continue
                     if (guard.isExcluded(child) || insideTree(child)) continue
                     if (!filled(child)) {
                         if (!Guard.isProtectedRel(rel) && !guard.holdsExcluded(child)) add(Cat.EMPTY, Item(child, 0, 0, Item.EMPTY))
@@ -293,6 +298,22 @@ class Scanner(
                     }
                 }
             }
+        }
+    }
+
+    private fun listBin(bin: Bin) {
+        val vols = volumes.sortedByDescending { it.path.length }
+        for (e in bin.list()) {
+            val from = e.origin.substringBeforeLast('/')
+            val v = vols.firstOrNull { from == it.path || from.startsWith(it.path + "/") }
+            val rel = if (v == null || from == v.path) "" else from.substring(v.path.length + 1)
+            val where = when {
+                v == null -> from
+                rel.isEmpty() -> v.name
+                v.removable -> "${v.name}/$rel"
+                else -> rel
+            }
+            add(Cat.BIN, Item(e.path, e.size, 0, Item.TREE, "From $where · deleted ${Fmt.age(e.at, now)}"))
         }
     }
 

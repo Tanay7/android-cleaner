@@ -61,6 +61,8 @@ class Guard(roots: Collection<String>, exclusions: Collection<String> = emptyLis
             if ('/' !in r && r in STANDARD_DIRS) return true
             if (r == "android/media" || r == "android/data" || r == "android/obb") return true
             if (r.startsWith("android/data/") || r.startsWith("android/obb/")) return true
+            // The bin itself (what's in it may go).
+            if (r == ".leancleaner" || r == ".leancleaner/bin") return true
             return false
         }
 
