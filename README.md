@@ -13,7 +13,7 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 
 ## What it does
 
-- **Home**: how full the phone is, and one button that cleans the junk that is safe to clean. It also shows which folders take the most space, and opens every tool.
+- **Home**: how full the phone is, and one button that cleans the junk that is safe to clean (the safe kinds you haven't unticked in Junk). It also shows which folders take the most space, and opens every tool.
 - **Junk**: every kind of junk it found, largest first. The safe kinds are ticked for you. The others wait until you have looked at them, because they may hold things you want:
 
   | Safe, ticked for you | Look first |
