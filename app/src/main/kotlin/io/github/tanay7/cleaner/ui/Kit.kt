@@ -328,7 +328,8 @@ object Snack {
     private val TAG = Any()
     var bottomInset = 0
 
-    fun show(frame: FrameLayout?, text: CharSequence) {
+    /** A message at the bottom for a few seconds, with an [action] (such as Undo) if given. */
+    fun show(frame: FrameLayout?, text: CharSequence, action: String? = null, onAction: (() -> Unit)? = null) {
         if (frame == null) return
         for (i in frame.childCount - 1 downTo 0) if (frame.getChildAt(i).tag === TAG) frame.removeViewAt(i)
         val c = frame.context
@@ -339,6 +340,23 @@ object Snack {
         bar.setPadding(Kit.dp(c, 16), Kit.dp(c, 4), Kit.dp(c, 16), Kit.dp(c, 4))
         bar.minimumHeight = Kit.dp(c, 52)
         bar.addView(Kit.text(c, text, 15f, R.color.snackbar_text).apply { maxLines = 3 }, Kit.weight(1f))
+        if (action != null && onAction != null) {
+            val b = Kit.text(c, action, 15f, R.color.snackbar_text).apply {
+                setTextColor(Look.readable(c.getColor(R.color.primary), c.getColor(R.color.snackbar)))
+                typeface = android.graphics.Typeface.DEFAULT_BOLD
+                gravity = Gravity.CENTER
+                minWidth = Kit.dp(c, 64)
+                minHeight = Kit.dp(c, 48)
+                setPadding(Kit.dp(c, 12), 0, Kit.dp(c, 12), 0)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    (bar.parent as? ViewGroup)?.removeView(bar)
+                    onAction()
+                }
+            }
+            bar.addView(b, Kit.lp(WRAP, WRAP).apply { marginStart = Kit.dp(c, 8); marginEnd = -Kit.dp(c, 8) })
+        }
         val lp = FrameLayout.LayoutParams(
             minOf(Kit.dp(c, 560), if (frame.width > 0) frame.width - Kit.dp(c, 24) else MATCH), WRAP,
         )
@@ -351,6 +369,6 @@ object Snack {
         bar.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         bar.postDelayed({
             if (bar.parent != null) bar.animate().alpha(0f).setDuration(150).withEndAction { (bar.parent as? ViewGroup)?.removeView(bar) }.start()
-        }, 3500)
+        }, if (action != null) 10_000 else 3500)
     }
 }

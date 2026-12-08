@@ -28,6 +28,8 @@ class BinTest {
         assertEquals(300L, e.size)
         assertEquals(at, e.path)
 
+        assertEquals(e.origin, bin.at(at)!!.origin)
+        assertNull("only what's in the bin", bin.at(t.path("Download/x.pdf")))
         assertEquals(t.path("Download/report.pdf"), bin.restore(e))
         assertEquals(300L, File(t.path("Download/report.pdf")).length())
         assertTrue("no holder or note is left", File(t.path(Bin.DIR)).list()!!.isEmpty())
@@ -123,7 +125,8 @@ class BinTest {
         val s = Scanner(listOf(t.volume()), guard, null, null, setOf("x.y"), { null }, Scanner.Options(largeMin = 1000, now = t.now), bin = bin).run()
         val found = s.of(Cat.BIN)!!.items
         assertEquals(setOf("big.mkv", "sub"), found.map { it.name }.toSet())
-        assertTrue(found.all { it.note == "From Download · deleted today" && it.kind == Item.TREE })
+        assertTrue(found.all { it.note == "From Download · deleted today" })
+        assertEquals(mapOf("big.mkv" to Item.FILE, "sub" to Item.TREE), found.associate { it.name to it.kind })
         assertTrue("nothing in the bin is junk or a large file", s.found.all { it.cat == Cat.BIN } && s.large.isEmpty())
         val notes = File(t.path(Bin.DIR)).listFiles()!!.filter { it.isFile }.sumOf { it.length() }
         assertEquals("the bin counts in the sizes", 5030L + notes, s.dirs[t.root]!!.total)

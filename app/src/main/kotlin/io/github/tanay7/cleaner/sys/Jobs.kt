@@ -5,6 +5,7 @@ import android.media.MediaScannerConnection
 import android.os.Handler
 import android.os.Looper
 import io.github.tanay7.cleaner.core.AppJunk
+import io.github.tanay7.cleaner.core.Bin
 import io.github.tanay7.cleaner.core.Cat
 import io.github.tanay7.cleaner.core.Clutter
 import io.github.tanay7.cleaner.core.Deleter
@@ -103,11 +104,17 @@ object Jobs {
                 rules(app)
                 val prefs = Prefs(app)
                 val volumes = Storage.volumes(app)
+                val guard = Guard(volumes.map { it.path }, prefs.exclusions)
+                // What has waited its days in the bin goes for good first (a week, if the bin was turned off since).
+                val bin = Bin(guard)
+                runCatching { bin.expire(prefs.binDays.takeIf { it > 0 } ?: 7) }.getOrNull()?.let { r ->
+                    if (r.freed > 0) prefs.freedTotal = prefs.freedTotal + r.freed
+                }
                 val scanner = Scanner(
-                    volumes, Guard(volumes.map { it.path }, prefs.exclusions), clutter, appJunk, Apps.installed(app),
+                    volumes, guard, clutter, appJunk, Apps.installed(app),
                     { path -> Apps.apkInfo(app, path) },
                     Scanner.Options(riskyLeftovers = prefs.riskyLeftovers, oldDownloadDays = prefs.oldDownloadDays),
-                    walker,
+                    walker, bin,
                 )
                 val result = scanner.run()
                 if (!cancel.get()) snapshot = result
@@ -148,9 +155,10 @@ object Jobs {
 
     /**
      * Deletes [items] (each checked once more as it goes), then takes what's gone out of what the scan found, so every
-     * screen is right at once without scanning again; [done] gets what was freed.
+     * screen is right at once without scanning again; [done] gets what was freed. With the bin on, what [mine] picks
+     * (by default, junk of the kinds that may hold your files) goes to the bin instead.
      */
-    fun clean(ctx: Context, items: List<Item>, done: (Report) -> Unit = {}) {
+    fun clean(ctx: Context, items: List<Item>, mine: ((Item) -> Boolean)? = null, done: (Report) -> Unit = {}) {
         if (cleaning || items.isEmpty()) return
         val app = ctx.applicationContext
         if (scanning) {
@@ -158,6 +166,7 @@ object Jobs {
             stopScan()
             wantScan = true
         }
+        val toBin = mine ?: yours(snapshot)
         cleaning = true
         cleanDone = 0
         cleanTotal = items.size
@@ -166,15 +175,25 @@ object Jobs {
         background("clean") {
             var report = Report.NONE
             var gone: List<Item> = emptyList()
+            var moved: Set<String> = emptySet()
+            var binItems: List<Item>? = null
+            val guard = guard(app)
             try {
-                report = Deleter(guard(app)).delete(items) { d, _ -> cleanDone = d }
+                val prefs = Prefs(app)
+                val bin = Bin(guard)
+                val binOn = prefs.binDays > 0
+                report = Deleter(guard, bin = bin.takeIf { binOn }, toBin = toBin).delete(items) { d, _ -> cleanDone = d }
                 gone = items.filter { Stat.of(it.path) == null }
-                tellMediaIndex(app, gone.map { it.path })
-                Prefs(app).freedTotal = Prefs(app).freedTotal + report.freed
+                if (report.inBin.isNotEmpty()) moved = gone.filter { toBin(it) && !inBin(it.path) }.map { it.path }.toHashSet()
+                tellMediaIndex(app, gone.map { it.path } + report.inBin)
+                runCatching { bin.tidy() }
+                if (report.inBin.isNotEmpty() || items.any { inBin(it.path) }) binItems = bin.items(Storage.volumes(app))
+                prefs.freedTotal = prefs.freedTotal + report.freed
                 lastReport = report
             } finally {
                 main.post {
-                    forget(gone)
+                    forget(gone, moved) { p -> guard.rootOf(p)?.let { "$it/${Bin.DIR}" } }
+                    binItems?.let { showBin(it) }
                     cleaning = false
                     done(report)
                     if (wantScan && !scanning) scan(app)
@@ -182,6 +201,65 @@ object Jobs {
                 }
             }
         }
+    }
+
+    /** Whether [path] lies in the bin (what's there goes for good). */
+    fun inBin(path: String): Boolean = path.contains("/${Bin.DIR}/", ignoreCase = true)
+
+    /** Your own files among the junk: what's found of the kinds that may hold what you made. */
+    private fun yours(snap: Snapshot?): (Item) -> Boolean {
+        val paths = HashSet<String>()
+        snap?.found?.forEach { f -> if (f.cat.yours) for (it in f.items) paths += it.path }
+        return { it.path in paths }
+    }
+
+    /** How many of [items] go to the bin rather than for good (0 with the bin off). */
+    fun binCount(ctx: Context, items: List<Item>, mine: ((Item) -> Boolean)?): Int {
+        if (Prefs(ctx).binDays <= 0) return 0
+        val toBin = mine ?: yours(snapshot)
+        return items.count { toBin(it) && !inBin(it.path) }
+    }
+
+    /** Puts items back from the bin, then scans again so they're counted where they are. */
+    fun putBack(ctx: Context, paths: List<String>, done: (back: Int, failed: Int) -> Unit) {
+        if (cleaning || paths.isEmpty()) return
+        val app = ctx.applicationContext
+        cleaning = true
+        cleanDone = 0
+        cleanTotal = paths.size
+        changed()
+        background("put back") {
+            val back = ArrayList<String>()
+            try {
+                val bin = Bin(guard(app))
+                for (p in paths) {
+                    runCatching { bin.at(p)?.let { bin.restore(it) } }.getOrNull()?.let { back += it }
+                    cleanDone++
+                }
+                runCatching { bin.tidy() }
+                // Galleries and players show them again.
+                tellMediaIndex(app, back)
+            } finally {
+                main.post {
+                    cleaning = false
+                    if (back.isNotEmpty()) {
+                        wantScan = true
+                        if (!scanning) scan(app)
+                    }
+                    done(back.size, paths.size - back.size)
+                    changed()
+                }
+            }
+        }
+    }
+
+    /** The bin's kind in what the scan found, as it is now. */
+    private fun showBin(items: List<Item>) {
+        val s = snapshot ?: return
+        val found = s.found.filter { it.cat != Cat.BIN }.toMutableList()
+        if (items.isNotEmpty()) found += Found(Cat.BIN, items.sortedByDescending { it.size })
+        found.sortBy { it.cat.ordinal }
+        snapshot = Snapshot(s.volumes, s.dirs, found, s.large, s.files, s.bytes, s.tookMs, s.at)
     }
 
     /**
@@ -193,8 +271,11 @@ object Jobs {
         runCatching { MediaScannerConnection.scanFile(ctx, paths.take(2000).toTypedArray(), null, null) }
     }
 
-    /** Takes deleted files and folders out of the scan: out of the lists, and their sizes out of every folder above. */
-    private fun forget(gone: List<Item>) {
+    /**
+     * Takes deleted files and folders out of the scan: out of the lists, and their sizes out of every folder above.
+     * What was [moved] to the bin counts in the bin's folder ([binOf] a path) instead.
+     */
+    private fun forget(gone: List<Item>, moved: Set<String> = emptySet(), binOf: (String) -> String? = { null }) {
         val s = snapshot ?: return
         if (gone.isEmpty()) return
         val trees = HashSet<String>()
@@ -208,14 +289,28 @@ object Jobs {
             val d = if (it.kind == Item.FILE) null else s.dirs[it.path]
             val size = d?.total ?: it.size
             val n = d?.totalFiles ?: if (it.kind == Item.FILE) 1 else 0
-            bytes += size
-            count += n
             var p = it.path.substringBeforeLast('/', "")
+            // A folder that came after the scan (a new holder in the bin) isn't known: the ones above it still are.
             while (p.isNotEmpty()) {
-                val up = s.dirs[p] ?: break
-                up.total = (up.total - size).coerceAtLeast(0)
-                up.totalFiles = (up.totalFiles - n).coerceAtLeast(0)
+                s.dirs[p]?.let { up ->
+                    up.total = (up.total - size).coerceAtLeast(0)
+                    up.totalFiles = (up.totalFiles - n).coerceAtLeast(0)
+                }
                 p = p.substringBeforeLast('/', "")
+            }
+            val into = if (it.path in moved) binOf(it.path) else null
+            if (into == null) {
+                bytes += size
+                count += n
+            } else {
+                p = into
+                while (p.isNotEmpty()) {
+                    s.dirs[p]?.let { up ->
+                        up.total += size
+                        up.totalFiles += n
+                    }
+                    p = p.substringBeforeLast('/', "")
+                }
             }
         }
         fun goneItem(path: String) = path in files || ancestorIn(path, trees, self = true)
@@ -300,7 +395,7 @@ object Jobs {
 
     fun cleanDupes(ctx: Context, done: (Report) -> Unit) {
         val items = dupesToDelete()
-        clean(ctx, items) { report ->
+        clean(ctx, items, { true }) { report ->
             val r = dupes
             if (r != null) {
                 // Drop what's gone; a group with one copy left isn't a group any more.

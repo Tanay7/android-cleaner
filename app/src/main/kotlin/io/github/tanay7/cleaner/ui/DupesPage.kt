@@ -234,7 +234,7 @@ class DupesPage(a: MainActivity) : Page(a) {
         if (del.isEmpty()) return
         val bytes = del.sumOf { it.size }
         a.confirm("Delete ${Fmt.count(del.size, "copy", "copies")}?",
-            "${Fmt.size(bytes)}. One copy of every file stays where it is. Deleted files don't go to a trash.", "Delete") {
+            "${Fmt.size(bytes)}. One copy of every file stays where it is. " + a.binNote(Jobs.binCount(a, del) { true }, del.size), "Delete") {
             Jobs.cleanDupes(a) { a.reportCleaned(it) }
         }
     }

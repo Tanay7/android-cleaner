@@ -6,7 +6,8 @@
 #      of identical documents
 #   3. Home: wait for the scan, clean the safe junk through the real button and dialog, and check
 #      that the junk is gone and everything else is still there
-#   4. Duplicates: find the identical pair, delete the ticked copy, check exactly one is left
+#   4. Duplicates: find the identical pair, delete the ticked copy, check exactly one is left and the
+#      other waits in the bin, then Undo and check both are back
 #   5. every tab, Settings and the dark theme, then GUI exploration with monkey, with rotation
 # Fails if a check fails, or the app crashes or stops responding (ANR) at any point.
 # shellcheck disable=SC2015  # "check && ok ... || fail ...": ok only prints, so it never fails
@@ -38,6 +39,8 @@ mk() {  # mk PATH KB [YYYYMMDDhhmm]: a file of random bytes, last changed then
   return 0
 }
 gone() { ! adb shell "[ -e '/sdcard/$1' ]" </dev/null; }
+# Whether Android's media index lists a file (galleries and players read it).
+indexed() { adb shell "content query --uri content://media/external/file --projection _data --where \"_data='/storage/emulated/0/$1'\"" </dev/null 2>/dev/null | grep -q '_data='; }
 here() { adb shell "[ -e '/sdcard/$1' ]" </dev/null; }
 
 SAFE=('DCIM/.thumbnails/t1.jpg' 'Music/.DS_Store' 'Music/Thumbs.db' 'Download/movie.mp4.crdownload' '.tlocalcookieid')
@@ -98,8 +101,14 @@ waitfor() {  # waitfor REGEX SECONDS
 adb shell am start -W -n $PKG/.ui.MainActivity >/dev/null
 waitfor 'of junk can go$' 90 && ok "the scan found junk" || fail "no junk found on Home"
 shot 1-home
+indexed "${SAFE[2]}" && was_indexed=1 || was_indexed=0
 tap '^Clean [0-9]' && sleep 1 && tap '^Delete$' && sleep 4
 for f in "${SAFE[@]}"; do gone "$f" && ok "junk gone: $f" || fail "junk still there: $f"; done
+if [ "$was_indexed" = 1 ]; then
+  indexed "${SAFE[2]}" && fail "the media index still lists deleted junk" || ok "the media index forgot the deleted junk"
+else
+  echo "(the media index didn't list ${SAFE[2]}: nothing to check)"
+fi
 for f in "${KEEP[@]}"; do here "$f" && ok "kept: $f" || fail "deleted what must stay: $f"; done
 here 'Old phone backup/2019' && ok "empty folders wait for a look" || fail "an empty folder went without being ticked"
 waitfor 'No junk to clean|of junk can go' 10 || true
@@ -115,12 +124,21 @@ tap '^Duplicates$' && sleep 1
 tap '^Find duplicates$'
 waitfor '^in copies$' 120 && ok "duplicates found" || fail "no duplicates found"
 shot 4-duplicates
-tap '^Delete$' && sleep 1 && tap '^Delete$' && sleep 3
-n=0
-here 'Documents/Tax return.pdf' && n=$((n + 1))
-here 'Download/Tax return.pdf' && n=$((n + 1))
+tap '^Delete$' && sleep 1 && tap '^Delete$'
+waitfor '^Undo$' 10 && ok "the report offers Undo" || fail "no Undo after deleting a copy"
+copies() {
+  n=0
+  here 'Documents/Tax return.pdf' && n=$((n + 1))
+  here 'Download/Tax return.pdf' && n=$((n + 1))
+}
+copies
 [ $n = 1 ] && ok "one copy of the document left" || fail "$n copies of the document left (1 expected)"
+adb shell "ls -R /sdcard/.LeanCleaner/bin" </dev/null | grep -q '^Tax return.pdf' && ok "the copy waits in the bin" || fail "the copy isn't in the bin"
 here "${KEEP[0]}" && ok "the photo stayed" || fail "the photo went with the duplicates"
+tap '^Undo$' && sleep 3
+copies
+[ $n = 2 ] && ok "Undo put the copy back" || fail "$n copies after Undo (2 expected)"
+shot 4-duplicates-undone
 
 # -- the other screens, the dark theme -----------------------------------------------------------
 tap '^Files$' && sleep 2 && shot 5-files

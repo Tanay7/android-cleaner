@@ -63,6 +63,31 @@ class Bin(private val guard: Guard) {
         return out
     }
 
+    /** The item at [path] in the bin, or null if that's not one. */
+    fun at(path: String): Entry? {
+        val holder = File(path).parentFile ?: return null
+        val root = guard.rootOf(path) ?: return null
+        if (!holder.parent.equals("$root/$DIR", ignoreCase = true)) return null
+        return entry(root, holder, arrayOf(path.substringAfterLast('/')))
+    }
+
+    /** What's in the bin as items to show and delete for good, each saying where it came from and when. */
+    fun items(volumes: List<Volume>, now: Long = System.currentTimeMillis()): List<Item> {
+        val vols = volumes.sortedByDescending { it.path.length }
+        return list().map { e ->
+            val from = e.origin.substringBeforeLast('/')
+            val v = vols.firstOrNull { from == it.path || from.startsWith(it.path + "/") }
+            val rel = if (v == null || from == v.path) "" else from.substring(v.path.length + 1)
+            val where = when {
+                v == null -> from
+                rel.isEmpty() -> v.name
+                v.removable -> "${v.name}/$rel"
+                else -> rel
+            }
+            e.item("From $where · deleted ${Fmt.age(e.at, now)}")
+        }
+    }
+
     private fun entry(root: String, holder: File, inside: Array<String>): Entry? {
         val lines = runCatching { File(holder.path + NOTE).readText() }.getOrNull()?.split('\n', limit = 3)
         val at = lines?.getOrNull(0)?.toLongOrNull()
@@ -143,6 +168,6 @@ class Bin(private val guard: Guard) {
         fun isBinRel(rel: String): Boolean = rel.equals(HOME, ignoreCase = true) || rel.startsWith("$HOME/", ignoreCase = true)
 
         /** An item in the bin, to delete for good. */
-        fun Entry.item() = Item(path, size, 0, Item.TREE)
+        fun Entry.item(note: String = "") = Item(path, size, 0, if (dir) Item.TREE else Item.FILE, note)
     }
 }

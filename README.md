@@ -6,7 +6,7 @@ A storage cleaner for Android 16 and 17 that is careful about what it deletes. I
 |---|---|
 | [SD Maid SE](https://github.com/Tanay7/sdmaid-se) | The junk knowledge: its database of folders for 3,000+ apps (to find **leftovers of removed apps**), its app junk rules (crash logs, ad and tracking caches, hidden caches) and its system cleaner filters (thumbnails, temporary files, logs, junk from computers, trash, LOST.DIR, empty folders and files) |
 | [Duplicate Finder](https://github.com/Tanay7/Android-Duplicate-finder) | **Identical files** of any kind, compared byte for byte, with the original kept in every group |
-| [File Explorer](https://github.com/Tanay7/Android-File-explorer) | **Storage by size**, folder by folder, the **largest files**, and **Photo Cleaner** (look-alike, blurry and dark photos, built in) |
+| [File Explorer](https://github.com/Tanay7/Android-File-explorer) | **Storage by size**, folder by folder, the **largest files**, **chat media** (WhatsApp, Telegram, Viber), the **bin** with put back, telling Android's media index what was deleted, and **Photo Cleaner** (look-alike, blurry and dark photos, built in) |
 | [Budget Tracker / Task Tracker](https://github.com/Tanay7/android-task-tracker) | The look: the **Kraft paper** background (the default) and Budget Tracker's other 57 backgrounds (classic, light and pastel, dark, high contrast) by the same numbers, its 52 accent colours, rounded outlined cards, the gradient hero card with its ring, and the pill navigation bar |
 
 The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the theme picker, to `docs/screenshots` (CI keeps them as the `screen-tests` artifact; the device test keeps real screenshots from Android 16 and 17 emulators).
@@ -18,12 +18,13 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 
   | Safe, ticked for you | Look first |
   |---|---|
-  | App junk (SD Maid SE's rules) · Thumbnail caches · Temporary files more than a day old · Logs (never in your own folders) · Junk from computers (Thumbs.db, .DS_Store, \_\_MACOSX…) · Installers of apps you already have installed | Leftovers of removed apps · Empty folders · Android's trash · LOST.DIR fragments · Other installers · Empty files · Old downloads |
+  | App junk (SD Maid SE's rules) · Thumbnail caches · Temporary files more than a day old · Logs (never in your own folders) · Junk from computers (Thumbs.db, .DS_Store, \_\_MACOSX…) · Installers of apps you already have installed | Leftovers of removed apps · Empty folders · Android's trash · LOST.DIR fragments · Other installers · Empty files · Old downloads · Chat media ("WhatsApp · Videos", never chat backups) · The bin |
 
   You can tick or untick a whole kind or a single item, and open, share or protect any item.
 - **Duplicates**: files of the same size are first compared by samples from their start, middle and end, and then by a SHA-256 hash of all their bytes. In each group every copy is ticked except one. The copy kept is the original: one in the camera folder or your own folders comes before one in Download, a chat app's media or a file named "(1)" or "copy", and after that the oldest copy wins.
 - **Files**: your storage folder by folder, biggest first, with the sizes from the last scan, so nothing is measured twice. It also lists the largest files on the phone (10 MB and up). You can open, share, protect or delete anything.
 - **Apps**: apps sorted by size, cache size or how long ago you last used them. From there you can open an app's page in Settings, uninstall it, or ask Android to clear every app's cache at once.
+- **Bin**: your own files (duplicates, large files, old downloads, leftovers, chat media, other installers, anything you delete from Files) wait in a bin for a week before they go for good; a month, or off, in Settings. Junk that apps make again (caches, thumbnails, temporary files, logs) is deleted at once, since freeing that space is the point. Moving to the bin is a rename on the same volume, so it takes no time whatever the size. Every report has Undo, and the bin is listed in Junk, where each item says where it came from and can be put back (under a new name if something took its place).
 - **Photo Cleaner**: swipe through look-alike, blurry and dark photos and choose which to keep.
 - **Theme and colours** (in Settings): Budget Tracker's 58 backgrounds in its three groups and its 52 accent colours, with a preview. Kraft paper and Teal are the defaults, and "Like the phone" is Kraft paper by day and Walnut at night. Picking a background keeps your accent, and the accent it was made with is one tap away. Text in the accent is darkened (or lightened) just enough to read on every background, at 4.5:1 or better.
 
@@ -36,7 +37,9 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 - **Links are never followed.** A link is removed as a link, and a path that leads through a link is refused.
 - **Leftovers follow SD Maid SE's rules.** A folder is a leftover only when none of its owners is installed and nothing in it belongs to an installed app. Folders that may hold your own work, or that several apps share, are offered only when you switch that on in Settings. If the list of installed apps can't be read, nothing is called a leftover.
 - **Duplicates never lose the file.** Copies are deleted only from groups where a copy you kept is still there, unchanged.
-- **It asks before deleting.** Every deletion first shows a dialog with the count and the size, and then a report: what was freed, what was left alone and what couldn't be deleted.
+- **It asks before deleting.** Every deletion first shows a dialog with the count, the size and whether they go to the bin or for good, and then a report: what was freed, what was moved to the bin, what was left alone and what couldn't be deleted.
+- **The bin never loses a file.** Each item's note (where it was, when, its size) is written before it moves; one that can't be moved stays where it was and is reported, and is never deleted for good instead. Galleries skip the bin (`.nomedia`).
+- **Android's media index is told.** After every clean the deleted paths go to Android's media scanner, as File Explorer and Photo Cleaner do, so no gallery shows a photo that isn't there any more.
 
 ## Light and fast
 

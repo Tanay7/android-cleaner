@@ -350,6 +350,59 @@ class ScreensTest {
         assertTrue(File(t.path("DCIM/Camera")).list()!!.isNotEmpty())
     }
 
+    private fun waitJobs() {
+        val until = System.currentTimeMillis() + 10_000
+        do {
+            Thread.sleep(10)
+            shadowOf(Looper.getMainLooper()).idle()
+        } while ((Jobs.cleaning || Jobs.scanning) && System.currentTimeMillis() < until)
+        assertFalse(Jobs.cleaning)
+    }
+
+    @Test
+    fun yourFilesWaitInTheBinUntilYouPutThemBack() {
+        val a = main()
+        settle()
+        val copies = Jobs.dupesToDelete()
+        assertTrue(copies.isNotEmpty())
+        Jobs.cleanDupes(a) { a.reportCleaned(it) }
+        waitJobs()
+        // Moved, not freed: each copy is in the bin, listed with where it came from.
+        val r = Jobs.lastReport!!
+        assertEquals(0L, r.freed)
+        assertEquals(copies.sumOf { it.size }, r.binned)
+        assertEquals(copies.size, r.inBin.size)
+        for (it in copies) assertNull(it.path, Stat.of(it.path))
+        for (p in r.inBin) assertTrue(p, p.startsWith(t.path(".LeanCleaner/bin/")))
+        val binned = Jobs.snapshot!!.of(Cat.BIN)!!.items
+        assertEquals(r.inBin.toSet(), binned.map { it.path }.toSet())
+        assertTrue(binned.any { it.note == "From Download · deleted today" })
+        assertNotNull("the report offers Undo", find(a.window.decorView) { it is android.widget.TextView && it.text.toString() == "Undo" && it.isClickable })
+        a.show(MainActivity.TAB_JUNK)
+        (a.pageOf(MainActivity.TAB_JUNK) as JunkPage).focus(Cat.BIN)
+        shot(a, "13-bin")
+        // Put back: where they were.
+        a.putBack(r.inBin)
+        waitJobs()
+        for (it in copies) assertNotNull(it.path, Stat.of(it.path))
+        assertNull(Jobs.snapshot!!.of(Cat.BIN))
+        assertTrue(File(t.path(".LeanCleaner/bin")).list()!!.isEmpty())
+    }
+
+    @Test
+    fun junkIsDeletedForGoodWhateverTheBin() {
+        // With the bin off, your own files go for good too.
+        Prefs(ctx).binDays = 0
+        val a = main()
+        settle()
+        val copies = Jobs.dupesToDelete()
+        Jobs.cleanDupes(a) {}
+        waitJobs()
+        assertEquals(copies.sumOf { it.size }, Jobs.lastReport!!.freed)
+        assertTrue(Jobs.lastReport!!.inBin.isEmpty())
+        assertNull(Jobs.snapshot!!.of(Cat.BIN))
+    }
+
     private fun findText(v: View, start: String): View? {
         if (v is android.widget.TextView && v.text.toString().startsWith(start) && v.hasOnClickListeners()) return v
         if (v is android.view.ViewGroup) for (i in 0 until v.childCount) findText(v.getChildAt(i), start)?.let { return it }

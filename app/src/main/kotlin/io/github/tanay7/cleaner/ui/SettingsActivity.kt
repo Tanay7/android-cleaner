@@ -97,6 +97,17 @@ class SettingsActivity : Activity() {
             }.setNegativeButton(android.R.string.cancel, null).show()
         }
 
+        val deleting = Kit.section(c, list, "Deleting")
+        Kit.settingRow(c, deleting, R.drawable.ic_undo, "Bin",
+            "Duplicates, large files, downloads and other files of yours wait here before they go for good. Junk is always deleted at once.",
+            Prefs.BIN_DAY_NAMES[Prefs.BIN_DAYS.indexOf(prefs.binDays).coerceAtLeast(0)]) {
+            AlertDialog.Builder(c).setTitle("Keep deleted files in the bin").setSingleChoiceItems(Prefs.BIN_DAY_NAMES, Prefs.BIN_DAYS.indexOf(prefs.binDays)) { d, i ->
+                prefs.binDays = Prefs.BIN_DAYS[i]
+                d.dismiss()
+                build()
+            }.setNegativeButton(android.R.string.cancel, null).show()
+        }
+
         val prot = Kit.section(c, list, "Protected")
         val ex = prefs.exclusions.sorted()
         if (ex.isEmpty()) {

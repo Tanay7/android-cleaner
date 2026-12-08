@@ -94,7 +94,7 @@ class Scanner(
         apks.removeIf { insideTree(it.path) }
         emptyFolders(::insideTree)
         judgeApks()
-        bin?.let { listBin(it) }
+        bin?.let { for (item in it.items(volumes, now)) add(Cat.BIN, item) }
         val found = Cat.entries.mapNotNull { cat ->
             val items = buckets[cat]?.sortedByDescending { it.size } ?: return@mapNotNull null
             if (items.isEmpty()) null else Found(cat, items)
@@ -298,22 +298,6 @@ class Scanner(
                     }
                 }
             }
-        }
-    }
-
-    private fun listBin(bin: Bin) {
-        val vols = volumes.sortedByDescending { it.path.length }
-        for (e in bin.list()) {
-            val from = e.origin.substringBeforeLast('/')
-            val v = vols.firstOrNull { from == it.path || from.startsWith(it.path + "/") }
-            val rel = if (v == null || from == v.path) "" else from.substring(v.path.length + 1)
-            val where = when {
-                v == null -> from
-                rel.isEmpty() -> v.name
-                v.removable -> "${v.name}/$rel"
-                else -> rel
-            }
-            add(Cat.BIN, Item(e.path, e.size, 0, Item.TREE, "From $where · deleted ${Fmt.age(e.at, now)}"))
         }
     }
 

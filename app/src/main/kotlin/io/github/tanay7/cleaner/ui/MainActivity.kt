@@ -260,29 +260,60 @@ class MainActivity : Activity() {
 
     fun askUsage() = startSafely(Storage.usageIntent(this), Storage.usageFallback())
 
-    /** Asks before deleting, then deletes, then says what was freed. */
-    fun deleteWithConfirm(items: List<Item>, what: String, after: () -> Unit = {}) {
+    /**
+     * Asks before deleting, then deletes, then says what was freed. [mine]: what goes to the bin first (by default,
+     * junk of the kinds that may hold your files; everything, for your own files).
+     */
+    fun deleteWithConfirm(items: List<Item>, what: String, mine: ((Item) -> Boolean)? = null, after: () -> Unit = {}) {
         if (items.isEmpty()) {
             snack("Nothing is ticked")
             return
         }
         val bytes = items.sumOf { it.size }
-        val msg = "${Fmt.count(items.size, "item")}${if (bytes > 0) ", " + Fmt.size(bytes) else ""}. " +
-            "They're deleted for good, not moved to a trash. Anything that changed since the scan is left alone."
-        confirm("Delete $what?", msg, "Delete") {
-            Jobs.clean(this, items) { r ->
+        confirm("Delete $what?", "${Fmt.count(items.size, "item")}${if (bytes > 0) ", " + Fmt.size(bytes) else ""}. " +
+            binNote(Jobs.binCount(this, items, mine), items.size) + " Anything that changed since the scan is left alone.", "Delete") {
+            Jobs.clean(this, items, mine) { r ->
                 reportCleaned(r)
                 after()
             }
         }
     }
 
+    /** What happens to [toBin] of [all] items: the bin, or gone for good. */
+    fun binNote(toBin: Int, all: Int): String {
+        val days = Prefs.BIN_DAY_NAMES[Prefs.BIN_DAYS.indexOf(prefs.binDays).coerceAtLeast(1)]
+        return when (toBin) {
+            0 -> if (all == 1) "It's deleted for good." else "They're deleted for good."
+            all -> (if (all == 1) "It waits" else "They wait") + " in the bin for $days: put back what you want from Junk › Bin."
+            else -> "${Fmt.count(toBin, "file")} of yours wait in the bin for $days; the junk is deleted for good."
+        }
+    }
+
     fun reportCleaned(r: Report) {
         val parts = ArrayList<String>()
-        parts += if (r.freed > 0) "Freed ${Fmt.size(r.freed)}" else if (r.deleted > 0) "Cleaned up" else "Nothing deleted"
+        if (r.freed > 0) parts += "Freed ${Fmt.size(r.freed)}"
+        else if (r.deleted > 0) parts += "Cleaned up"
+        if (r.inBin.isNotEmpty()) parts += "${Fmt.count(r.inBin.size, "item")} (${Fmt.size(r.binned)}) moved to the bin"
+        if (parts.isEmpty()) parts += "Nothing deleted"
         if (r.skipped > 0) parts += "${Fmt.count(r.skipped, "item")} left alone (changed or protected)"
         if (r.failed.isNotEmpty()) parts += "${Fmt.count(r.failed.size, "item")} couldn't be deleted"
-        snack(parts.joinToString(" · "))
+        val text = parts.joinToString(" · ")
+        if (r.inBin.isEmpty()) snack(text)
+        else Snack.show(pageFrame, text, "Undo") { putBack(r.inBin) }
+    }
+
+    /** Takes items out of the bin, back where they were. */
+    fun putBack(paths: List<String>) {
+        if (Jobs.cleaning) {
+            snack("Wait until cleaning is done")
+            return
+        }
+        Jobs.putBack(this, paths) { back, failed ->
+            snack(buildString {
+                append(if (back > 0) "${Fmt.count(back, "item")} put back" else "Nothing put back")
+                if (failed > 0) append(" · ${Fmt.count(failed, "item")} couldn't be")
+            })
+        }
     }
 
     /** A small menu of actions for one file or folder. */
@@ -343,7 +374,7 @@ class MainActivity : Activity() {
         val item = if (dir) Item(path, Jobs.snapshot?.dirs?.get(path)?.total ?: 0, st.mtime, Item.TREE)
         else Item(path, st.size, st.mtime, Item.FILE)
         val what = if (dir) "the folder ${item.name} and all in it" else item.name
-        deleteWithConfirm(listOf(item), what, onDeleted)
+        deleteWithConfirm(listOf(item), what, { true }, onDeleted)
     }
 
     /** Android's own dialog that empties every app's cache. */

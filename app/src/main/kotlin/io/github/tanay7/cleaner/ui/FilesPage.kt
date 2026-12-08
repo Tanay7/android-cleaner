@@ -379,7 +379,7 @@ class FilesPage(a: MainActivity) : Page(a) {
     private fun deleteLarge() {
         val snap = Jobs.snapshot ?: return
         val items: List<Item> = snap.large.filter { it.path in largeTicked }
-        a.deleteWithConfirm(items, if (items.size == 1) items[0].name else "${items.size} large files") { largeTicked.clear() }
+        a.deleteWithConfirm(items, if (items.size == 1) items[0].name else "${items.size} large files", { true }) { largeTicked.clear() }
     }
 
     /** The bar's actions and Back depend on where you are: the whole screen is brought up to date. */

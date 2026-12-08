@@ -203,9 +203,11 @@ class JunkPage(a: MainActivity) : Page(a) {
 
     private fun item(f: Found, it: Item, ticked: Boolean, place: Int): Entry {
         val dir = it.kind != Item.FILE
+        val binned = f.cat == Cat.BIN
         val sub = buildString {
-            append(a.where(it.path.substringBeforeLast('/')))
-            if (it.note.isNotEmpty()) append(" · ").append(it.note)
+            // What's in the bin says where it came from.
+            if (!binned) append(a.where(it.path.substringBeforeLast('/')))
+            if (it.note.isNotEmpty()) append(if (isEmpty()) "" else " · ").append(it.note)
             if (it.mtime > 0) append(" · ").append(Fmt.age(it.mtime))
         }
         return Entry(
@@ -219,8 +221,16 @@ class JunkPage(a: MainActivity) : Page(a) {
             place = place,
             onTick = { tickItem(f, it, !ticked) },
             onClick = { tickItem(f, it, !ticked) },
-            onMore = { v -> a.fileMenu(v, it.path, dir, junk = true) },
+            onMore = { v -> if (binned) binMenu(v, it, dir) else a.fileMenu(v, it.path, dir, junk = true) },
         )
+    }
+
+    private fun binMenu(anchor: View, it: Item, dir: Boolean) {
+        val e = ArrayList<Pair<String, () -> Unit>>()
+        e += "Put back" to { a.putBack(listOf(it.path)) }
+        if (!dir) e += "Open" to { if (!io.github.tanay7.cleaner.sys.FileShare.open(a, it.path)) a.snack("No app here opens this kind of file") }
+        e += "Delete for good" to { a.deleteWithConfirm(listOf(it), it.name) }
+        a.itemMenu(anchor, e)
     }
 
     private fun tickKind(f: Found, on: Boolean) {

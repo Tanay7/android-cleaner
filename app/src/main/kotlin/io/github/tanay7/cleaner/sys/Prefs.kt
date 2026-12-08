@@ -48,6 +48,11 @@ class Prefs(context: Context) {
         get() = p.getBoolean("systemApps", false)
         set(v) = p.edit().putBoolean("systemApps", v).apply()
 
+    /** Days your own files wait in the bin before they go for good; 0: they're deleted for good at once. */
+    var binDays: Int
+        get() = p.getInt("binDays", 7)
+        set(v) = p.edit().putInt("binDays", v).apply()
+
     /** Space freed by this app, in all. */
     var freedTotal: Long
         get() = p.getLong("freedTotal", 0)
@@ -70,6 +75,8 @@ class Prefs(context: Context) {
         const val LOOK_COUNT = 59
         const val ACCENT_TEAL = 13
         const val ACCENT_COUNT = 52
+        val BIN_DAYS = intArrayOf(0, 7, 30)
+        val BIN_DAY_NAMES = arrayOf("Off: delete for good at once", "1 week", "1 month")
         val DUPE_SIZES = longArrayOf(1, 100_000, 1_000_000, 10_000_000)
         val DUPE_SIZE_NAMES = arrayOf("All", "100 KB+", "1 MB+", "10 MB+")
     }
