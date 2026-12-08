@@ -1,0 +1,395 @@
+package io.github.tanay7.cleaner.ui
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.content.res.ColorStateList
+import android.os.Bundle
+import android.view.Gravity
+import android.view.Menu
+import android.view.View
+import android.view.WindowInsets
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.PopupMenu
+import android.widget.TextView
+import android.window.OnBackInvokedCallback
+import android.window.OnBackInvokedDispatcher
+import io.github.tanay7.cleaner.R
+import io.github.tanay7.cleaner.core.Fmt
+import io.github.tanay7.cleaner.core.Item
+import io.github.tanay7.cleaner.core.Report
+import io.github.tanay7.cleaner.sys.Jobs
+import io.github.tanay7.cleaner.sys.Prefs
+import io.github.tanay7.cleaner.sys.Storage
+
+/**
+ * The main screen: Home, Junk, Duplicates, Files and Apps. Phones get a bottom navigation bar; wider windows
+ * (tablets, unfolded foldables, landscape) get a navigation rail. Everything is built in code, on Android's own views.
+ */
+class MainActivity : Activity() {
+    private val names = arrayOf("Home", "Junk", "Duplicates", "Files", "Apps")
+    private val icons = intArrayOf(R.drawable.ic_home, R.drawable.ic_broom, R.drawable.ic_copy, R.drawable.ic_storage, R.drawable.ic_apps)
+
+    lateinit var prefs: Prefs
+    lateinit var frame: FrameLayout
+    private lateinit var pageFrame: FrameLayout
+    private lateinit var title: TextView
+    private lateinit var actions: LinearLayout
+    private val navItems = ArrayList<View>()
+    private lateinit var pages: Array<Page>
+    private var tab = 0
+    private var themeApplied = 0
+    private var wide = false
+    /** Bottom inset pages keep clear (navigation bar, on wide screens; the bottom bar pads itself otherwise). */
+    var pageBottomInset = 0
+        private set
+
+    private val onChange: () -> Unit = { if (!isFinishing && !isDestroyed) refresh() }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        prefs = Prefs(this)
+        themeApplied = Look.theme(this)
+        setTheme(themeApplied)
+        super.onCreate(savedInstanceState)
+        window.setDecorFitsSystemWindows(false)
+        pages = arrayOf(HomePage(this), JunkPage(this), DupesPage(this), FilesPage(this), AppsPage(this))
+        savedInstanceState?.let { b -> pages.forEach { it.restore(b) } }
+        wide = resources.configuration.screenWidthDp >= 600
+        build()
+        show(intent?.getIntExtra(EXTRA_TAB, -1)?.takeIf { it >= 0 } ?: prefs.tab.coerceIn(0, pages.size - 1))
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        intent.getIntExtra(EXTRA_TAB, -1).takeIf { it >= 0 }?.let { show(it) }
+    }
+
+    override fun onSaveInstanceState(out: Bundle) {
+        super.onSaveInstanceState(out)
+        pages.forEach { it.save(out) }
+    }
+
+    private fun build() {
+        frame = FrameLayout(this)
+        val main = Kit.column(this)
+        frame.addView(main, FrameLayout.LayoutParams(MATCH, MATCH))
+
+        val bar = Kit.row(this)
+        bar.setPadding(Kit.dp(this, 8), 0, Kit.dp(this, 4), 0)
+        bar.minimumHeight = Kit.dp(this, 60)
+        title = Kit.single(Kit.bold(this, "", 24f))
+        bar.addView(title, Kit.weight(1f).apply { marginStart = Kit.dp(this@MainActivity, 10) })
+        actions = Kit.row(this)
+        bar.addView(actions)
+        main.addView(bar, Kit.lp(MATCH, WRAP))
+
+        val body = if (wide) Kit.row(this) else Kit.column(this)
+        pageFrame = FrameLayout(this)
+        val nav = if (wide) rail() else bottomNav()
+        if (wide) {
+            body.addView(nav, LinearLayout.LayoutParams(WRAP, MATCH))
+            body.addView(pageFrame, LinearLayout.LayoutParams(0, MATCH, 1f))
+        } else {
+            body.addView(pageFrame, LinearLayout.LayoutParams(MATCH, 0, 1f))
+            body.addView(nav, LinearLayout.LayoutParams(MATCH, WRAP))
+        }
+        main.addView(body, LinearLayout.LayoutParams(MATCH, 0, 1f))
+        setContentView(frame)
+
+        val navTop = nav.paddingTop
+        val navBottom = nav.paddingBottom
+        val barTop = bar.paddingTop
+        frame.setOnApplyWindowInsetsListener { v, insets ->
+            val b = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+            v.setPadding(if (wide) 0 else b.left, 0, b.right, 0)
+            bar.setPadding(bar.paddingLeft, barTop + b.top, bar.paddingRight, bar.paddingBottom)
+            if (wide) {
+                nav.setPadding(b.left, navTop + b.top, 0, b.bottom)
+                pageBottomInset = b.bottom
+            } else {
+                nav.setPadding(0, navTop, 0, navBottom + b.bottom)
+                pageBottomInset = 0
+            }
+            Snack.bottomInset = pageBottomInset
+            pages.forEach { it.insets() }
+            insets
+        }
+        frame.requestApplyInsets()
+    }
+
+    private fun bottomNav(): View = Kit.row(this).apply {
+        setBackgroundColor(getColor(R.color.nav_bar))
+        setPadding(0, Kit.dp(this@MainActivity, 6), 0, Kit.dp(this@MainActivity, 6))
+        elevation = Kit.dp(this@MainActivity, 3).toFloat()
+        for (i in names.indices) addView(navItem(i), LinearLayout.LayoutParams(0, WRAP, 1f))
+    }
+
+    private fun rail(): View = Kit.column(this).apply {
+        setBackgroundColor(getColor(R.color.nav_bar))
+        gravity = Gravity.CENTER_HORIZONTAL
+        setPadding(0, Kit.dp(this@MainActivity, 12), 0, 0)
+        minimumWidth = Kit.dp(this@MainActivity, 88)
+        for (i in names.indices) addView(navItem(i), LinearLayout.LayoutParams(Kit.dp(this@MainActivity, 80), WRAP).apply { bottomMargin = Kit.dp(this@MainActivity, 10) })
+    }
+
+    private fun navItem(i: Int): View {
+        val item = Kit.column(this)
+        item.gravity = Gravity.CENTER_HORIZONTAL
+        item.setPadding(0, Kit.dp(this, 4), 0, Kit.dp(this, 4))
+        val pillBox = FrameLayout(this)
+        val pill = View(this)
+        pill.setBackgroundResource(R.drawable.bg_nav_indicator)
+        pillBox.addView(pill, FrameLayout.LayoutParams(Kit.dp(this, 60), Kit.dp(this, 32), Gravity.CENTER))
+        val icon = Kit.vector(this, icons[i], getColor(R.color.text2), 24)
+        pillBox.addView(icon, FrameLayout.LayoutParams(Kit.dp(this, 24), Kit.dp(this, 24), Gravity.CENTER))
+        item.addView(pillBox, Kit.lp(Kit.dp(this, 64), Kit.dp(this, 32)))
+        val label = Kit.single(Kit.bold(this, names[i], 12f, R.color.text2))
+        label.gravity = Gravity.CENTER
+        label.setPadding(0, Kit.dp(this, 4), 0, 0)
+        Kit.fit(label, 9f)
+        item.addView(label, Kit.lp(MATCH, WRAP))
+        item.minimumHeight = Kit.dp(this, 56)
+        item.setBackgroundResource(R.drawable.bg_drawer_item)
+        item.contentDescription = names[i]
+        item.setOnClickListener { if (tab == i) pages[i].scrollToTop() else show(i) }
+        navItems += item
+        return item
+    }
+
+    fun show(i: Int) {
+        tab = i.coerceIn(0, pages.size - 1)
+        prefs.tab = tab
+        pageFrame.removeAllViews()
+        val v = pages[tab].view()
+        (v.parent as? android.view.ViewGroup)?.removeView(v)
+        pageFrame.addView(v, FrameLayout.LayoutParams(MATCH, MATCH))
+        for ((k, item) in navItems.withIndex()) {
+            val on = k == tab
+            val box = (item as LinearLayout).getChildAt(0) as FrameLayout
+            box.getChildAt(0).isSelected = on
+            (box.getChildAt(1) as ImageView).imageTintList = ColorStateList.valueOf(getColor(if (on) R.color.text else R.color.text2))
+            (item.getChildAt(1) as TextView).setTextColor(getColor(if (on) R.color.text else R.color.text2))
+            item.isSelected = on
+        }
+        pages[tab].shown()
+        refresh()
+    }
+
+    /** Fills the bar and the page from what the jobs know now. */
+    fun refresh() {
+        title.text = pages[tab].title()
+        actions.removeAllViews()
+        pages[tab].actions(actions)
+        actions.addView(Kit.iconButton(this, R.drawable.ic_settings, "Settings") { startActivity(Intent(this, SettingsActivity::class.java)) })
+        pages[tab].refresh()
+        updateBack()
+    }
+
+    fun addAction(bar: LinearLayout, icon: Int, description: String, onClick: (View) -> Unit) {
+        bar.addView(Kit.iconButton(this, icon, description, onClick))
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (Look.theme(this) != themeApplied) {
+            recreate()
+            return
+        }
+        Jobs.listen(onChange)
+        volumes = Storage.volumes(this)
+        pages[tab].shown()
+        // Scan at once when the app may (at start, and after a setting changed what it finds), so Home shows what can go.
+        if (Storage.hasAllFiles() && Jobs.wantScan && !Jobs.scanning && !Jobs.cleaning) Jobs.scan(this)
+        refresh()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        Jobs.unlisten(onChange)
+    }
+
+    // ------------------------------------------------------------------ back
+
+    private var backRegistered = false
+    private val backCallback = OnBackInvokedCallback { goBack() }
+
+    private fun canGoBack(): Boolean = pages[tab].canGoBack() || tab != 0
+
+    private fun goBack() {
+        if (pages[tab].canGoBack()) pages[tab].goBack() else if (tab != 0) show(0)
+        updateBack()
+    }
+
+    fun updateBack() {
+        val want = canGoBack()
+        if (want == backRegistered) return
+        if (want) onBackInvokedDispatcher.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, backCallback)
+        else onBackInvokedDispatcher.unregisterOnBackInvokedCallback(backCallback)
+        backRegistered = want
+    }
+
+    // ------------------------------------------------------------------ shared actions
+
+    fun snack(text: CharSequence) = Snack.show(pageFrame, text)
+
+    fun confirm(title: String, message: CharSequence, ok: String, onOk: () -> Unit) {
+        AlertDialog.Builder(this).setTitle(title).setMessage(message)
+            .setPositiveButton(ok) { _, _ -> onOk() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    fun startSafely(primary: Intent, fallback: Intent? = null): Boolean {
+        for (i in listOfNotNull(primary, fallback)) {
+            try {
+                startActivity(i)
+                return true
+            } catch (_: ActivityNotFoundException) {
+            } catch (_: SecurityException) {
+            }
+        }
+        snack("This phone has no screen for that")
+        return false
+    }
+
+    fun askAllFiles() = startSafely(Storage.allFilesIntent(this), Storage.allFilesFallback())
+
+    fun askUsage() = startSafely(Storage.usageIntent(this), Storage.usageFallback())
+
+    /** Asks before deleting, then deletes, then says what was freed. */
+    fun deleteWithConfirm(items: List<Item>, what: String, after: () -> Unit = {}) {
+        if (items.isEmpty()) {
+            snack("Nothing is ticked")
+            return
+        }
+        val bytes = items.sumOf { it.size }
+        val msg = "${Fmt.count(items.size, "item")}${if (bytes > 0) ", " + Fmt.size(bytes) else ""}. " +
+            "They're deleted for good, not moved to a trash. Anything that changed since the scan is left alone."
+        confirm("Delete $what?", msg, "Delete") {
+            Jobs.clean(this, items) { r ->
+                reportCleaned(r)
+                after()
+            }
+        }
+    }
+
+    fun reportCleaned(r: Report) {
+        val parts = ArrayList<String>()
+        parts += if (r.freed > 0) "Freed ${Fmt.size(r.freed)}" else if (r.deleted > 0) "Cleaned up" else "Nothing deleted"
+        if (r.skipped > 0) parts += "${Fmt.count(r.skipped, "item")} left alone (changed or protected)"
+        if (r.failed.isNotEmpty()) parts += "${Fmt.count(r.failed.size, "item")} couldn't be deleted"
+        snack(parts.joinToString(" · "))
+    }
+
+    /** A small menu of actions for one file or folder. */
+    fun itemMenu(anchor: View, entries: List<Pair<String, () -> Unit>>) {
+        val m = PopupMenu(this, anchor, Gravity.END)
+        for ((k, e) in entries.withIndex()) m.menu.add(Menu.NONE, k, k, e.first)
+        m.setOnMenuItemClickListener { mi -> entries.getOrNull(mi.itemId)?.second?.invoke(); true }
+        m.show()
+    }
+
+    /** Keeps a folder or file away from every cleanup (Settings › Protected). */
+    fun protect(path: String) {
+        prefs.exclusions = prefs.exclusions + path
+        snack("Protected: ${path.substringAfterLast('/')}. Scanning again…")
+        Jobs.wantScan = true
+        Jobs.scan(this)
+    }
+
+    fun pageOf(i: Int): Page = pages[i]
+
+    private var volumes: List<io.github.tanay7.cleaner.core.Volume> = emptyList()
+
+    /** Where a path is, for people: "Download/Old", or "SD card/DCIM" on a memory card. */
+    fun where(path: String): String {
+        if (volumes.isEmpty()) volumes = Storage.volumes(this)
+        for (v in volumes) {
+            if (path == v.path) return v.name
+            if (path.startsWith(v.path + "/")) {
+                val rel = path.substring(v.path.length + 1)
+                return if (v.removable) "${v.name}/$rel" else rel
+            }
+        }
+        return path
+    }
+
+    /** What can be done with one file or folder. */
+    fun fileMenu(anchor: View, path: String, dir: Boolean, junk: Boolean = false, delete: Boolean = false, onDeleted: () -> Unit = {}) {
+        val e = ArrayList<Pair<String, () -> Unit>>()
+        if (dir) {
+            e += "Open in Files" to { openFolder(path) }
+        } else {
+            e += "Open" to { if (!io.github.tanay7.cleaner.sys.FileShare.open(this, path)) snack("No app here opens this kind of file") }
+            e += "Share" to { if (!io.github.tanay7.cleaner.sys.FileShare.share(this, path)) snack("No app here can share it") }
+            e += "Show in Files" to { openFolder(path.substringBeforeLast('/')) }
+        }
+        e += (if (junk) "Never offer this again" else "Protect from cleaning") to { protect(path) }
+        if (delete) e += "Delete" to { deleteOne(path, dir, onDeleted) }
+        itemMenu(anchor, e)
+    }
+
+    private fun deleteOne(path: String, dir: Boolean, onDeleted: () -> Unit) {
+        val st = io.github.tanay7.cleaner.core.Stat.of(path)
+        if (st == null) {
+            snack("It's gone already")
+            onDeleted()
+            return
+        }
+        val item = if (dir) Item(path, Jobs.snapshot?.dirs?.get(path)?.total ?: 0, st.mtime, Item.TREE)
+        else Item(path, st.size, st.mtime, Item.FILE)
+        val what = if (dir) "the folder ${item.name} and all in it" else item.name
+        deleteWithConfirm(listOf(item), what, onDeleted)
+    }
+
+    /** Android's own dialog that empties every app's cache. */
+    fun clearAppCaches() {
+        if (!Storage.hasAllFiles()) {
+            askAllFiles()
+            return
+        }
+        try {
+            startActivityForResult(Storage.clearCachesIntent(), REQ_CLEAR_CACHES)
+        } catch (_: ActivityNotFoundException) {
+            snack("This phone has no screen for that")
+        } catch (_: SecurityException) {
+            snack("Android didn't allow it")
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQ_CLEAR_CACHES && resultCode == RESULT_OK) {
+            snack("Apps' caches cleared")
+            Jobs.loadApps(this)
+        }
+    }
+
+    /** The Files tab, in a folder. */
+    fun openFolder(path: String) {
+        (pages[TAB_FILES] as FilesPage).openAt(path)
+        show(TAB_FILES)
+    }
+
+    /** The Files tab's list of the largest files. */
+    fun openLarge() {
+        (pages[TAB_FILES] as FilesPage).openLarge()
+        show(TAB_FILES)
+    }
+
+    companion object {
+        const val EXTRA_TAB = "tab"
+        private const val REQ_CLEAR_CACHES = 7
+        const val TAB_HOME = 0
+        const val TAB_JUNK = 1
+        const val TAB_DUPES = 2
+        const val TAB_FILES = 3
+        const val TAB_APPS = 4
+
+        fun open(c: Context, tab: Int): Intent = Intent(c, MainActivity::class.java).putExtra(EXTRA_TAB, tab)
+    }
+}

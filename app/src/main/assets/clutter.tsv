@@ -1,0 +1,3178 @@
+''1.Downloader''	k	me.onemobile.lite.android,me.onemobile.android
+.$recycle_bin$		com.cxinventor.file.explorer,com.alphainventor.filemanager
+.$Trash$		pl.solidexplorer2
+.1Gallery	k	app.galleryx
+.1second	k	co.touchlab.android.onesecondeveryday
+.1VidCompact		com.xvideostudio.videocompress
+.1Videomaker		com.funcamerastudio.videomaker
+.1Videoshow		com.xvideostudio.videoeditor,com.xvideostudio.videoeditorlite,com.xvideostudio.videoeditorpro
+.1VRecorder		screenrecorder.recorder.editor
+.233		com.example.examda
+.5Miles		com.thirdrock.fivemiles
+.920TextEditor		com.jecelyin.editor
+.9gag		org.faked.gag9
+._sdk_ruuid		video.like
+.abcuczesie		air.pl.digitaltouch.ilearnABC
+.aceself		com.ace.ex.file.manager
+.adblocker_1dm		idm.internet.download.manager.plus
+.adobe-digital-editions		com.digibooks4all.tradebit2,com.adobe.reader,com.metro.metrotablet,com.android.aldiko,com.aldiko.android,com.mobisystems.ubreader_west,com.mobisystems.ubreader.key,it.telecomitalia.biblet,com.adobe.digitaleditions
+.adobe/Flash_Player		com.adobe.flashplayer
+.adups	k	com.adups.fota,com.adups.fota.sysoper
+.aide		~^(?:com\.aide\..+?)$
+.aimi		com.aimi.appstore
+.allrecipes		com.allrecipes.spinner.free,com.allrecipes.spinner.pro
+.anaconda		project.vivid.hex.bodhi
+.Android/.data/com.visky.gallery.data	k	com.visky.gallery
+.android_secure	u	android
+.andromeda		projekt.andromeda
+.Antibiotika		com.bbi.antibiotika
+.antutu		com.antutu.benchmark.full,com.antutu.ABenchMark,com.uzywpq.cqlzahm,com.antutu.tester,com.antutu.CpuMasterFree,com.antutu.videobench,com.qqfriends.com.music,com.antutu.ABenchMark5,com.antutu.redacc,com.antutu.phoneprofilefree,com.antutu.CpuMaster
+.APP	ck	com.sec.android.cloudagent,com.samsung.android.scloud,com.sec.android.cloudagent.dropboxoobe,com.samsung.android.scloud.backup,com.samsung.android.scloud.auth,com.samsung.android.scloud.sync,com.samsung.android.scloud.quota,com.samsung.android.scloud.proxy.calendar,com.samsung.android.scloud.proxy.contacts,com.samsung.android.scloud.proxy.memo,com.samsung.android.scloud.proxy.sbrowser,com.samsung.android.scloud.proxy.snote3
+.appboxcache		com.lge.appbox.remote,com.lge.appbox.client
+.AppCenterWebBuffer_QQ		com.tencent.mobileqq,com.tencent.mobileqqi
+.appodeal		com.ludashi.dualspace,com.hlcsdev.x.notepad
+.aptoide	k	pt.aptoide.backupapps
+.aptoide		cm.aptoide.pt,cm.aptoide.pt.dev,en.aptoide.com
+.AREmoji		com.samsung.android.aremoji
+.arrow_flavor		com.microsoft.launcher
+.ASO		com.systweak.systemoptimizer
+.ASUS_QuickMemo	k	com.asus.quickmemo
+.AutoBackup	ck	com.samsung.android.app.homestar
+.AutoBackupPreview	k	com.samsung.android.app.homestar
+.Avatar		com.sec.android.mimage.avatarstickers
+.avg		com.antivirus,com.org.antivirus,com.antivirus.tablet,org.antivirus.tablet,com.avg.cleaner,com.avg.uninstaller,com.avg.tuneup,com.avg.shrinker,com.avg.privacyfix,avg.antivirus,org.antivirus
+.BackgroundChange		com.vyroai.AutoCutCut
+.backup/.CMSVault (Do not delete!)	k	com.cleanmaster.security
+.backups/com.criticalforceentertainment.criticalops		com.criticalforceentertainment.criticalops
+.backups/com.microsoft.office.outlook		com.microsoft.office.outlook
+.backups/com.miHoYo.bh3oversea		com.miHoYo.bh3oversea
+.backups/com.nextgames.android.twd		com.nextgames.android.twd
+.backups/com.stitcher.app		com.stitcher.app
+.backups/com.tencent.ig		com.tencent.ig
+.backups/com.vng.pubgmobile		com.vng.pubgmobile
+.BaiduTheme		com.baidu.launcher,com.baidu.thememanager.ui
+.baike		com.baidu.baike
+.bangchi		com.ssg.bang
+.BBKAppStore		com.bbk.appstore
+.BBRec	k	com.boldbeast.recorder
+.BD_SAPI_CACHE		com.estrongs.android.pop,com.estrongs.android.pop.cupcake,com.estrongs.android.pop.app.shortcut,com.estrongs.android.pop.pro,com.baidu.BaiduMap,com.baidu.BaiduMap.meizu
+.BetaDataStorage		com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd
+.BetaUTSystemConfig		com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd
+.bigo		video.like
+.blackmart		org.blackmart.market
+.BlueFTP_thumbnails		it.medieval.blueftp
+.bmob		com.thinkyeah.galleryvault,com.thinkyeah.galleryvault.key
+.books.ebook.pdf.reader		books.ebook.pdf.reader
+.booster		com.apusapps.tools.booster
+.boxinstall		com.box.android
+.BristolBusTimetableLive		com.lamphan.bristolbustimetable
+.budingcoupon		cn.buding.coupon
+.budingdoyen		iw.avatar
+.budingtake		cn.buding.takeout
+.cache/dayima		com.yoloho.dayimalite
+.CacheOfEUI/com.letv.android.client		com.uei.quicksetsdk.letv
+.CallRecordings	k	com.boldbeast.recorder
+.camelgames/.jump		com.camelgames.hyperjump
+.camera360temp		vStudio.Android.Camera360,vStudio.Android.Camera360Memento
+.cc		com.amazon.clouddrive.photos
+.cgeo		cgeo.geocaching
+.chanexplorer		co.wakarimasen.chanexplorer,com.droidtools.chanexplorer
+.chartboost		ch.pala.resources
+.cleaner		com.guardian.security.pri
+.cloudagent		com.sec.android.cloudagent,com.samsung.android.scloud,com.sec.android.cloudagent.dropboxoobe,com.samsung.android.scloud.backup,com.samsung.android.scloud.auth,com.samsung.android.scloud.sync,com.samsung.android.scloud.quota,com.samsung.android.scloud.proxy.calendar,com.samsung.android.scloud.proxy.contacts,com.samsung.android.scloud.proxy.memo,com.samsung.android.scloud.proxy.sbrowser,com.samsung.android.scloud.proxy.snote3
+.CloudGallery		com.baidu.cloud.gallery
+.cloudStation		com.synology.dscloud
+.cloudtv		cloudtv.dayframe,cloudtv.hdwidgets,cloudtv.hdextras.highres,cloudtv.hdthemes.colourform,cloudtv.cloudskipper,cloudtv.dayframe.prime
+.cloudtv/dayframe		cloudtv.dayframe
+.CM_Cloud		com.ijinshan.kbackup,com.cmcm.transfer,com.cmsecurity.cloudspace
+.CM_Cloud	k	com.alensw.PicFolder
+.CMSVault	k	com.cleanmaster.security,com.cmsecurity.cloudspace,com.cmcm.locker,com.cmsecurity.lite,com.cleanmaster.security_x86
+.CMSVault (Do not delete!)	k	com.cleanmaster.security
+.ColombiaMedia		com.mxtech.videoplayer.ad,com.mxtech.videoplayer.pro
+.com.aviary.android.feather		com.aviary.android.feather
+.com.baidu.netdisk		com.baidu.netdisk,com.baidu.netdisk_sony,com.baidu.netdisk_ss,com.baidu.netdisk.xiaomi.appunion
+.com.chinamworld.bocmbci		com.chinamworld.bocmbci
+.com.excelliance.dualaid		com.excelliance.dualaid
+.com.excelliance.multiaccount		com.excelliance.multiaccount
+.com.excelliance.multiaccounts		com.excelliance.multiaccounts
+.com.galaxy.belgiumtv		com.galaxy.belgiumtv
+.com.hexun.news		com.hexun.news
+.com.iquestint.mobile.icommandolite		com.iquestint.mobile.icommandolite
+.com.mobisystems.editor.office_with_reg		com.mobisystems.editor.office_registered,com.mobisystems.editor.office_with_reg
+.com.olivephone.edit		com.olivephone.edit
+.com.olivephone.office		com.olivephone.office
+.com.opera.android.browser		com.opera.android.browser
+.com.opera.android.news		com.opera.android.news
+.com.opera.browser		com.opera.browser
+.com.qq.ishare		com.qq.ishare
+.com.roflharrison.agenda		com.roflharrison.agenda.plus,com.roflharrison.agenda
+.com.taobao.dp		com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd,com.alibaba.aliexpresshd,com.quark.browser
+.com.tencent.elife/com.tencent.showticket		com.tencent.showticket
+.com.textmeinc.textme2.android_installed		com.textmeinc.textme
+.com.zuoyebang.airclass		com.baidu.homework
+.config/desertstormfront		com.desertstormfront.android.full,com.desertstormfront.android.lite
+.Cool Memo and To Do Tasks with Colourful Reminder Notes	k	com.ProDataDoctor.CoolMemoToDoTasksNotes
+.cover		com.baloota.galleryprotector
+.cr3		org.coolreader,org.coolreader.newui,org.coolreader.donation.silver,org.coolreader.donation.bronze
+.csproduct		com.jb.beautycam
+.d360data		net.lovoo.android,de.rossmann.app.android,de.rossmann.fotowelt,de.is24.android
+.DataStorage		com.yingyonghui.market,com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd,com.alibaba.aliexpresshd,com.overlook.android.fing,com.coolapk.market,com.thinkyeah.galleryvault,com.thinkyeah.galleryvault.key,com.antutu.benchmark.full,com.antutu.ABenchMark,com.uzywpq.cqlzahm,com.antutu.tester,com.antutu.CpuMasterFree,com.antutu.videobench,com.qqfriends.com.music,com.antutu.ABenchMark5,com.antutu.redacc,com.antutu.phoneprofilefree,com.antutu.CpuMaster,com.android.browser,com.quark.browser,com.quvideo.xiaoying,com.videoeditorpro.android,com.lazada.android,com.tianxingjian.supersound
+.dataviz		com.dataviz.docstogo
+.dir_com.qihoo.appstore		com.qihoo.appstore
+.DOCUMENT_restore_temp		com.sec.android.cloudagent,com.samsung.android.scloud,com.sec.android.cloudagent.dropboxoobe,com.samsung.android.scloud.backup,com.samsung.android.scloud.auth,com.samsung.android.scloud.sync,com.samsung.android.scloud.quota,com.samsung.android.scloud.proxy.calendar,com.samsung.android.scloud.proxy.contacts,com.samsung.android.scloud.proxy.memo,com.samsung.android.scloud.proxy.sbrowser,com.samsung.android.scloud.proxy.snote3
+.dont_delete_me_by_hideu	k	com.calculator.hideu
+.drippleruid		com.drippler.android.updates
+.driveSync		com.ttxapps.drivesync,com.gallery.cloud.sync,com.gallery.drive.sync.pro
+.dumpster		com.baloota.dumpster
+.dxlauncher		com.dianxinos.dxlauncher
+.dygameres.apps		com.excelliance.multiaccount,com.excelliance.dualaid
+.eCtcQjbu1dgnvtFnvnr6yepTp1M=		com.mobisystems.office
+.eFile_trash		com.domobile.efile
+.elementalx.backup	k	flar2.exkernelmanager
+.enref		com.evernote.food,com.evernote,com.evernote.world
+.ESFileExplorer		com.estrongs.android.pop,com.estrongs.android.pop.cupcake,com.estrongs.android.pop.app.shortcut,com.estrongs.android.pop.pro
+.estrongs		com.estrongs.android.pop,com.estrongs.android.pop.cupcake,com.estrongs.android.pop.app.shortcut,com.estrongs.android.pop.pro
+.eu.chainfire.triangleaway.flashkernel.i9100		eu.chainfire.triangleaway
+.eudb_en		com.qianyan.eudic
+.EveryplayCache		com.everyplay.everyplayapp
+.face		com.android.gallery3d,com.google.android.gallery3d,com.sec.android.gallery3d
+.facebook_cache		com.facebook.katana,com.facebook.lite,com.facebook.orca
+.file-selector		com.ioapps.fsexplorer
+.file_commander_vault	k	com.mobisystems.fileman,com.mobisystems.fileman.dcm
+.File_SafeBox	k	com.huawei.hidisk
+.FileExpert		xcxin.filexpert,com.geeksoft.filexpert.donate,xcxin.fehd
+.fileManager	c	com.oneplus.filemanager
+.filemanager.clean.boost		filemanager.clean.boost
+.FileManagerRecycler		com.coloros.filemanager
+.FileProtect	k	com.intelsecurity.fileprotect
+.FilesByGoogleTrash		com.google.android.apps.nbu.files
+.flymeSafeBox	ck	com.meizu.filemanager
+.fooView		com.fooview.android.fooview
+.fora		com.ngc.fora,com.ngc.fora.android
+.fotadownload		com.tcl.ota.bb
+.fpse	k	com.emulator.fpse
+.fs-explorer		com.ioapps.fsexplorer
+.FX		nextapp.fx,nextapp.fx.rk
+.FxCameraTmp		ymst.android.fxcamera
+.gamebox		com.leefj.gamebox
+.gameloft		~^(?:com\.gameloft\.android\.*?)$
+.gid		com.meitu.makeup
+.GlobalNews		com.globalnewsmobile.android
+.GLock	k	com.genie9.glock
+.GNotes	k	org.dayup.gnotes
+.Gnotes		org.dayup.gnotes.key
+.GooglePinyinInput		com.google.android.inputmethod.pinyin
+.gs_file		com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd,com.eg.android.AlipayGphone,com.alibaba.aliexpresshd,hk.alipay.wallet
+.gs_fs0		com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd,com.lazada.android
+.HappyDiary		com.oozic.happydiary_free,com.oozic.happydiary
+.helix.thumbnails		com.real.RealPlayer,com.real.RealPlayerCloud
+.here-maps		com.here.app.maps
+.hermit	k	com.tonado.boli.hermit.hider
+.HhTjqSRo6dybqDAV2ImUSREmnZU=		com.mobisystems.fileman,com.mobisystems.fileman.dcm
+.hidex_dont_delete_me	k	com.hidex.vaultlocker
+.history	cu	android
+.Hnc		com.hancom.office.editor,com.hancom.office.viewer,com.hancom.office.hcell.viewer.hcell_viewer_apk
+.huvle		kr.co.ladybugs.fourto
+.icmweather		com.icoolme.android.weather
+.iFly		com.iflytek.inputmethod,com.iflytek.inputmethod.google,com.iflytek.inputmethod.googleplay
+.iFlyIME		com.iflytek.inputmethod,com.iflytek.inputmethod.google,com.iflytek.inputmethod.googleplay
+.Instagram		com.instagram.android
+.InstagramLive		com.instagram.android
+.InternetBixbyVision		com.samsung.android.visionintelligence
+.is_audio_player	u	android
+.jjdd		com.jjdd
+.jota		jp.sblo.pandora.jota,jp.sblo.pandora.jota.plus
+.Kate		com.perm.kate,com.perm.kate.pro,com.perm.kate_new_2
+.kayakimages		com.kayak.android
+.keepsafe		com.kii.safe,com.keepsafe.gold
+.kongregate		com.chinzilla.littlealchemist.google,com.pomelogames.bulletboy.google,com.heavyboat.BouncyKingdom,~^(?:(?:.+\.)?com\.kongregate\.mobile\..+?)$
+.ktplay		com.umonistudio.tile,~^(?:com\.veewo\..+?)$
+.ktv		com.changba
+.lbsGo		com.tencent.lbs.checkin
+.lenovonotepad		com.lenovo.notepad
+.LeSync_cache		com.lenovo.leos.cloud.sync
+.libro.ebook.pdf.reader	k	libro.ebook.pdf.reader
+.livespace		cn.wps.livespace
+.lockbot		com.jackdoit.lockbotfree,com.jackdoit.lockbot
+.LOCKitVault(Do Not Remove)	k	com.ushareit.lockit
+.lottecinema		kr.co.lottecinema.lcm
+.ltiger/arcade		com.tiger.game.arcade2
+.magicpinstickers		com.magicpin.local
+.MagicVideoPlus		com.magicvideo.beauty.videoeditor
+.MagnifisRobin		com.magnifis.parking
+.mc_result		devian.tubemate.slide,devian.tubemate.home,devian.tubemate.amazon,devian.tubemate.v3
+.mcatalog		sanmsung.actvity
+.mcs	ck	com.coloros.mcs
+.MDScanOcrData		com.stoik.mdscan,com.stoiktechnology.mdscan,com.stoik.mdscanlite
+.medi		com.quvideo.xiaoying,com.videoeditorpro.android
+.medieval_software		it.medieval.blueftp
+.memoires	k	net.nakvic.dromoris,net.nakvic.dromoris.widget
+.MetaEcfsFile	cu	android
+.miband		com.xiaomi.hm.health
+.mixplorer		com.mixplorer,com.mixplorer.beta,com.mixplorer.silver
+.mixzing		com.mixzing.basic
+.mobbles_m		com.mobblesgames.mobbles
+.mobeeBook		com.szborqs.book
+.mobeeWeather		oms.weather
+.mobi_espier_launcher		mobi.espier.launcher
+.mobilemcloud		com.chinamobile.mcloud
+.mobo		com.clov4r.android.nil
+.mominis_playscape		playscape.mominis.gameconsole.com
+.mreader		oms.mspaces
+.MTXX		com.mt.mtxx.mtxx
+.mymoney		com.mymoney
+.MySecurityData	k	com.domobile.applock
+.MYXJ		com.meitu.meiyancamera
+.n+market		com.qvod.nscreen.market
+.namazVakitleri		com.simsekburak.android.namazvakitleri
+.nanopage		com.i9i8.nanopage
+.netffice		com.netffice.drive
+.newsbreak		com.particlenews.newsbreak
+.NewsHunt		com.eterno
+.norton		~^(?:com\.symantec\..+?)$,~^(?:com\.nitrodesk\..+?)$
+.OneTapVideoDownload		com.phantom.onetapvideodownload
+.org.ebookdroid		org.ebookdroid
+.org.ebookdroid.fontpack.freefonts		org.ebookdroid.fontpack.freefonts
+.org.ebookdroid.fontpack.legacy		org.ebookdroid.fontpack.legacy
+.org.ebookdroid.fontpack.nimbusl		org.ebookdroid.fontpack.nimbusl
+.org.ebookdroid.fontpack.scada		org.ebookdroid.fontpack.scada
+.org.ebookdroid.fontpack.urwsymbol		org.ebookdroid.fontpack.urwsymbol
+.org.koxx.pure_grid_calendar		org.koxx.pure_grid_calendar
+.Ota		com.oneplus.opbackup
+.paragon_TCPlugin.log		com.paragon.mounter
+.pCloud		com.pcloud.pcloud
+.pg	k	com.colure.app.privacygallery,com.colure.app.privacygallery.license
+.photo.photoeditor.snappycamera.prettymakeup		photo.photoeditor.snappycamera.prettymakeup
+.PhotoScannerPDF	k	com.grymala.photoscannerpdftrial,com.grymala.photoscannerpdf
+.PhotoSola		cn.jingling.picblog
+.picker_transcoded		com.google.android.apps.photos,com.google.android.photopicker,com.android.documentsui
+.picsjoin		com.magicvideo.beauty.videoeditor
+.PiMusicPlayer		com.Project100Pi.themusicplayer
+.pocketbook		com.obreey.reader
+.PocketCloud		com.wyse.pocketcloudfree,com.wyse.pocketcloudfull
+.polaris_temp		com.infraware.polarisoffice5tablet,com.infraware.polarisoffice.entbiz.gd,com.infraware.polarisoffice4,com.infraware.office.link,com.infraware.polarisoffice.entbiz.gd.viewer,com.infraware.polarisoffice.entbiz.citrix,com.infraware.polarisoffice5.entbiz.symantec,com.infraware.polarisoffice
+.polarisOffice		com.infraware.polarisoffice5tablet,com.infraware.polarisoffice.entbiz.gd,com.infraware.polarisoffice4,com.infraware.office.link,com.infraware.polarisoffice.entbiz.gd.viewer,com.infraware.polarisoffice.entbiz.citrix,com.infraware.polarisoffice5.entbiz.symantec,com.infraware.polarisoffice,com.infraware.docmaster
+.polarisOffice6		com.infraware.office.link
+.polarisViewer		com.infraware.polarisviewer
+.PolarisViewer4		com.infraware.polarisviewer4
+.PolarisViewer5		com.infraware.polarisviewer5
+.pose		com.pose
+.poweraudio		xsoftstudio.musicplayer,xsoftstudio.musicplayer.pro,power.amp.musicplayer.pi.audioplayer
+.pps		tv.pps.mobile,tv.pps.tpad
+.prettymakeup		photo.photoeditor.snappycamera.prettymakeup
+.privacy_safe	ck	com.hld.anzenbokusucal
+.privary		com.fourchars.privary
+.profig.os		com.instagram.android
+.pureweather		hanjie.app.pureweather
+.QQ	k	com.tencent.qq
+.qqcomic		com.qq.ac.android
+.QQGame		com.tencent.qqgame,com.tencent.qqgame.hallinstaller.hall,com.tencent.qqgame.qqBullwvgaa,com.tencent.qqgame.cardFwvga
+.QQLive		com.tencent.qqlive
+.QQLiveHD		com.tencent.qqlivehd
+.QQMovieTicket		com.tencent.movieticket
+.qqpim		com.tencent.mm,com.tencent.qqphonebook,com.tencent.qqpim
+.qqshowticket		com.tencent.showticket
+.quickoffice		com.qo.android.am,com.qo.android.am3,com.quickoffice.android,com.qo.android.moto,com.qo.android.tablet.stec
+.qzonedownload		com.qzone
+.recycle		com.mixplorer,com.mixplorer.beta,com.mixplorer.silver
+.respawnables		com.dle.respawnables
+.RocketPlayer		com.jrtstudio.AnotherMusicPlayer,com.jrtstudio.AnotherMusicPlayer.Unlocker
+.root.st.dat		com.kingroot.kinguser
+.RootBrowser		com.jrummy.liberty.toolbox,com.jrummy.liberty.toolboxpro,com.jrummy.root.browserfree,com.jrummy.root.browser,com.jrummyapps.rootbrowser.classic
+.ru.mts.mymts		ru.mts.mymts
+.SAU		com.coloros.sau,oppo
+.sbfr		ru.sberbankmobile
+.scanner_orgback		com.intsig.camscanner
+.scanner_undo		com.intsig.BizCardReader,com.intsig.BCRLite
+.SeedVaultAndroidBackup	k	com.stevesoltys.seedvault
+.sems		com.samsung.android.mobileservice
+.seprivate	k	com.rs.explorer.filemanager
+.SFM_safe_box	k	com.cvinfo.filemanager
+.SFM_trash		com.cvinfo.filemanager
+.SHAREit		com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+.showme		com.htc.showme,com.htc.guide
+.SierraSystem		com.SierraDevoplersApp
+.sketchcode	k	com.sketch.code.two
+.sketchware	k	com.besome.sketch,~^(?:com\.sketchware\..+?)$
+.SM		uk.co.deanwray.smartmessenger
+.smart_lock		ukzzang.android.app.protectorlite,ukzzang.android.app.protector
+.smartgalleryfree		com.sp.smartgallery.free
+.smartlauncher	k	ginlemon.flowerpro,ginlemon.flowerfree
+.SMT	k	com.samsung.SMT
+.SohuNewsCache		com.sohu.newsclient
+.sounds		in.zupee.gold
+.SPenSDK30	k	com.samsung.android.sdk.spenv10,com.qualcomm.snapdragon.digitalpen
+.Stash		com.m0216.stash
+.substratum		projekt.substratum
+.sugarsync		com.sharpcast.sugarsync
+.swift		com.brit.swiftinstaller
+.switchpro		alei.switchpro
+.symantec		~^(?:com\.symantec\..+?)$,~^(?:com\.nitrodesk\..+?)$
+.symantec_persisted		~^(?:com\.symantec\..+?)$,~^(?:com\.nitrodesk\..+?)$
+.sys_id		com.guardian.security.pri
+.sysdv		com.pinterest
+.system_config		com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+.system_xy		com.quvideo.xiaoying,com.videoeditorpro.android
+.SystemPanel		nextapp.systempanel.r1,nextapp.systempanel
+.SystweakFamily		com.duplicatefilefixer
+.tagtemp		com.taggedapp
+.tank1990		com.ng92.games.tank90hd,com.badlogic.androidgames.tank1990
+.tapemachine		com.samalyse.free.tapemachine,com.samalyse.tapemachine
+.tbs		com.mmbox.xbrowser.pro,com.mmbox.xbrowser.gp,com.mmbox.browser,com.mmbox.xbrowser,com.x.browser.x5,~^(?:com\.tencent\..+?)$
+.teemo		com.meitu.meiyancamera,com.mt.mtxx.mtxx,com.meitu.makeup
+.telekom		com.wetter.androidclient,com.telekom.wetterinfo
+.temp.jpg		com.zmobileapps.photoresizer
+.thinkfree		com.tf.thinkdroid.amarket,com.tf.thinkdroid.samsung,com.lge.thinkfreeviewer,com.tf.thinkdroid.asus
+.thumbnails	c	com.sec.android.app.videoplayer
+.tianti		~^(?:com\.veewo\..+?)$
+.tmms_files		com.trendmicro.tmmspersonal,com.trendmicro.tmmssuite.mdm,com.trendmicro.freetmms.gmobi
+.tmp		com.jb.zcamera
+.tmp360		com.samsung.android.lool
+.tmpb		photo.photoeditor.snappycamera.prettymakeup
+.torque		org.prowl.torque,org.prowl.torquefree
+.TotalCommander		com.ghisler.android.TotalCommander
+.TPhone		com.skt.prod.dialer
+.tubemate		devian.tubemate.slide,devian.tubemate.home,devian.tubemate.amazon,devian.tubemate.v3
+.TutuApp		com.feng.droid.tutu
+.TXSafeBox		com.tencent.FileManager
+.Uc2DataStorage		com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd
+.Uc2UTSystemConfig		com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd
+.ucdlres		uc.ucdl
+.ucsafebox		uc.ucsafebox
+.uma-id		com.magicvfacemakeup.beauty.makeup.camera.selfie.photoeditor.dailyaims
+.uma-id2		com.magicvfacemakeup.beauty.makeup.camera.selfie.photoeditor.dailyaims
+.userReturn		com.estrongs.android.pop,com.estrongs.android.pop.cupcake,com.estrongs.android.pop.app.shortcut,com.estrongs.android.pop.pro
+.UTSystemConfig		com.yingyonghui.market,com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd,com.tmall.wireless,com.etao.kaka,com.taobao.ju.android,com.taobao.trip,com.taobao.ecoupon,com.taobao.etaoshopping,com.taobao.hupan,com.taobao.appcenter,com.taobao.taobao,com.alibaba.mobileim,com.alibaba.aliexpresshd,com.coolapk.market,com.thinkyeah.galleryvault,com.thinkyeah.galleryvault.key,com.antutu.benchmark.full,com.antutu.ABenchMark,com.uzywpq.cqlzahm,com.antutu.tester,com.antutu.CpuMasterFree,com.antutu.videobench,com.qqfriends.com.music,com.antutu.ABenchMark5,com.antutu.redacc,com.antutu.phoneprofilefree,com.antutu.CpuMaster,com.android.browser,com.quark.browser,com.quvideo.xiaoying,com.videoeditorpro.android,com.lazada.android,com.tianxingjian.supersound
+.vdevdir		com.xiaomi.hm.health,com.xiaomi.smarthome
+.videoshowsta/com.energysh.onlinecamera1		com.energysh.onlinecamera1
+.videoshowsta/com.funcamerastudio.videomaker		com.funcamerastudio.videomaker
+.videoshowsta/com.xvideostudio.videoeditor		com.xvideostudio.videoeditor,com.xvideostudio.videoeditorlite,com.xvideostudio.videoeditorpro
+.videoshowsta/screenrecorder.recorder.editor		screenrecorder.recorder.editor
+.Viki		com.viki.android,com.viki.samsung
+.VikiApi		com.viki.android,com.viki.samsung
+.VikiImage		com.viki.android,com.viki.samsung
+.vimrc		net.momodalo.app.vimtouch
+.vivo		com.antutu.benchmark.full,com.antutu.ABenchMark,com.uzywpq.cqlzahm,com.antutu.tester,com.antutu.CpuMasterFree,com.antutu.videobench,com.qqfriends.com.music,com.antutu.ABenchMark5,com.antutu.redacc,com.antutu.phoneprofilefree,com.antutu.CpuMaster
+.vivo/pushsdk		~^(?:com\.vivo\..+?)$
+.vivoBrowser		com.vivo.browser
+.vivocloud		com.bbk.cloud
+.VivoGame		com.vivo.game
+.vivoNotes	k	com.android.notes
+.vkontakte	k	com.vkontakte.android,re.sova.five
+.wallpaperboard		in.amoled.darkawallpapers
+.WallpapersHD		com.pixign.premiumwallpapers
+.wblog-images		com.tencent.WBlog
+.WebBuffer		com.qzone
+.WebComics	k	com.webcomics.manga
+.WhatsBluePack		com.whatsbluetext
+.WinZip		com.winzip.android
+.wochachaCache		com.wochacha,com.wochacha.android.enigmacode
+.WoodenLetter		com.One.WoodenLetter
+.X-plore vault	k	com.lonelycatgames.Xplore
+.xiami		fm.xiami.main
+.xprivacy		biz.bokhorst.xprivacy,biz.bokhorst.xprivacy.pro,biz.bokhorst.xprivacy.installer
+.xvideohider	k	hidepictures.videolocker.videohider
+.yibo		net.dev123.yibo
+.YoudaoNote		com.youdao.note
+.youversion		com.sirma.mobile.bible.android
+.ZDCalendar		com.zdworks.android.zdcalendar
+.zdcalendarinter		com.zdworks.android.zdcalendarinter
+.zdclock		com.zdworks.android.pad.zdclock,com.zdworks.android.zdclock
+.zdworks		com.zdworks.android.toolbox,com.zdworks.android.zdcalendar,com.zdworks.android.zdcalendarinter,com.zdworks.android.pad.zdclock,com.zdworks.android.toolbox3,com.zdworks.android.wifiwidget,com.zdclock.works.leowidget,com.zdclock.works.virgowidget,com.zdworks.android.zdclock
+.zdworks/com.zdclock.works.leowidget		com.zdclock.works.leowidget
+.zdworks/com.zdclock.works.virgowidget		com.zdclock.works.virgowidget
+.zdworks/com.zdworks.android.pad.zdclock		com.zdworks.android.pad.zdclock
+.zdworks/com.zdworks.android.toolbox		com.zdworks.android.toolbox
+.zdworks/com.zdworks.android.toolbox3		com.zdworks.android.toolbox3
+.zdworks/com.zdworks.android.wifiwidget		com.zdworks.android.wifiwidget
+.zdworks/com.zdworks.android.zdcalendar		com.zdworks.android.zdcalendar
+.zdworks/com.zdworks.android.zdcalendarinter		com.zdworks.android.zdcalendarinter
+.zdworks/com.zdworks.android.zdclock		com.zdworks.android.zdclock
+115yun		com.ylmf.androidclient
+17zuoye		com.A17zuoye.mobile.homework
+1VidCompact		com.xvideostudio.videocompress
+1Videomaker		com.funcamerastudio.videomaker
+1Videoshow	k	com.xvideostudio.videoeditor,com.xvideostudio.videoeditorlite,com.xvideostudio.videoeditorpro
+1VRecorder	k	screenrecorder.recorder.editor
+250Solitaires		com.anoshenko.android.ui,com.anoshenko.android.solitaires,com.anoshenko.android.fav_solitaires
+2chMate		jp.co.airfront.android.a2chMate
+2gisMobile	k	ru.dublgis.dgismobile
+2ndLine	k	com.enflick.android.tn2ndLine
+360	c	~^(?:com\.qihoo\..+?)$
+360	k	com.meizu.safe
+360/MobileSafe		com.qihoo360.mobilesafe
+360/security		com.qihoo.security,com.qihoo.security.lite
+360Download		com.qihoo.appstore
+360launcher		com.qihoo360.launcher,net.qihoo.launcher.widget.clockweather
+360launcher_medias		com.qihoo360.launcher
+360Panorama	k	com.occipital.panorama
+360tuan		com.qihu.tuan
+365riliDownload		com.when.android.calendar365
+365Scores		com.scores365
+365Shengri		com.octinn.birthdayplus
+3D flip clock and weather		com.droid27.d3flipclockweather
+3D Movie Effects	k	com.appwallet.movieeffects
+3DMark		com.futuremark.dmandroid.application
+3DMarkAndroid		com.futuremark.dmandroid.application
+3DO	ck	ru.vastness.altmer.real3doplayer
+3gwatchdog		net.rgruet.android.g3watchdog,net.rgruet.android.g3watchdogpro
+3KTD		com.joymasterrocks.ThreeKTD
+4ext	k	ext.recovery.control
+4SHARED.COM		com.forshared
+500pxDownloader	k	com.solitaryobserver.a500pxdownloader
+51buy		com.icson
+58daojia		com.wuba.jiazheng
+5irom	k	com.rom.toolbox
+5miles		com.thirdrock.fivemiles
+7digital	k	uk.co.sevendigital.android
+8684		cn.chinabus.main
+96-fontsterpersist.sh		com.chromium.fontinstaller
+9thDawnIIDebugLog.txt		com.valorware.ninthdawnii
+_nero_sync		com.nero.android.htc.sync
+AadhkTime		com.aadhk.time,com.aadhk.pay.time
+aaRead		com.aareader
+ABA_English		com.abaenglish.videoclass
+ABBYY		~^(?:com\.abbyy\..+?)$
+ABBYY/BCR	k	com.abbyy.mobile.bcr.lite,com.abbyy.mobile.bcr
+ABBYY/FineScanner	k	com.abbyy.mobile.finescanner.free,com.abbyy.mobile.finescanner
+ABBYY/Lingvo		com.abbyy.mobile.lingvo.market,com.abbyy.mobile.lingvolive
+ABBYY/TextGrabber	k	com.abbyy.mobile.textgrabber.full
+Accessibility	ck	com.android.settings
+Accum_PDF	k	com.org.jvp7.accumulator_pdfcreator
+AccuWeather		com.accuweather.paid.android,com.accuweather.android,com.accuweather.android.tablet,com.accuweather.com.accuweather.sony,com.accuweather.android.gtv.sony,com.accuweather.android.tablet.sonys2,com.accuweather.android.tablet.sony
+acebible_kjv		com.gyc.ace.kjv
+AcerCloud		com.acer.ccd,com.acer.c5photo
+ACL	k	com.pa.calllog.tracker
+acmarket		net.appcake
+ACRCalls	k	com.nll.acr
+Action3	k	com.actionlauncher.playstore
+ACTION_MANAGE_WRITE_SETTINGS_.prj.xml		by4a.setedit22
+ActionDirector	k	com.cyberlink.actiondirector
+ADA	ck	com.rubycell.apps.internet.download.manager
+adaway-export	k	org.adaway
+AddText	k	com.nand.addtext
+adklwp		com.androidesk.livewallpaper
+ADM	k	com.dv.adm,com.dv.adm.pro
+ADM	ck	com.dv.adm,com.dv.adm.pro,com.dv.adm.pay
+Adobe Clip	k	com.adobe.premiereclip
+adobe/psmobile		com.adobe.psmobile
+aDownloader		com.AndroidA.aDownloader,com.DroiDownloader,com.anDroiDownloader
+advtools		scd.atools,scd.atools.unlock
+ADW_Backups		org.adw.launcher,org.adwfreak.launcher
+AdwUserData		org.adw.launcher,org.adwfreak.launcher
+aeAppImages		com.ae.aerie
+Aegis	k	com.beemdevelopment.aegis
+AFonts		net.amjadroid.fontsapp
+AfterFocus	k	com.motionone.afterfocus
+afwall	k	dev.ukanth.ufirewall
+AgingBooth		com.piviandco.agingbooth
+AI Factory Games		uk.co.aifactory.chessfree,uk.co.aifactory.fialfree,uk.co.aifactory.sudokufree,uk.co.aifactory.backgammonfree,uk.co.aifactory.rrfree,uk.co.aifactory.spadesfree,uk.co.aifactory.moveitfree,uk.co.aifactory.checkersfree,uk.co.aifactory.heartsfree,uk.co.aifactory.ginrummyfree,uk.co.aifactory.solitairefree,uk.co.aifactory.gofree,uk.co.aifactory.stickyblocksfree,uk.co.aifactory.sudoku,uk.co.aifactory.chess,uk.co.aifactory.backgammon,uk.co.aifactory.go,uk.co.aifactory.spades,uk.co.aifactory.hearts,uk.co.aifactory.ginrummy,uk.co.aifactory.rr,uk.co.aifactory.checkers,uk.co.aifactory.moveit,uk.co.aifactory.fial
+AI Factory Games/Chess		uk.co.aifactory.chessfree
+AI Factory Stats		uk.co.aifactory.chessfree,uk.co.aifactory.fialfree,uk.co.aifactory.sudokufree,uk.co.aifactory.backgammonfree,uk.co.aifactory.rrfree,uk.co.aifactory.spadesfree,uk.co.aifactory.moveitfree,uk.co.aifactory.checkersfree,uk.co.aifactory.heartsfree,uk.co.aifactory.ginrummyfree,uk.co.aifactory.solitairefree,uk.co.aifactory.gofree,uk.co.aifactory.stickyblocksfree,uk.co.aifactory.sudoku,uk.co.aifactory.chess,uk.co.aifactory.backgammon,uk.co.aifactory.go,uk.co.aifactory.spades,uk.co.aifactory.hearts,uk.co.aifactory.ginrummy,uk.co.aifactory.rr,uk.co.aifactory.checkers,uk.co.aifactory.moveit,uk.co.aifactory.fial
+AIHlepSDK		com.miHoYo.bh3oversea
+AIImageEnlarger	k	com.app.aiimglarger
+AiMee	k	net.momentcam.aimee
+AIO_FUN		com.aio.downloader
+AIOSWF		com.aio.downloader
+air.com.bitrhymes.bingo		air.com.bitrhymes.bingo
+AirBrush	k	com.magicv.airbrush
+AirDroid	k	com.sand.airdroid
+airdroid_log.txt		com.sand.airdroid
+airmore		com.airmore,com.airmore.plus
+AlarmClockXtreme	k	com.alarmclock.xtreme.free,com.alarmclock.xtreme
+Alarms	u	android
+AlbumCache	ck	com.ufotosoft.justshot
+albumthumbs		org.abrantix.rockon.rockonnggl,com.maxmpz.audioplayer,com.maxmpz.audioplayer.unlock,com.citc.aag,com.citc.aag.pro,com.kodarkooperativet.blackplayerfree,com.kodarkooperativet.blackplayerex,com.musicplayer.blackplayerfree,another.music.player,com.simplecity.amp_pro,com.rhmsoft.pulsar,com.rhmsoft.pulsar.pro
+Alibaba.com		com.alibaba.aliexpresshd,com.alibaba.intl.android.apps.poseidon,com.alibaba.icbu.app.seller
+alipay		com.eg.android.AlipayGphone
+Aliucord	k	com.aliucord,com.aliucord.installer
+All Doc Reader	k	com.office.reader.all.docs.viewer
+AllBackup	k	com.allbackup
+AllCallRecorder	k	androidlab.allcall
+allcoinrus		an.osintsev.allcoinrus
+Allo	k	com.google.android.apps.fireball
+Allo Media	k	com.google.android.apps.fireball
+AllThatRecorder	k	com.pjw.atr,com.pjw.atrl
+AlohaUserDownloads	k	com.aloha.browser,com.alohamobile.browser
+ALovePhone		com.lextel.ALovePhone
+alpinequest	k	psyberia.alpinequest.full,psyberia.alpinequest.free
+AlReader		com.neverland.alreader
+amap	c	com.autonavi.minimap
+AMap		ch.pala.resources
+amazonmp3	k	com.amazon.mp3,com.amazon.bueller.music
+amigoLauncher		com.amigo.navi
+AMOLED Wallpapers	ck	com.apphics.amoledwallpapers
+Ams_vault	k	com.iobit.mobilecare
+andlytics	k	com.github.andlyticsproject
+Andoop		com.andoop.freerunning
+andors-trail	k	com.gpl.rpg.AndorsTrail
+Android	cu	android
+Android Tuner		ccc71.at,ccc71.at.free
+ANDROID.PERMISSION.TEST		com.likee.video.downloader.like
+Android/AndroidSystemProperties		com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+Android/cache		com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+Android/com.drweb		com.drweb.pro,com.drweb.pro.market
+Android/contacts_db_log.txt		com.android.providers.contacts
+Android/data	cu	android
+Android/flyme_sync_sdk_log.txt		com.meizu.mzsyncservice
+Android/media	cu	android
+Android/media/github.daneren2005.dsub		github.daneren2005.dsub
+Android/obb	cu	android
+Android/obj/.um		com.antutu.benchmark.full,com.antutu.ABenchMark,com.uzywpq.cqlzahm,com.antutu.tester,com.antutu.CpuMasterFree,com.antutu.videobench,com.qqfriends.com.music,com.antutu.ABenchMark5,com.antutu.redacc,com.antutu.phoneprofilefree,com.antutu.CpuMaster,com.tianxingjian.supersound
+AndroidAssistant_appbackup	k	com.advancedprocessmanager,com.androidassistant.paid
+androidesk		com.androidesk
+AndroidIRC	k	com.countercultured.irc4android
+AndroidOptimizer		cn.opda.a.phonoalbumshoushou,com.jrummy.app.manager
+AndroIRC	k	com.androirc,com.androirc.premium
+AndroLua	k	com.androlua
+AndroMoney	k	com.andromoney.pro,com.kpmoney.android
+AndroSensor		com.fivasim.androsensor
+AndroVid		com.androvid,com.androvidpro
+AndroXplorer		net.adisasta.androxplorer
+AndWobble2		com.geteit.andwobble
+angel	k	net.adgjm.angel
+Anime247		xyz.kicu.animetv,xyz.kicu.animevsub
+Aniyomi	k	xyz.jmir.tachiyomi.mi,xyz.jmir.tachiyomi.mi.debug
+AnkiDroid	k	com.ichi2.anki
+AnonymousFaceMask2	k	selfie.photo.apps.anonymous.face.mask.camera
+Antutu		com.antutu.benchmark.full,com.antutu.ABenchMark,com.uzywpq.cqlzahm,com.antutu.tester,com.antutu.CpuMasterFree,com.antutu.videobench,com.qqfriends.com.music,com.antutu.ABenchMark5,com.antutu.redacc,com.antutu.phoneprofilefree,com.antutu.CpuMaster
+AnyBalance		com.dukei.android.apps.anybalance
+AnyDesk		~^(?:com\.anydesk\..*?)$
+Anyview		com.anyview
+AOE	ck	com.used.aoe
+ApabiReader		com.founder.apabi.reader
+apadqq-images		com.tencent.android
+APCE	c	com.apce.android
+apk	ck	com.ses.app.apkexport
+APK Extractor	k	in.pounkumar.apkextractor
+APK_EXTRACTOR	k	com.magdalm.apkextractor
+ApkDownloads		com.jackpf.apkdownloader
+ApkEditor	k	com.gmail.heagoo.apkeditor,com.gmail.heagoo.apkeditor.pro
+ApkExtractor	k	com.infofledge.apkextractor,com.iraavanan.apkextractor
+APkExtractorLite		com.tutorialsface.apkextractorlite
+ApkPure		com.apkpure.aegon
+APKTime		com.apktime.apktime
+apktool	k	per.pqy.apktool
+ApnBackupRestore	k	com.riteshsahu.APNBackupRestore
+App Manager	ck	com.ccswe.appmanager.samsung_20201030
+App2SD	k	com.a0soft.gphone.app2sd,com.a0soft.gphone.app2sd.pro,com.isnowstudio.app2sd,com.isnowstudio.app2sdpro
+app_backup	ck	com.cvinfo.filemanager,file.folder.explorer.organizer.manager
+App_Backup_Restore	k	mobi.infolife.appbackup,mobi.infolife.cache,mobi.infolife.appbackuppro,mobi.infolife.cachepro
+app_gifs	k	com.tekokota.cooltricks
+App_Manager		com.jrummy.liberty.toolbox,com.jrummy.liberty.toolboxpro,com.jrummy.app.manager
+ApparatusLevels		com.bithack.apparatus,com.bithack.apparatuslite
+AppArchive	k	nextapp.sp
+AppBackup	ck	com.ruet_cse_1503050.ragib.appbackup.pro,com.manueltec.file.manager.pro,fileexplorer.filebrowser.filemanager
+AppGame		com.gau.go.launcherex.os,com.gau.go.launcherex
+applanet		com.android.BlackMarketApp
+AppleDaily		com.nextmedia
+Application/SMemo	k	com.sec.android.widgetapp.diotek.smemo,com.sec.android.provider.smemo,com.samsung.android.app.memo
+appmonster2		com.think_android.appmanagerpro,de.android_telefonie.appmanager
+AppNetBlocker		jp.klab.appnetblocker
+AppProjects	k	~^(?:com\.aide\..+?)$
+Apps2SD		in.co.pricealert.apps2sd,in.co.pricealert.apps2sd.pro
+appshare.ilisten		com.appshare.android.ilisten
+AppShut	k	com.tafayor.appshut10
+Appstore	c	com.amazon.venezia
+appupgrade	k	com.meizu.flyme.update
+apusapps		com.apusapps.browser,com.apusapps.browser.turbo,com.apusapps.tools.booster,com.apusapps.tools.locker,com.apusapps.launcher,com.apusapps.tools.unreadtips,com.apusapps.tools.flashtorch
+apusapps/booster		com.apusapps.tools.booster
+apusapps/browser		com.apusapps.browser,com.apusapps.browser.turbo
+apusapps/flashtorch		com.apusapps.tools.flashtorch
+apusapps/launcher		com.apusapps.launcher
+apusapps/locker		com.apusapps.tools.locker
+apusapps/unreadtips		com.apusapps.tools.unreadtips
+AquaMail_Backup	k	org.kman.AquaMail,org.kman.AquaMail.UnlockerMarket
+aquery		com.androidquery
+archives	c	ru.zdevs.zarchiver,ru.zdevs.zarchiver.pro
+Archmage		ru.freecode.lite,ru.freecode
+archos_debug		com.archos.mediacenter.video,com.archos.mediacenter.videofree
+ArduinoDroid	k	name.antonsmirnov.android.arduinodroid2
+arkTube		com.arter97.arktube
+Arrow	k	com.microsoft.launcher
+ArtCanvas	k	com.samsung.smartcalli
+Artecture	k	com.samsung.android.sdrawing
+ArtFlow	k	com.bytestorm.artflow
+ArtPlanet	k	net.huanci.hsj
+ARuler	k	com.grymala.aruler
+Ascension2LWP		net.spifftastic.ascension2
+AsciiCam	k	com.dozingcatsoftware.asciicam
+Ashampoo Droid Screenshot	k	com.ashampoo.snap.screenshot.free,com.ashampoo.snap.screenshot.pro
+Ashampoo Snap	k	com.ashampoo.snap.screenshot.free,com.ashampoo.snap.screenshot.pro
+ASUS	k	com.asus.as
+at	ck	ccc71.at,ccc71.at.free
+Athanotify		com.athanotify
+ATrainTime2		tw.agudoe2.ATrainTime2
+Audials		com.audials,com.audials.paid
+Audible	k	com.audible.application
+Audio Books	c	de.ph1b.audiobook
+Audio Bug	k	eu.thedarken.audiobug
+audio editor	ck	com.mp3cutter.mixaudio.musiceditor
+Audio Recorder	ck	com.github.axet.audiorecorder
+Audio_Lab	k	com.hitrolab.audioeditor
+AudioBeats	k	com.shaiban.audioplayer.mplayer
+Audiobooks	cu	android
+AudioDroid	k	com.fsm.audiodroid,com.fsm.audiodroidunlocker
+AudioSnaps	k	com.audiosnaps
+Aura		com.aideronrobotics.android.aura,com.sygic.aura,com.sygic.aura_mmi
+Aurora	k	com.aurora.store,com.aurora.adroid,com.aurora.adroid.beta
+AuroraDroid		com.aurora.store,com.aurora.adroid,com.aurora.adroid.beta
+autoboy	k	com.happyconz.blackbox
+Autodesk/Buzzsaw		com.autodesk.buzzsaw.android.autodesk_buzzsaw_android
+Autodesk/Pixlr Express		com.pixlr.express
+Autodesk/PixlrOMatic		pixlr.OMatic
+Autodesk/SketchBook		com.sketchbook
+Autodesk/SketchBook3		com.adsk.sketchbook
+Autodesk/SketchBookPro		com.adsk.sketchbookhd,com.adsk.sketchbook
+autohomemain		com.cubic.autohome
+AutoInput	k	com.joaomgcd.autoinput
+Automagic		ch.gridvision.ppam.androidautomagic
+AutoMapa		pl.aqurat.automapa
+AutomaTag.txt		com.fillobotto.mp3tagger
+Automate	k	com.llamalab.automate
+autonavi		com.autonavi.minimap,com.sogou.map.android.maps
+AutoNotification		com.joaomgcd.autonotification,com.joaomgcd.autonotification.unlock
+AutoTools	k	com.joaomgcd.autotools
+AutoTrim_log.txt		com.diechel.xda.autotrim
+avatar_data_cache		jp.co.cybird.barcodekanojoForGAM
+Avatars	ck	com.kvadgroup.avatars
+aviate		com.tul.aviate
+AzRecorderFree	k	com.hecorat.screenrecorder.free
+azumio_logs		com.azumio.android.sleeptime
+BabyManager	k	innmov.babymanager,innmov.babymanager.awesome
+babytree		com.babytree.apps.pregnancy
+Backdrops		com.backdrops.wallpapers
+BackgroundVideoRecorder	k	com.kimcy929.secretvideorecorder
+Backup	ck	org.smarttube.beta,org.smarttube.stable,app.smarttube,app.smarttube.fdroid,com.teamsmart.videomanager.tv
+Backup+	ck	com.k2.backup
+backup/AquaMail	k	org.kman.AquaMail,org.kman.AquaMail.UnlockerMarket
+backup/com.android.providers.downloads.ui	k	 com.android.providers.downloads.ui
+backup/com.tencent.mm	k	com.tencent.mm
+backup/com.tencent.mobileqq	k	com.tencent.mobileqq,com.tencent.mobileqqi
+backup/com.uzero.baimiao	k	com.uzero.baimiao
+backup/jiffy	k	com.nordicusability.jiffy
+backups	ck	com.estrongs.android.pop,com.estrongs.android.pop.cupcake,com.estrongs.android.pop.app.shortcut,com.estrongs.android.pop.pro,ccc71.at,ccc71.at.free,com.jrummy.app.managerfree,com.nutomic.syncthingandroid,net.syncthing.lite,com.github.catfriend1.syncthingandroid,com.github.catfriend1.syncthingfork,org.uguess.android.sysinfo,org.uguess.android.sysinfo.pre,org.uguess.android.sysinfo.pro,com.drakeet.purewriter,dev.imranr.obtainium
+baidu/.zhangbaicache		bdmobile.android.app
+baidu/AppSearch		com.baidu.appsearch
+baidu/artist		com.baidu.artist.main
+baidu/BaiduLauncher		com.baidu.launcher
+baidu/beauty		com.baidu.beautyhunting
+baidu/downloads		bdmobile.android.app
+baidu/ffinter		com.baidu.browser.inter
+baidu/flyflow		com.baidu.browser.apps
+baidu/hao123		com.baidu.hao123app.july
+baidu/ime		com.baidu.input,com.baidu.padinput,com.baidu.input_yijia,com.baidu.input_mi
+baidu/searchbox		com.baidu.searchbox,com.baidu.searchbox_gionee
+baidu/video		com.baidu.video
+baidu/Wallpaper		com.baidu.wallpaperex,com.baidu.launcher
+baidu_baike		com.baidu.baike
+Baidu_music		com.ting.mp3.android,com.ting.mp3.oemc.android
+baidu_wallpaper		com.baidu.wallpaperex,com.baidu.wallpaper
+BaiduCamera		com.baidu.baiducamera
+BaiduDownloads	k	com.baidu.browser.apps,com.baidu.browser.inter
+BaiduLvyou		com.baidu.travel
+BaiduMap		com.baidu.BaiduMap
+BaiduMeizuMap	k	com.baidu.BaiduMap.meizu
+BaiduNetdisk		com.baidu.netdisk,com.baidu.netdisk_sony,com.baidu.netdisk_ss,com.baidu.netdisk.xiaomi.appunion
+BaiduShenBian		com.baidu.shenbian
+BaiduShenBian_Map_Plugin		com.baidu.BaiduMap
+BaiduTranslate		com.baidu.baidutranslate
+BaiduWenku		com.baidu.wenku
+baiduyunrom		com.baidu.rom.flash
+balance_by	k	com.vladyud.balancepro,com.vladyud.balance
+bald		com.appspot.swisscodemonkeys.bald
+BaldBooth		com.piviandco.baldbooth
+bao		com.tencent.android.qqdownloader
+baofeng		com.storm.smart
+barcodekanojo		jp.co.cybird.barcodekanojoForGAM
+BarcodeScanner		com.google.zxing.client.android
+BB	ck	br.com.bb.android
+BBM	ck	com.bbm
+bbs_preferences.txt	k	com.asksven.betterbatterystats
+bcr	k	com.intsig.BizCardReader,com.intsig.BCRLite
+BDY_DOWNLOAD	k	com.downloading.main.baiduyundownload
+Be-on-road		cz.aponia.bor3
+Be-on-road CZ-SK		cz.aponia.bor3.czsk
+Be-on-road Truck		cz.aponia.bor3.truck
+beam	u	android
+BeatX	k	sk.maniacs.bm
+BeautifulWatches		slide.watchFrenzy,slide.watchFrenzy.premium
+Beauty Circle		com.magicvfacemakeup.beauty.makeup.camera.selfie.photoeditor.dailyaims
+Beauty Studio		com.inmd.beautystudio
+beautyCamera	k	com.northpark.beautycamera
+BeautyPlus		com.commsource.beautyplus
+beBlogger_Backup	k	com.gmail.lk.remie.beblogger
+belkin.d7a.txt		org.exobel.routerkeygen
+BeOnRoad		cz.aponia.bor3
+bestie	ck	us.pinguo.selfie
+BeyondPod		mobi.beyondpod,mobi.beyondpod.hd
+bible	ck	com.cz.bible2
+BIC	c	com.banks.BIC
+BiftorRecorder	k	com.Biftor.BiftorRecorderUtilities
+bijintokei		com.jarodyv.livewallpaper.bijinTokei
+Bing		com.microsoft.bing
+Birthdays	ck	com.marcow.birthdaylist
+Birthdays Plus	k	com.maximilian.birthdayCalendar,com.maximilian.birthdayCalendar.Free
+birthdays_avatars	k	com.maximilian.birthdayCalendar,com.maximilian.birthdayCalendar.Free
+Birzzle		com.mangopub.birzzle,com.enfeel.birzzle
+BitcoinWidget		st.brothas.mtgoxwidget
+bizomobile.boob.booth		bizomobile.boob.booth
+BKAV		bms.main
+blackkey		com.tencent.blackkey
+BlackLight		us.shandian.blacklight
+blackmart		org.blackmart.market,com.pp.assistant
+BlackMod		com.idle.miner.simulator.gold.money.clicker
+BlackPlayer		com.kodarkooperativet.blackplayerfree,com.kodarkooperativet.blackplayerex,com.musicplayer.blackplayerfree
+BlackVueCInternal		comb.blackvuec
+BlackVueInternal		comb.blackvuec
+blemish_face_predictor.dat		com.SimplyEntertaining.blemishremover
+Blio		com.blio.androidreader
+blogaway		com.beanie.blog
+Bluecoins	k	com.rammigsoftware.bluecoins
+Bluetooth	cu	android
+bluetooth	u	android
+bluetooth	k	com.android.bluetooth
+Bmap		me.gfuil.bmap,me.gfuil.bmap.lite
+bmwgroup/com.pandora.android		com.pandora.android
+Boat_Browser_Free		com.boatbrowser.free
+Boat_Browser_Mini		com.boatgo.browser
+BoatDownload		com.boatbrowser.free,com.boatgo.browser
+Body Editor	k	breastenlarger.bodyeditor.photoeditor
+boeffla-kernel-data		de.andip71.boeffla_config_v2
+BombSquad		net.froemling.bombsquad
+Books	cu	android
+Books	ck	com.prestigio.ereader
+Books/.cr3sync		org.coolreader,org.coolreader.newui,org.coolreader.donation.silver,org.coolreader.donation.bronze
+Books/.FBReader		com.itotem.sinareader,com.readboy.reader,org.geometerplus.zlibrary.ui.android
+Books/.MoonReader	k	com.flyersoft.moonreader,com.flyersoft.moonreaderp
+Books/data.fbreader.org	k	org.geometerplus.zlibrary.ui.android
+Books/MoonReader	k	com.flyersoft.moonreader,com.flyersoft.moonreaderp
+Books/Soushu	k	com.flyersoft.seekbooks
+Bosch Toolbox		de.convisual.bosch.toolbox2
+Bounce	c	com.my.bounce
+Box		com.box.android
+BramkaSMS		intart.bramka.sms
+BrilliantQuotes		lammar.quotes.premium,lammar.quotes
+BROTHER		~^(?:com\.brother\..+?)$
+brouter	k	btools.routingapp
+Browser	c	com.android.browser
+browser	ck	com.mi.globalbrowser
+bs1dc		uk.co.revolution.bs1dc,uk.co.revolution.bs1dc.es,uk.co.revolution.bs1dc.it,uk.co.revolution.bs1dc.de,uk.co.revolution.bs1dc.fr
+bs1dc_saves	k	uk.co.revolution.bs1dc,uk.co.revolution.bs1dc.es,uk.co.revolution.bs1dc.it,uk.co.revolution.bs1dc.de,uk.co.revolution.bs1dc.fr
+btsnoop_hci.log		com.android.bluetooth
+btsnoop_hci.log.last		com.android.bluetooth
+BTV		dopool.btv
+BubbleUPnP		com.bubblesoft.android.bubbleupnp
+bugreports	u	android
+bugs	c	com.neowiz.android.bugs
+Business_Meetings_Recorder	k	com.meetings.recorder
+busybox-stericson		stericson.busybox,stericson.busybox.donate
+buzz_launcher		com.buzzpia.aqua.launcher
+bxActions		com.jamworks.bxactions,com.jamworks.bxactions.pro
+byread		com.byread.reader
+C4droid_examples	k	com.n0n3m4.droidc,com.n0n3m4.gcc4droid,com.n0n3m4.droidsdl
+C4droid_projects	k	com.n0n3m4.droidc,com.n0n3m4.gcc4droid,com.n0n3m4.droidsdl
+cabotEL.log		com.plantronics.findmyheadset
+cache/mc.json		de.bahn.multicity
+cache/proactive		com.microsoft.cortana
+CalcTape		de.sfr.calctape
+calengoo		com.calengoo.android
+calengoo.sqlite		com.calengoo.android
+calengoo.sqlite-journal		com.calengoo.android
+calengoosettings.ini		com.calengoo.android
+calimoto	k	com.calimoto.calimoto
+Call	ck	com.android.phone
+Call Log Analyzer	k	niva.com.callloganalyzer
+Call+	k	com.samsung.crane
+CallAppRecording	k	com.callapp.contacts
+CallDispatcher		moveofabrica.calldispatcher
+CallLogBackupRestore		com.riteshsahu.CallLogBackupRestore,com.riteshsahu.CallLogBackupRestorePro
+CallMaster		com.blovestorm
+CallRecorder	ck	polis.app.callrecorder
+CallRecordings	ck	com.andrwq.recorder,com.appstar.callrecorder,com.appstar.callrecorderpro
+CallRecords-TP	k	com.hb.dialer,com.hb.dialer.dem,com.hb.dialer.free
+calvinandhobbes		com.eaa.calvinandhobbes
+CamDict		com.intsig.camdict
+Camera	ck	jp.kyocera.camera,com.fujitsu.mobile_phone.camera,com.jb.zcamera
+Camera MX	k	com.magix.camera_mx
+Camera/Cover	ck	com.tuya.smart
+Camera360	k	vStudio.Android.Camera360,vStudio.Android.Camera360Memento
+CameraFun	k	com.spiceloop.camerafunfree
+CameraZOOM	k	slide.cameraZoom
+CamScanner	k	com.intsig.camscanner
+CamScannerImg	k	com.intsig.camscanner
+canimalsBackup		com.voozoo.canimals
+Canon EOS 750D	k	jp.co.canon.ic.cameraconnect
+CanonIJ/scan_image	k	jp.co.canon.android.printservice.plugin
+CanonIJ/scan_pdf	k	jp.co.canon.android.printservice.plugin
+CapsaNotes		com.runawaybits.capsaandroid.lite,com.runawaybits.capsaandroid.full
+carbon	k	com.koushikdutta.backup,com.koushikdutta.backup.license
+Cardboard		com.google.samples.apps.cardboarddemo,com.android.chrome,com.sec.android.app.sbrowser
+Cardboard	ck	com.google.vr.cyclops
+Cardboard	k	com.google.vr.vrcore
+CartoonCamera		com.fingersoft.cartooncamera,com.fingersoft.cartooncameraadfree
+CartoonHD		com.rogercar.comboplay
+CasApp		de.bluebox.dirk.casapp
+CastBox		fm.castbox.audiobook.radio.podcast
+Castro		com.itemstudio.castro,com.itemstudio.castro.pro
+catlog		com.pluscubed.matlog,com.nolanlawson.logcat,com.nolanlawson.logcat.donate
+caustic	k	com.singlecellsoftware.caustic,com.singlecellsoftware.caustickey
+caves_backup	k	thirty.six.dev.underworld
+cc		com.cc
+cc.dict.dictcc		cc.dict.dictcc
+CellularZ		make.more.r2d2.cellular_z
+centauri	c	com.vng.codmvn
+CentauriOversea		com.vng.codmvn
+CESAR		com.nb974.cesar
+cgeo		cgeo.geocaching
+changbaPhoto	k	com.changba
+ChatON		com.sec.chaton,com.sec.chatonforcanada
+CheetahBrowser		com.ksmobile.cb
+ChefkochDE		de.pixelhouse
+ChefTap		com.mindframedesign.cheftap.beta,com.mindframedesign.cheftap
+cheyooh		com.android.cheyooh
+chomp		com.p1.chompsms
+ChromeAPKS	k	me.bpear.chromeapkpackager
+Chronus		com.dvtonder.chronus
+Cimoc	k	com.hiroshi.cimoc
+Cinetrailer		tv.cinetrailer.mobile.b
+citra-emu	k	com.antutu.benchmark.full,com.antutu.ABenchMark,com.uzywpq.cqlzahm,com.antutu.tester,com.antutu.CpuMasterFree,com.antutu.videobench,com.qqfriends.com.music,com.antutu.ABenchMark5,com.antutu.redacc,com.antutu.phoneprofilefree,com.antutu.CpuMaster,org.citra.emu,org.citra.citra_emu
+CleanDroid		com.ruhax.cleandroid
+cleanmaster		com.cleanmaster.mguard
+cleanmaster_cn		com.cleanmaster.mguard_cn
+CleanMyAndroid		com.clean.security.memory.booster.battery
+ClearScanner	k	com.indymobileapp.document.scanner
+clockworkmod	ck	com.cyanogenmod.updater,com.koushikdutta.rommanager,com.koushikdutta.rommanager.license,eu.chainfire.cfroot.cwmmanager
+clockworkmod	k	com.h3r3t1c.onnandbup
+cloudagent	k	com.sec.android.cloudagent,com.samsung.android.scloud,com.sec.android.cloudagent.dropboxoobe,com.samsung.android.scloud.backup,com.samsung.android.scloud.auth,com.samsung.android.scloud.sync,com.samsung.android.scloud.quota,com.samsung.android.scloud.proxy.calendar,com.samsung.android.scloud.proxy.contacts,com.samsung.android.scloud.proxy.memo,com.samsung.android.scloud.proxy.sbrowser,com.samsung.android.scloud.proxy.snote3
+CLOUDBERRY		com.skt.prod.cloud
+CloudFont	k	com.transsion.magicfont
+CloudMagic	k	com.cloudmagic.mail
+Clover		org.floens.chan,org.floens.chan.dev
+CM Browser		com.ksmobile.cb
+cm_apps		com.maartendekkers.cmapps
+CM_Backup	k	com.ijinshan.kbackup
+CM_Downloader		com.paolinoalessandro.cmromdownloaderadfree,com.paolinoalessandro.cmromdownloader
+CM_Security		ks.cm.antivirus,com.cleanmaster.security
+cmb		cmb.pb
+cmb.pb		cmb.pb
+cmbattery		com.cleanmaster.battery
+CMLauncher		com.ksmobile.launcher
+cmsecurity		ks.cm.antivirus,com.cleanmaster.security
+CMShow_cn		com.cheetah.cmshow
+cmupdater		com.cyanogenmod.updater
+Codenza		com.codenza.dp.programs
+Color	ck	com.picsart.draw
+ColorGrab		com.loomatix.colorgrab
+colornote	k	com.socialnmobile.dictapps.notepad.color.note
+ColorOS		oppo
+ColorOS/Market		com.oppo.market
+ColorSplashEffect	k	com.lyrebirdstudio.colorsplasheffect.pro,com.lyrebirdstudio.colorme
+ColorSplashFX	k	slide.colorSplashFX
+ColorTouch		com.appspot.swisscodemonkeys.paintfx
+COLReminder		com.colapps.reminder
+com.51fanli		com.fanli.android.apps
+com.activision.callofduty.shooter		com.activision.callofduty.shooter
+com.aio.downloader		com.aio.downloader
+com.akhbarmasr		com.akhbarmasr
+com.alibaba.wireless		com.alibaba.wireless
+com.alk.copilot.mapviewer		com.alk.copilot.mapviewer,com.alk.copilot.eumarket.premiumeumaj,com.alk.copilot.eumarket.premiumeupan,com.alk.copilot.eumarket.premiumeuwest,com.alk.copilot.eumarket.premiumau,com.alk.copilot.eumarket.premiumme,com.alk.copilot.marketplace.af.full,com.alk.copilot.eumarket.premiumsa,com.alk.copilot.market.eu.major.truck
+com.andoku.two		com.andoku.two.free,com.andoku.two.full
+com.android.settings		com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+com.android.vending.billing.InAppBillingService.LOCK		com.forpda.lp,com.android.protips,com.chelpus.lackypatch,com.dimonvideo.luckypatcher,com.android.vending.billing.InAppBillingService.LACK,com.android.vending.billing.InAppBillingService.LOCK,com.android.vending.billing.InAppBillingService.LUCK,com.android.vending.billing.InAppBillingService.CLON,com.android.vending.billing.InAppBillingService.CRAC
+com.anguanjia.safe		com.anguanjia.safe
+com.autodesk.autocadws		com.autodesk.autocadws
+com.autodesk.forceeffect		com.autodesk.fbd.activities
+com.autodesk.forceeffectmotion		com.autodesk.forceeffectmotion
+com.aviary.android.feather		com.aviary.android.feather
+com.bestringtonesapps.smsringtones		com.bestringtonesapps.smsringtones
+com.bilibili.comic		com.bilibili.comic
+com.boldbeast.recorder		com.boldbeast.recorder
+com.catalinagroup.callrecorder	k	com.catalinagroup.callrecorder
+com.creative-mobile/com.creative-mobile.cod		com.creativemobile.cod
+com.criticalforceentertainment.criticalops		com.criticalforceentertainment.criticalops
+com.daveyounggames.CastleGuard2		com.daveyounggames.CastleGuard2
+com.dawnchorus.stc		com.dawnchorus.stc,com.dawnchorus.stc.d
+com.douguo.recipe		com.douguo.recipe
+com.eamobile.bejeweled2_carrier_wf		com.eamobile.bejeweled2_full_azn
+com.espn.score_center		com.espn.score_center
+com.etao.kaka		com.etao.kaka
+com.facebook.katana		com.facebook.katana,com.facebook.lite
+com.facebook.orca		com.facebook.orca
+com.facebook.pages.app		com.facebook.pages.app
+com.fatsecret.android		com.fatsecret.android
+com.fongo.dellvoice		com.fongo.dellvoice
+com.foxnews.android		com.foxnews.android
+com.freemycard.softworld		com.freemycard.softworld
+com.fsck.k9		com.fsck.k9
+com.googlecode.pythonforandroid		com.googlecode.pythonforandroid
+com.highcool.Game9173		com.highcool.Game9173
+com.hutchgames.formularacing		com.hutchgames.formularacing
+com.hutchgames.rebelracing		com.hutchgames.rebelracing
+com.hypergryph.arknights		com.hypergryph.arknights
+com.irontec.phpforandroid		com.irontec.phpforandroid
+com.jkos.app		com.jkos.app
+com.kingroot.kinguser		com.kingroot.kinguser
+com.kingstudio.purify		com.kingstudio.purify
+com.lbe.security		com.lbe.security
+com.lge.qmemoplus/files		com.lge.qmemoplus
+com.lifecom.youtubestream		com.lifecom.youtubestream
+com.magic	k	com.video.cameramagic
+com.maildroid		com.maildroid.pro,com.maildroid
+com.makonda.blic		com.makonda.blic
+com.mdv.NaldoCompanion		com.mdv.NaldoCompanion
+com.mdv.VVSMobil		com.mdv.VVSMobil
+com.mega888.Release		com.mega888.Release
+com.meitu.makeup		com.meitu.makeup
+com.mfoundry.mb.android.mb_gbbmptx		com.mfoundry.mb.android.mb_gbbmptx
+com.mg.android		com.mg.android
+com.mg.android.free		com.mg.android.free
+com.mg.meteoearth		com.mg.meteoearth
+com.mi.global.shop		com.xiaomi.smarthome
+com.mictale.gpsessentials		com.mictale.gpsessentials
+com.mightytext		com.mightytext.tablet,com.texty.sms
+com.miyaware.kokuban		com.miyaware.kokuban
+com.mobile9.market.ggs		com.mobile9.market.ggs
+com.modoohut.dialer	k	com.modoohut.dialer,com.modoohut.dialer.donate
+com.monefy	k	com.monefy.app.lite,com.monefy.app.pro
+com.mp.appang		com.mp.appang
+com.musicplayer.playermusic		com.musicplayer.playermusic
+com.myspace.android		com.myspace.android
+com.netease.cloudmusic		com.netease.cloudmusic
+com.netease.edu.study		com.netease.edu.study
+com.northpark.pushups		com.northpark.pushups
+com.nvidia.tegrazone		com.nvidia.tegrazone
+com.oneplus.ota		com.oneplus
+com.pky.mifontinstaller		zFont/Fonts
+com.qq.xiaoyou		com.qq.xiaoyou
+com.rise.automatic.autoclicker.clicker		com.karta.tools.autoclickerfree
+com.rovio.angrybirdsspace.premium		com.rovio.angrybirdsspace.premium
+com.sankuai.meituan		com.sankuai.meituan
+com.sdk.ida.callvu		com.leumi.leumiwallet,com.pepper.pay,com.leumi.iLeumiTrade.UI,com.leumi.me,co.il.LeumiCalc,com.pelephone_mobile,com.onoapps.cal4u,com.ida.callvu
+com.shinshow.quickrec	k	com.shinshow.quickrec
+com.simplecity.amp_pro		another.music.player,com.simplecity.amp_pro
+com.sina.weibo		com.sina.weibo,com.sina.weibolite,com.sina.weibotab,com.sina.mfweibo,com.sina.hongweibo
+com.smzdm.client.android		com.smzdm.client.android
+com.sohu.sohuvideo		com.sohu.sohuvideo
+com.sonyericsson.notes		com.sonyericsson.notes
+com.sufler		com.sufler
+com.taobao.appcenter		com.taobao.appcenter,com.taobao.taobao
+com.taobao.etao		com.taobao.etao
+com.taobao.etaoshopping		com.taobao.etaoshopping
+com.taobao.hupan		com.taobao.hupan
+com.taobao.ph		com.taobao.love
+com.taobao.shopstreet		com.taobao.shopstreet
+com.taobao.taobao		com.alibaba.mobileim
+com.teamkang.fauxclock		com.teamkang.fauxclock
+com.teamkang.fauxsound		com.teamkang.fauxsound
+com.tencent.elife		com.tencent.movieticket
+com.tencent.mobileqq		com.tencent.mobileqq,com.tencent.mobileqqi
+com.tencent.portfolio		com.tencent.portfolio
+com.tencent.qqlive		com.tencent.qqlive
+com.tencent.qqlive.player.meizu	k	com.tencent.qqlive.player.meizu
+com.tencent.tim		com.tencent.tim
+com.titan.tankdefense2		com.titan.tankdefense2
+com.tmall.wireless		com.tmall.wireless
+com.truekey.android	k	com.truekey.android
+com.UCMobile.intl		com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd
+com.vng.codmvn		com.vng.codmvn
+com.york.yorkbbs	k	com.york.yorkbbs
+com.YoStarEN.AzurLane		com.YoStarEN.AzurLane
+com.yy.hiyo		com.yy.hiyo
+com.yyets.pro		com.yyets.pro
+com.zinio.mobile.android.reader		com.zinio.mobile.android.reader
+com.zynga.FarmVille2CountryEscape.backup		com.zynga.FarmVille2CountryEscape
+comico	k	com.toast.comico
+ComicViewer	c	com.viewer.comicscreen
+CompleteActionPlus	k	hk.valenta.completeactionplus
+comquoordtapatalkxdapreactivity		com.quoord.tapatalkxdapre.activity
+connected_app		de.bmw.connected
+Contacts	k	com.jbapps.contactpro,com.jbapps.contact
+Contacts	ck	com.samsung.android.contacts
+Controller Touch Profiles	k	com.catalyst06.gamepadmappingime
+Conversations	ck	eu.siacs.conversations
+convertpad	k	com.cvpad.mobile.android.wt.unit
+cooltool_presets		ds.cooltool,ds.cpuoverlay
+CppDroid	k	name.antonsmirnov.android.cppdroid
+CpuProfiles		com.mhuang.overclocking
+Cram		com.accusoft.thinpic
+CramIt	k	com.accusoft.thinpic
+crazy_music_app	k	com.mihwapp.crazymusic
+Cryptography	c	com.nitramite.cryptography
+CSRRacing		com.naturalmotion.csrracing
+CubeCallRecorder	k	com.catalinagroup.callrecorder
+cubie		com.liquable.nemo
+Custom Text	k	liubaoyua.customtext
+Customize	ck	com.meizu.customizecenter
+CuteCUT	k	com.mobivio.android.cutecut
+Cyandelta		com.cyandelta
+CyanogenROM_Downloader		com.paolinoalessandro.cmromdownloaderadfree,com.paolinoalessandro.cmromdownloader
+CyberFlixTV		com.cybermedia.cyberflx
+Cymera	k	com.cyworld.camera
+Cytoid		me.tigerhix.cytoid
+D Notes Backup	k	com.dvdb.bergnotes
+DailyNotesBackup	k	com.cemandroid.dailynotes
+dailyroads	k	com.dailyroads.v
+dangdang		com.dangdang.buy2
+darkmagic-ad		com.androhelm.antivirus.free
+dashlane	k	com.dashlane
+data.dodgebeat		com.adee.game.dodgebeat
+data/.push_deviceid		com.quvideo.xiaoying
+data/.push_udid		com.quvideo.xiaoying
+data/Action3	k	com.actionlauncher.playstore
+data/bilibili/comic	k	com.bilibili.comic
+data/CallRecords-TP	k	com.hb.dialer,com.hb.dialer.dem,com.hb.dialer.free
+data/colornote	ck	com.socialnmobile.dictapps.notepad.color.note
+data/colornote	k	notizen.basic.notes.notas.note.notepad
+data/com.chrislacy.actionlauncher.pro	k	com.chrislacy.actionlauncher.pro,com.actionlauncher.playstore
+data/com.dancingpixelstudios.sixaxiscontroller	k	com.dancingpixelstudios.sixaxiscontroller,com.dancingpixelstudios.sixaxiscompatibilitychecker
+data/com.dawnchorus.stc	k	com.dawnchorus.stc,com.dawnchorus.stc.d
+data/com.hb.dialer.free	k	com.hb.dialer,com.hb.dialer.dem,com.hb.dialer.free
+data/com.keramidas.TitaniumBackup	k	com.keramidas.TitaniumBackup,com.keramidas.TitaniumBackupPro
+data/com.teslacoilsw.launcher	k	com.teslacoilsw.launcher,com.teslacoilsw.launcher.prime
+data/data/com.elex.im.cok.app		com.hcg.cok.gp
+data/data/me.sory.countriesinfo		me.sory.countriesinfo
+data/FeiLiaoFileBroswer		com.feinno.felio
+data/flixster		net.flixster.android
+data/fr.epicdream.beamy		fr.epicdream.beamy
+data/ninja.sesame.app.edge	k	ninja.sesame.app.edge
+data/NZB 360		com.kevinforeman.sabconnect,com.kevinforeman.nzb360
+data/okcupid		com.okcupid.okcupid
+data/TitaniumBackup	k	com.keramidas.TitaniumBackup,com.keramidas.TitaniumBackupPro
+data/ZXReader		ZXStyles.ZXReader
+database/com.guangjun.brainteaser		net.huaerzhong.brainteaser
+database/net.huaerzhong.brainteaser		net.huaerzhong.brainteaser
+DaumDic		net.daum.android.dictionary
+DC	c	com.reicast.emulator
+DCIM	cu	android
+DCIM	ck	com.meizu.media.gallery
+DCIM/.shareit_beyla_ids.cfg		com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+DCIM/.shareit_lite_install.cfg		com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+DCIM/.sys_install_s_time.cfg		com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+DCIM/.thumbnails	ck	com.miui.gallery
+DCIM/100PINT	k	com.pinterest
+DCIM/1Videomaker	k	com.funcamerastudio.videomaker
+DCIM/1Videoshow	k	com.xvideostudio.videoeditor,com.xvideostudio.videoeditorlite,com.xvideostudio.videoeditorpro
+DCIM/Adobe Rush	k	com.adobe.premiererush.videoeditor
+DCIM/AliExpress	k	com.alibaba.aliexpresshd
+DCIM/AndroVid	k	com.androvid,com.androvidpro
+DCIM/AR Emoji camera	ck	com.samsung.android.aremoji
+DCIM/AR.Drone	k	com.parrot.freeflight,com.parrot.freeflight4mini,com.parrot.freeflight3,com.parrot.freeflightjumping
+DCIM/Auto Photo Cut Paste	k	com.morningshine.autocutpaste
+DCIM/Baike	k	com.baidu.baike
+DCIM/BeautyCam	ck	com.meitu.meiyancamera
+DCIM/BestieCam	k	com.yubitu.android.BestieCam
+DCIM/Bixby Vision	ku	com.samsung.android.bixby.service,com.samsung.android.bixbyvision.framework
+DCIM/Camera	u	android
+DCIM/Camera	ck	com.sec.android.app.camera,com.google.android.GoogleCamera,com.android.camera,com.asus.camera,com.google.android.apps.androidify,com.jb.zcamera,com.google.android.apps.cameralite
+DCIM/Camera MX	k	com.magix.camera_mx
+DCIM/Camera/Perfect365	k	com.arcsoft.perfect365
+DCIM/CardboardCamera	k	com.google.vr.cyclops
+DCIM/Celebrity Face Morph	k	com.zmobileapps.celebrityfacemorph
+DCIM/com.gopro.smarty	k	com.gopro.smarty
+DCIM/Creative	ck	com.miui.gallery
+DCIM/Cut Paste Frames	k	com.zmobileapps.cutpasteframes
+DCIM/eBay Kleinanzeigen	k	com.ebay.kleinanzeigen
+DCIM/Face Beauty Makeup	k	com.magicvfacemakeup.beauty.makeup.camera.selfie.photoeditor.dailyaims
+DCIM/Facebook	k	com.facebook.katana,com.facebook.lite
+DCIM/Game media	k	com.samsung.android.game.gametools
+DCIM/GIF	ck	com.samsung.android.video
+DCIM/Giphy	ck	com.quvideo.xiaoying
+DCIM/Google Photos	k	com.google.android.apps.photos
+DCIM/Hotune	k	com.cerdillac.hotuneb
+DCIM/MagiCut	k	com.energysh.onlinecamera1
+DCIM/MakeupPlus	k	com.meitu.makeup
+DCIM/MeituPic	k	com.mt.mtxx.mtxx
+DCIM/Mix Camera	k	com.redmi8.mix.camera.for.xiaomi.mi10
+DCIM/MNML Recordings	k	com.afollestad.mnmlscreenrecord
+DCIM/MojiPop	k	net.momentcam.aimee
+DCIM/Movepic	k	com.ryzenrise.movepic
+DCIM/neony	k	com.ptnst.neon.neon
+DCIM/OpenCamera	k	net.sourceforge.opencamera
+DCIM/OpenCamera	ck	com.zico.opencamera
+DCIM/Photo Resizer	ck	com.zmobileapps.photoresizer
+DCIM/PhotoEditor	k	com.gamma.photoeditor
+DCIM/PhotoScan	k	com.google.android.apps.photos.scanner
+DCIM/PicsKit	k	com.cerdillac.phototool
+DCIM/PlantNet	k	org.plantnet
+DCIM/Quik	k	com.stupeflix.replay
+DCIM/Restored	ck	com.google.android.apps.photos
+DCIM/Screen recordings	ck	com.samsung.android.app.smartcapture
+DCIM/ScreenRecorder	ck	com.miui.screenrecorder
+DCIM/Screenshots	ck	com.samsung.android.app.smartcapture,com.miui.screenshot
+DCIM/Selfie	ck	com.meizu.media.camera
+DCIM/SlideShow	ck	com.gomin.slideshowmaker.videoeditor.videomaker.musicvideo
+DCIM/Snapchat	k	com.snapchat.android
+DCIM/Video Editor	ck	com.samsung.app.newtrim,com.samsung.app.slowmotion,com.samsung.app.highlightplayer
+DCIM/Video Merge	k	com.psma.videomerge
+DCIM/Video trimmer	ck	com.samsung.app.newtrim
+DCIM/Videocaptures	ck	com.samsung.android.video
+DCIM/Vine	k	co.vine.android
+DCIM/VivaCamera	k	com.quvideo.xiaoying
+DCIM/VivaVideo	k	com.quvideo.xiaoying
+DCIM/XiaoYing	k	com.quvideo.xiaoying
+DCIM/XiaoYingPro	k	com.quvideo.xiaoying
+DCIM/XPress	k	com.zmobileapps.xpress
+DCIM/YouCam Perfect	k	com.cyberlink.youperfect
+dcms		com.meizu.pps
+dcw_phone		com.ncape.ht
+ddgame		com.jiubang.market
+ddnew		mobi.ddup.cankao
+debug_logs	c	com.latuabancaperandroid
+debug_otg_helper.tgz		net.shajul.usbotg
+debug_sdm		eu.thedarken.sdm,eu.thedarken.sdm.huawei,eu.thedarken.sdm.unlocker
+debuglogger	c	com.debug.loggerui
+DECOPIC	k	com.cfinc.decopic
+Deep Art Effects	k	de.nextsol.deeparteffects.app
+Deezloader Remix	k	com.dt3264.deezloader
+Define	c	in.workarounds.define
+Deformer2	k	com.mixaimaging.deformerfree,com.mixaimaging.deformer
+DeluxeCafe		com.namcobandaigames.deluxecafe
+DeluxeCafe_temp		com.namcobandaigames.deluxecafe
+Delver	c	com.interrupt.dungeoneer
+DevexpertNET		com.devexpert.weather
+DeviantArt	k	com.deviantart.android.damobile
+Device-Frame-Generator	k	com.f2prateek.dfg
+DeviceConfig	c	com.sonymobile.deviceconfigtool
+dexati/PhotoCutPaste		com.km.cutpaste.util,com.km.cutpasteeasy
+dexplorer		com.dexplorer
+DFQS	k	com.DFQS
+dianping		com.dianping.v1
+dianxin		com.estrongs.android.pop,com.estrongs.android.pop.cupcake,com.estrongs.android.pop.app.shortcut,com.estrongs.android.pop.pro
+Diaro		com.pixelcrater.Diaro
+dictadroid	k	com.softeight.android.dictadroid.lite,com.softeight.android.dictadroid.full
+dictdata		com.socialnmobile.dictdata.cmuaes,com.ngc.fora,com.ngc.fora.android,com.socialnmobile.colordict,vn.letshare.megadict,com.yaki.wordsplash,cn.ssdl.bluedict
+dictdata_rm		com.root_memo_pro
+DictionariesNGHS		fr.nghs.android.dictionnaires,fr.nghs.android.paid.dictionnaires
+didi		com.sdu.didi.psnger,com.sdu.didi.gsui.hk
+Digital Editions	k	com.metro.metrotablet,com.android.aldiko,com.aldiko.android,com.mobisystems.ubreader_west,com.mobisystems.ubreader.key,it.telecomitalia.biblet,com.adobe.digitaleditions
+DigitalClockXperia		com.sonyericsson.digitalclockwidget2
+digua		com.diguayouxi
+diigo		com.diigo.android
+diii4a		com.n0n3m4.DIII4A
+diii4a	k	com.karin.idTech4Amm
+DinoRun		com.dinorun2
+DioDict4B		com.diotek.diodict4.EDictionary
+Discount	ck	com.ideomobile.discount
+discuz		net.discuz
+Diveboard		com.diveboard.mobile
+DiveboardErrors		com.diveboard.mobile
+DiveMate	k	com.confitek.divemateusb
+Diving Log	ck	com.divinglog.divelog
+DivumSportsGuru		com.divum.SportsGuru
+DJI	ck	dji.go.v5
+Documents	cu	android
+documents	ck	cn.wps.moffice_i18n,cn.wps.moffice_i18n_hd,cn.wps.moffice,cn.wps.moffice_eng,org.documentfoundation.libreoffice,com.microsoft.office.officehubrow
+Documents/.config/4kdownload.com	k	com.openmedia.om4kVideoDownloader
+Documents/AdGuard	k	com.adguard.android
+Documents/browser_backup	k	de.baumann.browser1
+Documents/CalcTape		de.sfr.calctape
+documents/de.mobileeventguide.fd14		de.mobileeventguide.fd14
+Documents/Imaginando/DRC	k	com.imaginando.drc
+Documents/Lawnchair	k	ch.deletescape.lawnchair.ci
+Documents/markor	k	net.gsantner.markor
+documents/MDScan PDFs	k	com.stoik.mdscan,com.stoiktechnology.mdscan,com.stoik.mdscanlite
+Documents/Notes	ck	vitalypanov.mynotes.free
+Documents/PureWriter	k	com.drakeet.purewriter
+Documents/sleep-data	k	com.urbandroid.sleep
+DoggCatcher	k	com.snoggdoggler.android.applications.doggcatcher.v1_0,com.snoggdoggler.android.applications.doggcatcher.premium
+dolphin-emu	k	org.dolphinemu.dolphinpro,org.dolphinemu.dolphinemu
+Dolphin_Browser_Mini		com.dolphin.browser
+DolphinBrowserCN		com.dolphin.browser.cn,com.dolphin.browser.android.pad.cn
+DomoMeter		org.krutov.domometer,org.krutov.domometer.lite
+doodlemobile_platform		com.realarcade.DOJ
+doodletext		com.DoodleText
+DopoolTV		dopool.player.lite,dopool.player,dopool.player.camera
+Doreso		com.voicedragon.musicclient
+dosbox.conf		com.fishstix.dosbox,com.fishstix.dosboxlauncher
+doubleTwist		com.doubleTwist.androidPlayer
+Douguo		com.douguo.recipe
+douyu	c	air.tv.douyu.android
+Download	cu	android
+Download	ck	com.android.providers.downloads.ui,com.android.providers.downloads
+Download/.omega.key	k	com.taxis99
+Download/Adobe Acrobat	k	com.adobe.reader
+Download/Adobe Reader	k	com.adobe.reader
+Download/Automate		com.llamalab.automate
+Download/blokada		org.blokada.origin.alarm,org.blokada.alarm
+Download/Browser	ck	com.android.browser
+Download/DuckDuckGo		com.duckduckgo.mobile.android
+Download/HappyMod		com.happymod.apk
+Download/HotApps		com.xrom.intl.appcenter
+Download/humblebundle		com.humblebundle.library,com.humblebundle.downloader
+Download/Infinit	k	infinit.android
+Download/MiuiFastConnect		com.xiaomi.bluetooth
+Download/Nekogram		tw.nekomimi.nekogram
+Download/SeriesGuide	k	com.battlelancer.seriesguide,com.battlelancer.seriesguide.x
+Download/stellio-player	k	io.stellio.music
+Download/stellio_album_arts	k	io.stellio.music
+Download/VLC		org.videolan.vlc,org.videolan.vlc.betav7neon,org.videolan.vlc.debug
+Download/XDA Forums	k	com.xda.labs,com.xda.labs.play
+Download/zalo		com.zing.zalo
+DownloadEverythingNext		com.rahul.DownloadEverythingNext
+DownloadEverythingPro		com.rahul.DownloadEverythingProo
+DragoPet		eu.aagames.dragopet
+DraStic	k	com.dsemu.drastic
+DraSticCN	k	com.dsemu.drasticcn
+DriveSync	k	com.ttxapps.drivesync
+Droid Scan		com.trans_code.android.droidscanlite
+Droid Scan Extras		com.trans_code.android.droidscanlite,com.trans_code.android.droidscan
+DroidFish		org.petero.droidfish
+DroidIris		org.droidiris,org.droidiris.plus
+DroidScreens/Easy Elipse		com.ds.easy
+DroidScreens/FlatWallpapers	k	com.droidscreens.flatwallpapers
+dropbox	k	com.dropbox.android
+Dropsync	k	com.ttxapps.dropsync
+dropsync.log		com.ttxapps.dropsync
+DropsyncFiles	k	com.ttxapps.dropsync
+dsfile		com.synology.DSfile
+DSLRController		eu.chainfire.dslrcontroller,eu.chainfire.dslrcontroller.stick
+DSphoto		com.synology.dsphoto
+DSPPresets		com.bel.android.dspmanager
+DU Collage	k	com.photoeditor.photogrid.collage
+DualApp	k	com.samsung.android.da.daagent
+dualspace		com.ludashi.dualspace
+duba		com.ijinshan.duba
+DunDef		com.trendy.ddapp
+dundunle		com.itold.ddl
+Duo	ck	com.google.android.apps.tachyon
+DuoKan		com.duokan.reader,com.duokan.fiction,com.duokan.hdreader
+DUOMI		com.duomi.android.manufacturer,com.duomi.android
+DuplicateFileRemover		com.duplicatefile.remover.duplicatefilefinder.duplicatefileremover
+dvdshelf	k	com.dionhardy.dvdshelf
+DVGet		com.dv.get,com.dv.get.pro,com.dv.get.pro.old,com.dv.adm,com.dv.adm.pro,com.dv.adm.pay
+DW	k	com.dw.contacts,com.dw.contacts.lite
+dxcontent		com.dianxinos.dxhome
+EarthRot		com.seb.SLWP,com.seb.SLWP2b
+easou_plus		com.easou.plus
+EasouBook		com.easou.android
+EasyDownloader	k	com.et.easy.download
+EasyMoney		com.handyapps.easymoney,com.handyapps.easymoneyde,com.handyapps.easymoneylite,com.handyapps.easymoney10
+EasyVoiceRecorder	k	com.coffeebeanventures.easyvoicerecorder,com.digipom.easyvoicerecorder.pro
+ebanking	k	com.starfinanz.smob.android.sfinanzstatus,com.starfinanz.smob.android.sbanking,com.starfinanz.smob.android.sfinanzstatus.tablet,com.starfinanz.smob.android.sbanking.tablet
+eBooks	k	com.android.aldiko,com.aldiko.android,org.coolreader,org.coolreader.newui,org.coolreader.donation.silver,org.coolreader.donation.bronze,com.adobe.digitaleditions
+eBuddy		com.ebuddy.android
+EditedOnlinePhotos	k	com.android.gallery3d,com.google.android.gallery3d
+eHomeMediaCenter		com.rockchip.mediacenter
+EhViewer	k	com.hippo.ehviewer
+eightpen_custom_gestures		com.eightpen.android.eightpen
+Elecont		com.Elecont.WeatherClock,com.Elecont.Map,com.Elecont.WeatherTV
+electrum		electrum2.drums,electrum2.drumslite
+ElementalX	k	flar2.elementalxkernel
+ElementalX		flar2.exkernelmanager
+EmojiSwitcher		com.mrerror.emojiswitcher
+Emptos		com.vertumus.emptos
+eos_updates		org.teameos.updater
+epocrates		com.epocrates
+epsxe		com.epsxe.ePSXe,com.epsxe.opengl,com.epsxe.sevenzip
+Ertz		jahirfiquitiva.iconpacks.ertz
+ESedited	k	com.estrongs.android.pop,com.estrongs.android.pop.cupcake,com.estrongs.android.pop.app.shortcut,com.estrongs.android.pop.pro
+ESET		~^(?:com\.eset\..+?)$
+espeak-data		com.marvin.espeak
+ESSettings.zip	k	com.estrongs.android.pop,com.estrongs.android.pop.cupcake,com.estrongs.android.pop.app.shortcut,com.estrongs.android.pop.pro
+eTarabMusic	k	com.altoros.etarab
+etouch		cn.etouch.ecalendar,cncn.etouch.ecalendar2,cn.etouch.ecalendar.pad,cn.etouch.epai,cn.etouch.ecalendar2,cn.etouch.ecalendar.ladies
+etouch/.eCalendar		cn.etouch.ecalendar,cncn.etouch.ecalendar2,cn.etouch.ecalendar.pad,cn.etouch.ecalendar2
+etouch/.scancode		cn.etouch.epai
+eudb_en		com.qianyan.eudic,com.eusoft.eudic
+EvaAir		com.evaair.android
+Evernote	k	com.evernote,com.evernote.world
+EvolveSMS	k	com.klinker.android.evolve_sms
+exchanger	k	com.bookmark.money
+ExpenseIQ	k	com.handyapps.expenseiq,com.handyapps.expenseiqjp
+expensemanager	k	com.expensemanager,com.expensemanager.pro
+extendedcontrols		com.extendedcontrols
+Extracted	k	com.jrummy.root.browserfree,com.jrummy.root.browser,com.jrummyapps.rootbrowser.classic
+ExtractedApks	k	com.ext.ui
+ezPDFReader		udk.android.reader,udk.android.reader.az
+ezPeerPlus		com.ezpeer.ezpeerplus
+EzWeather_log_clock.txt		mobi.infolife.ezweather
+F-Sim	k	net.ledinsky.fsim
+face_camera	k	com.lyrebirdstudio.face_camera
+face_camera/masks_v3	k	com.lyrebirdstudio.face_camera
+face_effects		com.appspot.swisscodemonkeys.warp
+FaceApp	k	io.faceapp
+FaceBlender		obg1.FaceBlender
+Facebook	k	com.facebook.katana,com.facebook.lite
+Facebook Messenger		com.facebook.orca
+FaceGoo		com.robotwheelie.android.facegoo
+FaceMaskCamera	k	selfie.photo.apps.facemaskcamera
+fakecall		com.popularapp.fakecall
+FashionRingtones		ez.android.app.ringtones.online
+Fast and Slow Motion Video Tool	k	com.jqrapps.fastandslowmotionvideotool
+FastBudget	k	com.blodhgard.easybudget
+FastBurstCamera	k	com.spritefish.fastburstcamera,com.spritefish.fastburstcameralite
+FastHub		com.fastaccess.github,com.fastaccess.github.libre
+fastnote	k	com.taxaly.noteme,com.taxaly.noteme.v2
+FatBooth	k	com.piviandco.fatbooth
+FbVideoDownloader	k	downloadvideofacebook.app
+feedex/images		com.nononsenseapps.feeder,ru.yanus171.feedexfork
+FeedEx_auto_backup.opml	k	net.fred.feedex
+feedme_current.dat		com.underwood.feedme
+feiliao		com.feinno.felio
+feiyu	k	cn.logicdesign.quotepic
+FelleskatalogenData.tmp		sunnsoft.felleskatalogen
+FelleskatalogenData11.dat		sunnsoft.felleskatalogen
+fetion		cn.com.fetion
+FetionConnect		cn.com.fetion
+FFMPEG	ck	com.silentlexx.ffmpeggui
+FightBattle	k	best.photo.app.fightbattle
+fiinote		com.fiistudio.fiinote,com.fiistudio.key.fiinote
+fiinote_3rdparty		com.fiistudio.fiinote,com.fiistudio.key.fiinote
+fiinote_temp		com.fiistudio.fiinote,com.fiistudio.key.fiinote
+FileExplorer	k	com.android.fileexplorer
+FileExplorer	ck	com.mi.android.globalFileexplorer
+FileHub Plus	k	filehubplus.wd.activities
+Files	c	com.disa
+Fimbo		jahirfiquitiva.iconpacks.fimbo
+financisto	k	ru.orangesoftware.financisto,ru.orangesoftware.financisto.support
+finanzblick	k	de.buhl.finanzblick
+FishBowlPhoto	k	com.littlefatfish.photo
+fishlive		com.baileyz.aquarium
+FlashFire		eu.chainfire.flash
+flashify	k	com.cgollner.flashify
+FleksyImages		com.syntellia.fleksy.keyboard,com.syntellia.fleksy.kb
+Flightradar24		com.flightradar24premium,com.flightradar24free,com.flightradar24pro
+Flikie		com.flikie.wallpapers.hd
+FLM User Files	k	com.imageline.FLM
+Floating Apps	k	com.lwi.android.flappsauto,com.lwi.android.flapps,com.lwi.android.flappsfull
+floating_notifications		robj.floating.notifications,robj.floating.notificationsunlocker
+floatingImage		dk.nindroid.rss
+Flowdia Demo		com.bezapps.flowdiademo,com.bezapps.flowdia
+FLSM User Files	k	com.imageline.FLM.huawei
+FludWatchedDirectory		com.delphicoder.flud,com.delphicoder.flud.paid
+Flym_auto_backup.opml	k	net.fred.feedex
+fmh2014_data		com.sigames.fmh2014
+FMWhatsApp	k	com.fmwhatsapp
+FolderMount	k	com.devasque.fmount
+FolderOrganizer		com.abcOrganizer,com.abcOrganizer.lite
+Foldersync		dk.tacit.android.foldersync.lite,dk.tacit.android.foldersync.full
+fonter	c	git.hub.font
+Fonts	ck	cn.wps.moffice_i18n,cn.wps.moffice_i18n_hd,cn.wps.moffice,cn.wps.moffice_eng
+Fonts	c	com.shinycore.picsaypro,com.shinycore.picsayfree,com.shinycore.fonts.dietersteffmann.b,com.shinycore.fonts.kimberlygeswein.a
+Fontster		com.chromium.fontinstaller
+Foodie	k	com.linecorp.foodcam.android
+fooViewSave	k	com.fooview.android.fooview
+forcelog_sdm		eu.thedarken.sdm,eu.thedarken.sdm.huawei,eu.thedarken.sdm.unlocker
+FoscamApp	k	com.foscam.foscam
+fosse		com.unlogicon.fosse
+Fotolr	k	com.tinypiece.android.PSFotolr
+Fotor	k	com.ei.hdrphoto.en
+FotoShakeRes	k	com.fotolr.photoshake
+foursquare		com.joelapenna.foursquared
+Foxit	k	com.foxit.mobile.pdf.lite,com.foxit.mobile.pdf.rms
+Frames	k	jahirfiquitiva.walls.frames
+franco.kernel_updater		com.franco.kernel,com.franco.kernel.free
+Free Music	ck	mp3.player.freemusic
+free.vpn.unblock.proxy.turbovpn_ACache		free.vpn.unblock.proxy.turbovpn
+Free42		com.thomasokken.free42
+FREEdiYouTubePlayer		tw.com.freedi.youtube.player
+FreeDS	k	com.cpu.free.dsemulatorv6
+FreeMP3Droid	k	org.freemp3droid
+FreeMyCard		com.freemycard.softworld
+freenote		com.suishouxie.freenote
+freepp		com.browan.freeppmobile.android
+Fritz		de.avm.android.wlanapp,de.avm.android.fritzapp,de.avm.android.myfritz,de.avm.android.fritzappmedia,de.avm.android.ticker,de.avm.android.fritzappcam,de.avm.android.laborapp
+FRMArt	k	crown.heart.photo.editor
+FrostWire		com.frostwire.android
+FStopMediaGallery	k	com.fstop.photo,com.fstop.photo.key
+Fuelio		com.kajda.fuelio
+FunnyCams	k	com.photo.funnycams
+funshion		com.funshion.video.mobile,com.funshion.video
+Fusion	k	com.lava.music
+FusionApp		cn.coldsong.fusionapp
+FXBackup	k	nextapp.fx,nextapp.fx.rk
+FxCamera	k	ymst.android.fxcamera
+FxGuru	k	com.picadelic.fxguru
+FXMaster	k	com.video.fxmaster
+fxreader		bubei.fxreader
+G Cloud	k	com.genie9.gcloudbackup
+G2_TweaksBox		it.ptoti.g2_tweaksbox
+gacg	c	com.samsung.privilege
+Galaxy_Browser_GB		galaxy.browser.gb.free
+Gallery	ck	com.android.gallery3d,com.sec.android.gallery3d
+gallery_cloud		com.meizu.media.gallery
+GalleryTab	k	photo.manager.private.photogallery
+Gallifreyan		com.redpath.gallifreyan
+Game Data	ck	com.explusalpha.Snes9xPlus,com.explusalpha.NesEmu,com.explusalpha.MdEmu,com.explusalpha.C64Emu,com.explusalpha.NeoEmu,com.explusalpha.GbcEmu,com.explusalpha.GbaEmu,com.explusalpha.A2600Emu,com.PceEmu,com.explusalpha.IcpUpdate,com.explusalpha.NgpEmu,com.explusalpha.MsxEmu
+game/JewelsStar1		com.game.JewelsStar2
+gamedb.db	k	mindware.mindgamespro
+gameloft	c	~^(?:com\.gameloft\.android\.*?)$
+gameloft/games/asphalt5		com.gameloft.android.ANMP.GloftAsphalt5.asphalt5,com.gameloft.android.GAND.GloftAsphalt5.asphalt5
+gameloft/games/asphalt6		com.gameloft.android.GAND.GloftAsp6.asphalt6
+gameloft/games/assassinscreed		com.gameloft.android.TBFV.GloftASCR.ML
+gameloft/games/Avatar		com.gameloft.android.GAND.GloftAVAR.Avatar,com.gameloft.android.GAND.GloftAVHP.ML
+gameloft/games/bia2		com.gameloft.android.GAND.GloftBia2.bia2
+gameloft/games/DungeonHunter		com.gameloft.android.GAND.GloftDUNQ.DungeonHunter
+gameloft/games/DungeonHunter3		com.gameloft.android.ANMP.GloftD3HM
+gameloft/games/Gangstar2		com.gameloft.android.TBFV.GloftGMHP.ML
+gameloft/games/Gloft9MHP		com.gameloft.android.GAND.Gloft9MHP
+gameloft/games/GloftBPHM		com.gameloft.android.ANMP.GloftBPHM.ML
+gameloft/games/GloftBPHP		com.gameloft.android.GAND.GloftBPHP.ML
+gameloft/games/GloftD2HP		com.gameloft.android.TBFV.GloftD2HP.ML
+gameloft/games/GloftGTFM		com.gameloft.android.ANMP.GloftGTFM
+gameloft/games/GloftGTHF		com.gameloft.android.GAND.GloftGTHF
+gameloft/games/GloftM3HM		com.gameloft.android.ANMP.GloftM3HM
+gameloft/games/GloftN2HM		com.gameloft.android.ANMP.GloftN2HM
+gameloft/games/GloftN2HP		com.gameloft.android.TBFV.GloftN2HP.ML
+gameloft/games/GloftONHM		com.gameloft.android.GAND.GloftONHM
+gameloft/games/GloftOTHP		com.gameloft.android.ANMP.GloftOTHP.ML
+gameloft/games/GloftSDHM		com.gameloft.android.ANMP.GloftSDHM
+gameloft/games/GloftSFHP		com.gameloft.android.ANMP.GloftSFHP.ML
+gameloft/games/GloftUFHM		com.gameloft.android.ANMP.GloftUFHM
+gameloft/games/hawx		com.gameloft.android.GAND.GloftHAWX.Hawx
+gameloft/games/hos		com.gameloft.android.GAND.GloftHSHP.ML
+gameloft/games/letsgolf		com.gameloft.android.gand.gloftlg09.letsgolf
+gameloft/games/letsgolf3		com.gameloft.android.ANMP.GloftL3HM
+gameloft/games/nova		com.gameloft.android.GAND.GloftNOHP,com.gameloft.android.GAND.GloftNOHP.ML,com.gameloft.android.BELL.GloftNOHP.ML
+gameloft/games/realfootball2011		com.gameloft.android.TBFV.GloftR1HP.ML
+gameloft/games/SCHP		com.gameloft.android.GAND.GloftSCHP
+gameloft/games/shrekkarting		com.gameloft.android.TBFV.GloftSKHP.ML
+Games	cu	android
+Games	k	com.xiaoji.emulator
+games	c	com.mojang.minecraft,com.mojang.minecraftpe
+games/com.mojang	k	com.mojang.minecraft,com.mojang.minecraftpe
+GameSpace		com.oneplus.gamespace
+GameSpector	k	com.hexview.android.gamespector,com.hexview.android.gamespectorpro
+gamook		gamook.apps.toro
+GanGuo		com.oneplus.bbs
+ganji		com.ganji.android
+ganji_friends		com.ganji.android.friends
+GBWhatsapp	k	com.gbwhatsapp
+GCam	k	org.codeaurora.snapcam,com.google.android.GoogleCameraEng,com.GoogleCamera.Burial16
+GenderEditor	k	face.changer.funnystickers.faceapp.editor
+GenialWriting		com.zenpie.genialwriting2,com.zenpie.gwlicense,com.zenpie.genialwriting
+Genie	c	com.ktmusic.geniemusic
+GENPlusDroid	k	ca.halsafar.genesisdroid
+Geocaching		cgeo.geocaching,com.groundspeak.geocaching
+GeoGebra	k	~^org\.geogebra(?:\..+?)*$
+GERelgard		com.rnts.elgardde
+GetThemAll	k	com.fvd,com.fvd.full
+gexin		com.gexin.im
+gfan		com.mappn.gfan
+ggbookReader		jb.activity.mbook
+ggmarket		com.jiubang.market
+Gif2Video	k	com.parizene.gif2video,com.parizene.giftovideo
+GIFMaker	ck	com.aspiration.gifmaker
+gifshow		com.smile.gifmaker
+GifStudio	ck	com.media.zatashima.studio
+GlitchCam	k	vhs.vaporwave.glitcheffects.glitchphotoeditor
+glu/deerchal		com.glu.android.dh3d
+glycemia	k	net.srey.android.glycemia
+gmmp		gonemad.gmmp.unlocker,gonemad.gmmp
+gmusicfs		com.bubblesoft.android.gmusicfs
+gmusicfs.meta		com.bubblesoft.android.gmusicfs
+GNotes_Backup	k	org.dayup.gnotes
+GOBackup	k	com.jiubang.go.backup.ex
+GoesMaps		by.euanpa.schedulegrodno
+Goggles	k	com.google.android.apps.unveil
+gokeyboard	k	com.jb.emoji.gokeyboard,com.jb.lab.gokeyboard
+GOLauncherEX		com.gau.go.launcherex
+GOLauncherEXOS		com.gau.go.launcherex.os
+GolauncherKey	k	com.gau.go.launcherex.gowidget.taskmanagerex,com.gau.go.launcherex.gowidget.weatherwidget,com.gau.go.launcherex.gowidget.gopowermaster,com.gau.go.launcherex.os,com.gau.go.launcherex
+GoldenDict		mobi.goldendict.android.free,mobi.goldendict.android
+GoldenDict-history.txt		mobi.goldendict.android.free,mobi.goldendict.android
+goLocker		com.jiubang.goscreenlock,com.jiubang.goscreenlock.vip
+gomarket		cn.goapk.market
+GooglePlus	k	com.google.android.apps.plus
+Goolors Square		com.ds.goolors
+goomanager		com.s0up.goomanager
+GOPowerMaster		com.gau.go.launcherex.gowidget.gopowermaster
+GOSMS		com.jb.gosms
+GoStore		com.jb.gosms,com.gau.go.launcherex.os,com.gau.go.launcherex
+GOTaskManager EX		com.gau.go.launcherex.gowidget.taskmanagerex
+GoTheme		com.gau.go.launcherex.os,com.gau.go.launcherex
+GoTransfer	k	com.jb.gotransfer
+goweather		com.mediawoz.goweather
+GOWeatherEX		com.gau.go.launcherex.gowidget.weatherwidget
+GPlayer		gpc.myweb.hinet.net.PopupVideo
+GPSSatellitesViewer		com.stgrdev.gpssatellitesviewer
+GravityBox	k	com.ceco.gravitybox.unlocker,~^(?:com\.ceco\..+\.gravitybox)$
+gReader		com.noinnion.android.greader.readerpro,com.noinnion.android.greader.reader
+GreatHDWallpapers		com.medoli.greathdwallpapers
+gree		jp.gree.android.app
+Greed for Glory		com.perblue.greedforglory,com.perblue.greedforglory.ww,com.perblue.greedforglory.dc
+GreekCallerID		com.theengineer.greekcallerid
+greenpower	k	org.gpo.greenpower,org.gpo.greenpower2
+GSeth		~^(?:com\.esethnet\..+?)$
+gstomper	k	com.planeth.gstomper,com.planeth.rhythm,com.planeth.gstomperproducer,com.planeth.gstomperdemo,com.planeth.gstomperproducerdemo
+Gunny		vng.wbm.Gunny
+gxFonts	k	project.vivid.gxfonts
+GZYhotuneb		com.cerdillac.hotuneb
+GZYperfectme		com.accordion.perfectme
+Haberturk		cbg.android.haberturk
+HabiticaImageCache		com.habitrpg.android.habitica
+HachuDen		com.gmail.g30310.HachuDen01
+HackAppData		com.gmail.heagoo.appdm.pro
+Halfbrick		com.halfbrick.fruitninjafree,com.halfbrick.jetpackjoyride,com.halfbrick.fruitninja,com.halfbrick.FishOutOfWater,com.halfbrick.ageofzombies,com.halfbrick.fruitninjapib,com.halfbrick.bandstars,com.halfbrick.colossatron
+handcent	k	com.handcent.nextsms
+Handmark		com.handmark.mpp.entrep
+Handmark/Tweetcaster		com.handmark.tweetcaster.premium,com.handmark.tweetcaster
+handrite	k	my.handrite,my.handrite.prem,my.handrite.sapps
+Handwriting	k	org.dayup.handwriting
+handyphoto	k	com.advasoft.handyphoto,com.advasoft.handyphotofree
+Hangouts		com.google.android.hangouts,com.google.android.talk,com.google.android.apps.hangouts,com.google.android.apps.hangoutsdialer
+HappyMod		com.happymod.apk
+hashdecrypt	c	com.ores.hash
+HauntedFaceFree	k	com.motionportrait.HauntedFaceFree
+hcpadsms_conversation		com.handcent.app.hcsmspad
+HDCallerID		tw.nicky.HDCallerID
+hdr	k	com.lyrebirdstudio.hdr,com.lyrebirdstudio.hdr.lite
+HDVideoBox	k	dkc.video.hdbox
+headset	c	com.kober.headsetbutton,com.kober.headset
+HeartCrown	k	best.photo.app.heartcrown
+HelloGuestWiFiGooglePlayP		com.androidyou.wifiloginnew
+hellotalk		com.hellotalk
+Hermit		com.chimbori.hermitcrab,com.chimbori.hermitcrab.premium.unlocker
+herocraft		~^(?:com\.herocraft\..+?)$
+heroOK		com.app.hero.ui
+Hex	ck	project.vivid.hex.bodhi
+Hexacon		com.ryanmkelly.me.hexacon
+HiApplock		com.hi.applock,com.hi.applock.key
+HiBalance		net.hidroid.hibalance
+Hibernator		com.tafayor.hibernator
+HibyMusic	k	com.hiby.music
+HiDroid_Net/HiAPN		net.hidroid.hibalance,net.hidroid.hisurfing
+HiDroid_Net/HiBalance		net.hidroid.hibalance
+Hike		com.bsb.hike,com.hike.chat.stickers
+HikiPlayer		com.kazufukurou.hikiplayer.pro,com.kazufukurou.hikiplayer
+his_cache		com.aetn.history.watch
+HKThemeManager_Restore_bootloop.zip		com.haiduongbk.hkthememanager
+HLCSDev/Notepad	k	com.hlcsdev.x.notepad
+hololauncher	k	com.mobint.hololauncher
+Hookt		com.airg.hookt
+hotelvp		com.hotelvp.tonight
+HPScan	k	com.hp.printercontrol
+HttpCanary		com.guoshi.httpcanary,com.guoshi.httpcanary.premium
+HTTrack	k	com.httrack.android
+Huawei/Backup	ck	com.huawei.KoBackup
+Huawei/MagazineUnlock		com.android.keyguard
+Huawei/Themes		com.huawei.android.thememanager
+HuaweiBackup	k	com.huawei.KoBackup
+HuaweiSystem	c	com.huawei.systemserver,com.huawei.systemmanager
+humblebundle		com.humblebundle.library,com.humblebundle.downloader
+huofar		com.huofar
+HUTU_CACHE		com.ncape.ht
+HwOUC		com.huawei.android.hwouc
+ibuka		cn.ibuka.manga.ui,cn.ibuka.hw.ui,cn.ibuka.manga.hd
+ICBCWAPLog		com.icbc
+icloudzone/ads_cache/com.icloudzone.BowlingGame		com.icloudzone.BowlingGame
+icloudzone/ads_cache/com.icloudzone.BubbleDefence		com.icloudzone.BubbleDefence
+icloudzone/ads_cache/com.icloudzone.DeathMoto		com.icloudzone.DeathMoto
+icloudzone/ads_cache/com.icloudzone.PoolMaster		com.icloudzone.PoolMaster
+icloudzone/ads_cache/com.icloudzone.SpeedNight		com.icloudzone.SpeedNight
+Icon Requests		stealthychief.icon.pack.stealth,stealthychief.theme.axis,stealthychief.theme.pulse,stealthychief.theme.vibe,stealthychief.custom.theme.fresh
+ICondy	k	ind.fem.black.rayyan.blendicons
+Icons	ck	com.arunsoft.icon
+IdeaPhotoCompressor	k	com.idea.videocompress
+IdeaVideoCompressor	k	com.idea.videocompress
+IDMP	k	idm.internet.download.manager.plus
+ifeng/news		com.ifeng.news2
+ifeng_android		youcan.reader
+ifengnews		com.ifeng.news
+iFly	ck	com.iflytek.inputmethod,com.iflytek.inputmethod.google,com.iflytek.inputmethod.googleplay
+iFlyIME		com.iflytek.inputmethod,com.iflytek.inputmethod.google,com.iflytek.inputmethod.googleplay
+iflytek		com.iflytek.elpmobile.app.recitebook,com.iflytek.elpmobile.app.dictateword
+ifont	k	com.kapp.ifont,com.kapp.ifont.donate
+iknow		com.baidu.iknow
+ilightr		com.ubermind.ilightr
+im360	c	com.immersivemedia.android
+Image Combiner	k	com.zombodroid.imagecombinerfree
+Image Converter	k	com.csdeveloper.imgconverter
+ImageAnalysisToolset		tk.silviomarano.imageanalysistoolset
+ImageConverter	ck	com.paul.icon
+iMarkup	k	com.winterso.markup.annotable
+img	c	devian.tubemate.slide,devian.tubemate.home,devian.tubemate.amazon,devian.tubemate.v3
+immomo		com.immomo.momo
+IMO	c	com.imo.android.imoim
+inappad		net.android.wzdworks.magicday
+inCollage	k	photocollage.photoeditor.collagemaker
+Incoming-media		com.incoming.au
+Infinite Design		com.brakefield.idfree,com.brakefield.id,com.afl.ucom.view
+Infinite Studio	k	com.brakefield.idfree,com.brakefield.painter
+Infinite Walls	k	com.infinite.walls
+infzm		net.coollet.infzmreader
+INGDirect		www.ingdirect.nativeframe
+inGrabber	k	com.prilaga.ingrabber
+Inhaler		com.eastone.inhaler
+InkPad_Notepad		com.workpail.inkpad.notepad.notes
+InoGuruMail	k	com.inoguru.email
+inshot	k	com.camerasideas.instashot
+inskam		com.ypcc.otgcamera
+Inspeckage		mobi.acpm.inspeckage
+InstaCamera	ck	com.sec.android.app.camera
+InstaFrame Style		com.muxixihe.instaframe4u
+Installation	c	com.sec.android.app.samsungapps
+Instander	k	com.instander.android
+InstaPicFrame	k	com.tinypiece.android.ipf
+Instaprefs	k	com.marz.instaprefs
+InstaSave/InstaDownload	k	com.popularapp.videodownloaderforinstagram
+InstaWeather		air.byss.mobi.instaweatherpro,air.byss.mobi.instaweatherfree
+InstaXtreme	k	com.instamod.android
+Insync		com.insync.insync_android
+IpCamera	ck	com.zexu.ipcamera
+iQuran		com.guidedways.iQuranPro,com.guidedways.iQuran
+iReader	k	com.chaozh.iReaderFree15,com.chaozh.iReader,com.chaozh.iReaderFree
+ISharePhoto	k	com.qq.ishare
+iskit	k	bybeats.iskit
+iSpend		com.sondaica.ispend
+itsmetheboss		ginlemon.flowerpro,ginlemon.flowerfree
+iTubeRadio		com.ituberadio
+iviKidsCrashReport		ru.ivi.child
+ivoox		com.ivoox.app,com.ivoox.app9,com.ivoox.app.froyo
+J2ME-Loader		ru.playsoftware.j2meloader
+Jaguar	k	ru.vastness.altmer.iratajaguar
+jango		com.jangomobile.android
+Jasmine		ru.ivansuper.jasmin
+JavaNIDE	k	com.duy.compiler.javanide
+Javelin	k	com.nubelacorp.javelin
+Javin	k	com.jerky.browser2
+jbak2Keyboard	k	com.jbak2.JbakKeyboard,com.jbak2.skin,com.jbak2.layout,com.jbak2.dictionary
+jbplus		jp.jig.product.browser_plus
+JDIM	ck	com.jingdong.app.mall
+jdMusic	k	com.jingdong.app.music
+jdreader		com.jingdong.app.reader
+jefit		je.fit.pro,je.fit
+jeuxChiants		air.com.zanorg.lesjeuxchiantsgratuit,air.com.zanorg.lesjeuxchiants
+JewelsStar3		com.game.JewelsStar3
+jiasoft		com.jiasoft.swreader
+jiayuan		com.jiayuan
+jiepang		com.jiepang.android
+jimbl		com.jimbl.hikingplanner
+Jina	k	com.mobeedom.android.jinaFS
+jingdong		com.jingdong.app.mall
+jinshou		com.jinshou.jsinputmethod
+JioChat		com.jiochat.jiochatapp
+jiwire		com.jiwire.android.finder
+JockeyAlbumArt	k	com.kapp.youtube.final,com.kdev.ymusic.support,com.marverenic.music
+Join	c	com.joaomgcd.join
+joke_essay		com.ss.android.essay.joke
+jOnePlusTools		net.jroot3d.joneplustools
+jorte		jp.co.johospace.jorte
+JotterPadX	k	com.jotterpad.x
+jp.co.johospace.jorte		jp.co.johospace.jorte
+jp.co.yahoo.android.apps.transit		jp.co.yahoo.android.apps.transit
+jp.kingsoft.kdrive		jp.kingsoft.kdrive
+jsmcc		com.jsmcc
+Json	ck	com.tuyware.jsongenie
+juhuasuan		com.taobao.ju.android
+JuiceSSH	k	com.sonelli.juicessh,com.sonelli.juicessh.performancemonitor
+jumei		com.jm.android.jumei
+jumobile	k	com.jumobile.manager.systemapp,com.jumobile.manager.systemapp.pro
+JustPiano		ly.pp.justpiano
+JustPictures	k	com.justpictures
+JusWrite		in.plackal.juswritegoogle
+jw-library-html		org.jw.jwlibrary.mobile
+KaerosLogs		com.kaerosduplicatescleaner
+kaixin001		com.kaixin001.activity
+KakaoTalk		com.kakao.talk
+KakaoTalkDownload		com.kakao.talk
+kamena		com.qblogic.jokes.dashboard
+Kaomoji		ru.kaomoji.kaomojiapp
+kascend		com.kascend.video
+kascend/videoshow		com.kascend.video
+Kate	c	com.perm.kate,com.perm.kate.pro,com.perm.kate_new_2
+KateDownloads	k	com.perm.kate,com.perm.kate.pro,com.perm.kate_new_2
+KateMessages	k	com.perm.kate,com.perm.kate.pro,com.perm.kate_new_2
+KatePhotos	k	com.perm.kate,com.perm.kate.pro,com.perm.kate_new_2
+kbatterydoctor		com.ijinshan.kbatterydoctor,com.ijinshan.kbatterydoctor_en
+kbrowser		com.ijinshan.browser
+KDMShare		com.ikingsoftjp.mguard
+KDrive		jp.kingsoft.kdrive
+kecheng		fm.jihua.kecheng
+keepass	k	com.android.keepass,keepass2android.keepass2android,keepass2android.keepass2android_nonet
+keepchat	k	com.ramis.keepchat
+Keerby		com.keerby.formatfactory
+KernelAdiutor	k	com.grarak.kerneladiutor
+kgmusic	k	com.kugou.android
+kgmusic.ver		com.kugou.android
+kidconnect		com.kidconnect
+kids_doodle		com.bejoy.doodlekids
+Kik	k	kik.android,kik.pikek
+KillApps	k	com.tafayor.killall
+kindle		com.amazon.kindle,com.amazon.kindlefs,com.amazon.kindlefc
+KineMaster	k	com.nexstreaming.app.kinemasterfree
+KineMix	k	com.nexstreaming.app.kinemix
+KingReader		com.kingreader.framework
+Kingroot		com.kingroot.kinguser
+kingsoft		com.kingsoft
+kingsoftallshare		jp.kingsoft.allshare
+KingsoftOffice		cn.wps.moffice_i18n,cn.wps.moffice_i18n_hd,cn.wps.moffice,cn.wps.moffice_eng
+Kirikiroid2Preference.xml	k	org.tvp.kirikiri2
+KISShare		com.kismobile.webshare
+KISTpan		com.kismobile.tpan
+kkpoem	k	com.kk.poem
+Kleider_Kreisel		de.kleiderkreisel
+KMZ		com.kmzdsgns.kmz
+Kobo		com.kobobooks.android
+kognitivo		org.kognitivo.kognitivo
+Kokak		com.kokak.DoomGLES,com.kokak.DoomGLESTD,com.kokak.HereticGLES,com.kokak.droidcpc,com.kokak.SatAssaultFree,com.kokak.satassault
+Kokak/DoomGLES		com.kokak.DoomGLES,com.kokak.DoomGLESTD
+Kokak/HereticGLES		com.kokak.HereticGLES
+Kolorette		com.arun.themeutil.kolorette
+koreader	k	org.koreader.launcher
+koubei		com.taobao.mobile.dipei
+kovdev		kov.theme.nox,kov.gallery.galaxysiii,kov.adwtheme.ap7,kov.theme.stark,kov.gallery.jellybean,kov.gallery.galaxysii,kov.adwtheme.bakedgoods,kov.gallery.nexusprime,kov.gallery.tbolt,kov.theme.tersus2,kov.gallery.evothreed,kov.gallery.onex,kov.gallery.xperia,kov.gallery.razr,kov.theme.lustre,kov.gallery.revolution,kov.gallery.rezound,kov.gallery.o2x,kov.gallery.dxtwo,kov.gallery.xoom,kov.gallery.charge,kov.gallery.razrm,kov.gallery.sidekick,kov.gallery.commando,kov.theme.versicolor,kov.gallery.droidlife
+kr-stock-conf		com.kingroot.kinguser
+Kraken		com.jmftech.squatch
+KreoSoft	k	net.kreosoft.android.mynotes,com.krodzik.android.mydiary,net.kreosoft.android.mydiary
+kropkatv		pl.kropkatv.programtv
+ktplay		com.umonistudio.tile,~^(?:com\.veewo\..+?)$
+ktv		com.changba
+KTweaker		com.ktoonsez.KTweaker
+kuaipai		com.lingdong.client.android
+kuaishou/kuaishou		com.kandian.vodapp
+kugou		com.kugou.android
+kugouhd		com.kugou.playerHD
+Kustom	k	~^(?:org\.kustom\..+?)$
+KustomIcons	k	com.arun.kustomiconpack
+KuwoHDMusic	k	cn.kuwo.player.hd
+KuwoMusic	k	cn.kuwo.player
+kuworadio		cn.kuwo.radioplayer
+kws		org.xeustechnologies.android.kws,org.xeustechnologies.android.kwspro
+KwTingshu		cn.kuwo.tingshu
+lacviet		vn.com.lacviet.reader.pack014
+Lanthanum_v2		xzr.La.systemtoolbox
+lapseIt		com.ui.LapseIt
+Larousse		fr.larousse.scrabble,~^(?:pack\.LarDico\w+?)$
+LastFm	k	fm.last.android
+lastpass	k	com.lastpass.lpandroid,com.lastpass.lpdolphin
+LastPassAuthenticator		com.lastpass.authenticator
+layar		com.layar
+LayerPaintHD	k	org.nattou.layerpainthd
+layerspreviews		com.lovejoy777.rroandlayersmanager
+LazyList		com.tasomaniac.hdizizle,com.android.BlackMarketApp,goko.gcs,com.dci.cashonapps,de.blau.android,com.xvideostudio.videoeditor,com.xvideostudio.videoeditorlite,com.xvideostudio.videoeditorpro,com.forpda.lp,com.android.protips,com.chelpus.lackypatch,com.dimonvideo.luckypatcher,com.android.vending.billing.InAppBillingService.LACK,com.android.vending.billing.InAppBillingService.LOCK,com.android.vending.billing.InAppBillingService.LUCK,com.android.vending.billing.InAppBillingService.CLON,com.android.vending.billing.InAppBillingService.CRAC,com.rahul.videoderbeta,com.rahul.videoderbeta.lite,screenrecorder.recorder.editor
+LDD软件		com.kirin.project.kango,com.kisrea.project.kango
+ldssa		org.lds.ldssa
+LeCooMarket		com.lecootech.market
+Lecture_Notes_Files	k	com.lecture.notes
+legado		io.legado.app.release
+Legend	k	com.stupeflix.legend
+legendsarcana		com.littlekillerz.legendsarcana
+letgo		com.abtnprojects.ambatana
+Letv		com.letv.android.client
+LetvPad		com.letv.android.client.pad
+LetvVideos/letvPadDown		com.letv.android.client.pad
+LG TV Plus		com.lge.app1
+LGBackup	k	com.lge.bnr
+lgedict		com.diotek.diodict3.phone.lg.lgedict
+LgLaundry		com.lg.apps.lglaundry
+LGWorld		com.lge.lgworld
+Libra		net.cachapa.libra
+Librera	k	com.foobnix.pdf.reader,com.foobnix.pro.pdf.reader
+libs	c	com.yingyonghui.market
+libs	ck	com.meitu.meiyancamera
+lightflow		com.rageconsulting.android.lightflow,com.rageconsulting.android.lightflowlite,com.rageconsulting.android.lightflowlegacy
+LightManager		com.koo.lightmanager,com.koo.lightmanagerpro
+LightningLauncher		net.pierrox.lightning_launcher_extreme,net.pierrox.lightning_launcher
+LikeeDownlaod	k	com.likee.video.downloader.like
+limbo	k	com.limbo.emu.main,com.limbo.emu.main.arm,com.limbo.emu.main.ppc,com.limbo.emu.main.sparc
+LimitlessRemote		com.jhlv.LimitlessRemoteService,dh.ControlPad.main
+LINE_Backup	k	jp.naver.line.android
+Lineage_Downloader		com.paolinoalessandro.cmromdownloaderadfree,com.paolinoalessandro.cmromdownloader
+Lineage_Downloader_log.txt		com.paolinoalessandro.cmromdownloaderadfree,com.paolinoalessandro.cmromdownloader
+LineBirzzle		jp.naver.sklinebirzzle
+LINEbrush		jp.naver.linebrush.android
+LINEcamera	k	jp.naver.linecamera.android
+Link2SD	k	com.buak.Link2SD,com.buak.link2sdplus
+linkmessages	k	com.link.messages.sms
+LitPhoto	k	com.vinson.shrinker
+LitPhoto_crop	k	com.vinson.shrinker
+LitPhoto_resize	k	com.vinson.shrinker
+Little Photo	k	com.littlephoto
+liveprofile		com.liveprofile.android
+Llama	k	com.kebab.Llama
+LocalKingMap		com.kingwaytek.naviking3d,com.kingwaytek.naviking3d.google.std,com.kingwaytek.gotcha.transit,com.kingwaytek.gotcha.transit.pro,com.kingwaytek.localkingfun.tw,com.kingwaytek.bike,com.kingwaytek.naviking,com.kingwaytek.naviking.std
+LocalKingMapN5		com.kingwaytek.naviking3d,com.kingwaytek.naviking3d.google.std,com.kingwaytek.gotcha.transit,com.kingwaytek.gotcha.transit.pro,com.kingwaytek.localkingfun.tw,com.kingwaytek.bike,com.kingwaytek.naviking,com.kingwaytek.naviking.std
+LocalKingMapTempN5		com.kingwaytek.naviking3d,com.kingwaytek.naviking3d.google.std,com.kingwaytek.gotcha.transit,com.kingwaytek.gotcha.transit.pro,com.kingwaytek.localkingfun.tw,com.kingwaytek.bike,com.kingwaytek.naviking,com.kingwaytek.naviking.std
+LocalKingUserData		com.kingwaytek.naviking3d,com.kingwaytek.naviking3d.google.std,com.kingwaytek.gotcha.transit,com.kingwaytek.gotcha.transit.pro,com.kingwaytek.localkingfun.tw,com.kingwaytek.bike,com.kingwaytek.naviking,com.kingwaytek.naviking.std,com.kingwaytek.naviking4g
+LocalKingUserDataN5		com.kingwaytek.naviking3d,com.kingwaytek.naviking3d.google.std,com.kingwaytek.gotcha.transit,com.kingwaytek.gotcha.transit.pro,com.kingwaytek.localkingfun.tw,com.kingwaytek.bike,com.kingwaytek.naviking,com.kingwaytek.naviking.std
+Locus		menion.android.locus.pro,menion.android.locus,menion.android.locus.pro.computerBild
+log.txt		com.vmos.glb,com.vmos.web,com.vmos.pro
+log/GearLog		com.samsung.android.app.watchmanager
+log/notes		com.samsung.android.app.notes
+LogcatX	k	scd.lcexpro,scd.lcex
+logConfigFile	c	org.exobel.routerkeygen
+logger	ck	com.videoeditorpro.android
+LogMeInDownloads	k	com.logmein.ignitionpro.android
+logs_0.csv		com.videoeditorpro.android
+lol_pics		com.sphinx.lolpics
+LongScreenshot	k	me.pkhope.longscreenshot
+longshot	k	com.leavjenn.longshot
+longyuan		com.ilongyuan.autochess.ly_p1
+Loocha		com.alibaba.aliexpresshd
+loopsiecache		com.loopsie.android
+LOST.DIR	u	android
+Love Photo Frames	k	com.dl.love.frames
+loveStreetTemp		com.taobao.shopstreet
+LoveWallpaper		com.lovebizhi.wallpaper
+LOVOO		net.lovoo.android
+LPD		com.blackspruce.lpd
+LSpeedBackup	k	com.paget96.lspeed
+LuckyPatcher		com.forpda.lp,com.android.protips,com.chelpus.lackypatch,com.dimonvideo.luckypatcher,com.android.vending.billing.InAppBillingService.LACK,com.android.vending.billing.InAppBillingService.LOCK,com.android.vending.billing.InAppBillingService.LUCK,com.android.vending.billing.InAppBillingService.CLON,com.android.vending.billing.InAppBillingService.CRAC
+LumiBooks	k	com.docomedia.android.acer.monet
+Lumii	k	photo.editor.photoeditor.filtersforpictures
+M4A-To-Mp3-Converter	ck	smartapps38.music.m4a.to.mp3.converter
+M_cloud		com.chinamobile.mcloud
+MacroDroid	k	com.arlosoft.macrodroid,com.arlosoft.macrodroid.settingshelper
+MAGICEARTH		com.generalmagic.magicearth,com.route66.maps5
+MagiCut	ck	com.energysh.onlinecamera1
+MagicVideoPlus	k	com.magicvideo.beauty.videoeditor
+MagiskManager		com.topjohnwu.magisk
+Magix	k	com.magix.camera_mx
+Mail.Ru		ru.mail.mailapp
+make-me-old		com.appspot.swisscodemonkeys.old
+Makeroid		io.makeroid.companion
+MaleWorkout		homeworkout.homeworkouts.noequipment
+MAME4droid		com.seleuco.mame4droid,com.seleuco.mame4all
+Mandiri Online		com.bankmandiri.mandirionline
+manhu		com.ncape.ht
+Mantano		com.mantano.reader.android,com.mantano.reader.android.normal,com.mantano.reader.android.lite
+mapbarcom		com.mapbar.android.mapbarmap
+MAPFRE	k	mapfre.cl,py.com.mapfre.mapfreapp,mapfrepr.com.threesixty,com.mapfre.mobile,com.mapfre.eco,com.mapfre.mapfreapp,com.mapfre_chile.android,com.siam.miassist.repdo.mapfrebhd
+MapMyFitness		com.mapmyfitness.android2
+mapquest		com.mapquest.android.ace
+MapsMuzei		com.omarseyal.muzeimaps.app
+MapsWithMe		com.mapswithme.maps,com.mapswithme.maps.pro,com.github.axet.maps
+MARCA		com.iphonedroid.marca
+Market	c	com.oppo.market
+Materialize	k	ooo.oxo.apps.materialize
+MathsWorkout		com.mathworkoutgame,net.mathsworkout,com.akbur.mathsworkout
+MATICS		com.lge.matics
+matlog		com.pluscubed.matlog,org.omnirom.logcat,com.pluscubed.matloglibre
+maverick		com.codesector.maverick.lite,com.codesector.maverick.full
+maze		fr.opena.maze
+mbook		cn.com.mbook.android
+MBSTGO		com.dsi.ant.plugins.antplus
+MBSTPH		com.dsi.ant.plugins.antplus
+Mcam		info.mapcam.droid
+mcpemaster	k	com.groundhog.mcpemaster
+mdict	c	cn.mdict
+MDM		com.mobidia.android.mdm
+MDScan	k	com.stoik.mdscan,com.stoiktechnology.mdscan,com.stoik.mdscanlite
+MDScan pages	k	com.stoik.mdscan,com.stoiktechnology.mdscan,com.stoik.mdscanlite
+MDScan PDFs	k	com.stoik.mdscan,com.stoiktechnology.mdscan,com.stoik.mdscanlite
+MDScan3		com.stoik.mdscan,com.stoiktechnology.mdscan,com.stoik.mdscanlite
+media/audio/notifications/anydo_pop.mp3		com.anydo
+media/audio/notifications/bitcoin_checker_down_alert.mp3		com.mobnetic.coinguardian
+media/audio/notifications/bitcoin_checker_up_cheers.mp3		com.mobnetic.coinguardian
+media/audio/notifications/bleep.ogg		com.bittorrent.chat
+media/audio/notifications/facebook_ringtone_pop.m4a		com.facebook.katana,com.facebook.lite
+media/audio/ringtones/bleepy.ogg		com.bittorrent.chat
+media/audio/ringtones/cheapphone.ogg		com.bittorrent.chat
+media/audio/ringtones/clockchimes.ogg		com.bittorrent.chat
+media/audio/ringtones/conga.ogg		com.bittorrent.chat
+media/audio/ringtones/nightlife.ogg		com.bittorrent.chat
+media/audio/ringtones/oldvinyl.ogg		com.bittorrent.chat
+media/audio/ringtones/radio.ogg		com.bittorrent.chat
+media/audio/ringtones/rising.ogg		com.bittorrent.chat
+media/audio/ringtones/simplebeeps.ogg		com.bittorrent.chat
+media/audio/ringtones/sinedelay.ogg		com.bittorrent.chat
+media/audio/ringtones/spaceport.ogg		com.bittorrent.chat
+media/audio/ringtones/sunlight.ogg		com.bittorrent.chat
+media/audio/ringtones/tap.ogg		com.bittorrent.chat
+media/audio/ringtones/telephone.ogg		com.bittorrent.chat
+media/audio/ringtones/woodpecker.ogg		com.bittorrent.chat
+MediaConverter		com.MediaConverter
+MediaConverter	k	com.AndroidA.MediaConverter
+MediaMonkey	k	com.ventismedia.android.mediamonkey,com.ventismedia.android.mediamonkeypro,com.ventismedia.android.mediamonkeybeta.addon.contacts.ringtone
+MediBangPaint		com.medibang.android.paint.tablet
+MedievalCastleDefense		com.nova.root
+MEGA	ck	nz.mega.android,mega.privacy.android.app
+MegaManager	k	nz.mega.android,mega.privacy.android.app
+MegaSync	k	com.ttxapps.megasync
+meishidaren		com.yuelian.meishitai
+Mellow Dark		com.anticor.mellowdark
+melon	k	com.iloen.melon,com.iloen.melon.tablet
+memento	k	com.luckydroid.droidbase,com.luckydroid.mementoprokey
+Memes	ck	com.zombodroid.MemeGenerator,com.zombodroid.MemeGeneratorFullGplay
+Memo	ck	com.lge.app.richnote
+MemoryZone	k	com.sandisk.mz
+Mercury		im.mercury.android,com.ilegendsoft.mercury
+Mes_Recettes		fr.cookbook
+Messaging	ck	com.sonyericsson.conversations
+Meteoroloji	k	com.meteorolojigenelmudurlugu.havadurumu
+MeuImpostoDeRenda	k	br.gov.fazenda.receita.irpf
+mfcache	c	com.tencent.mobileqq,com.tencent.mobileqqi
+MGameDownload		com.android.providers.downloads.ui,com.android.providers.downloads
+Miaosila	k	cn.missevan
+miband		com.xiaomi.hm.health,com.mc.miband1
+mibandmaster		blacknote.mibandmaster
+MiControlCenter Backups	k	com.treydev.micontrolcenter
+MicroMacro-Youtube	k	tw.com.freedi.youtube_downloader
+MidasOversea		com.tencent.ig,com.vng.pubgmobile,com.activision.callofduty.shooter
+MiDriveIntlApp		com.banyac.midrive.app.intl
+MifareClassicTool		de.syss.MifareClassicTool
+Migrate	ck	balti.migrate
+MikuMikuAR		com.x3bits.mikumikuar
+miliao		com.xiaomi.channel
+MiMarket		com.xiaomi.market
+miniclipId.txt		~^(?:com\.miniclip\..+?)$
+minifetion		com.hy.minifetion
+MinimalisticTextPreferences	k	de.devmil.minimaltext
+MinimaPics	k	com.joko.minima,com.joko.minimapro
+miniqqmusic	k	com.tencent.padbrowser,com.tencent.hd.qq
+minminguard.txt		tw.fatminmin.xposed.minminguard
+mipush		com.yingyonghui.market,com.tencent.mm,com.halo.wifikey.wifilocating,com.coolapk.market,~^(?:com\.xiaomi\..+?)$
+mirakel		de.azapps.mirakelandroid
+miren_browser		cn.miren.browser
+mishop	k	com.xiaomi.smarthome
+MissedIt		net.igecelabs.android.MissedIt
+MIUI	ck	~^(?:com\.miui\..*?)$
+MIUI/debug_log	k	com.miui.bugreport
+MIUI/Gallery	k	com.miui.gallery
+MIUI/MiDrop	k	com.xiaomi.midrop
+MIUI/music	ck	com.miui.player
+MIUI/ShareMe	k	com.xiaomi.midrop
+MIUI/sound_recorder	k	com.android.soundrecorder,com.miui.audiomonitor
+MIUI/Video	ck	com.miui.videoplayer
+MIWiFi		com.xiaomi.router
+MixBooth	k	com.piviandco.mixbooth
+mjww		com.taobao.wwseller
+MLManager	k	com.javiersantos.mlmanager,com.javiersantos.mlmanagerpro
+Mob/com.oneplus.bbs		com.oneplus.bbs
+Mobi_Usage_AppBackup	k	mobi.usage.appbackuppro
+mobike		com.mobike.mobikeapp
+Mobile Systems		~^(?:com\.mobisystems\..+?)$
+mobilecare		com.iobit.mobilecare
+MobileQQ		com.tencent.qq.kddi,com.tencent.mobileqq,com.tencent.mobileqqi,com.tencent.qqlite
+MobileSafe		com.qihoo.antivirus
+mobilism	k	org.mobilism.android
+Mobilism		demigos.com.mobilism
+MobisleNotesFreeBackup		mobisle.mobisleNotesADC
+MobiSystems PhotoSuite		com.mobisystems.msgs,com.mobisystems.msgsreg
+mobogenie		com.mobogenie
+mobomarket		com.dragon.android.mobomarket,com.dragon.android.mobomarketlite
+ModFace		br.eddj.modf,br.com.eddj
+mofix	k	com.moneyfix
+MOG	k	com.mog.android
+mogujie		com.mogujie
+moji		com.moji.mjweather
+moneylover	k	com.bookmark.money
+MoneyManager	k	com.realbyteapps.moneymanagerfree,com.realbyteapps.moneya
+MoneyManagerEx		com.money.manager.ex
+monitor		net.sgblog.monitor
+Monospace	k	com.underwood.monospace
+Mop		com.mop.activity
+MosaLingua		com.mosalingua.esp,com.mosalingua.fr,com.mosalingua.en,com.mosalingua.defree,com.mosalingua.frfree,com.mosalingua.entoeic,com.mosalingua.enbusifree,com.mosalingua.enmedic,com.mosalingua.esfree,com.mosalingua.it,com.mosalingua.enfree,com.mosalingua.itfree,com.mosalingua.deu,com.mosalingua.enbusi,com.mosalingua.entoeflu,com.mosalingua.ptfree,com.mosalingua.esbusilite,com.mosalingua.esbusi,com.mosalingua.pt
+mosecurity		com.ijinshan.mguard
+mostit		com.mobiders.mostit
+motiongraph		com.sonydna.motiongraph
+motionstills	k	com.google.android.apps.motionstills
+MotorbikeGPx		com.xlabtech.MotorbikeGPx
+Movavi Clips	k	com.movavi.mobile.movaviclips
+Movepic		com.ryzenrise.movepic
+MovieFxDirectorMagicTai	k	com.da.fxdirector
+MovieHD	ck	com.ggateam.moviehd.ui
+MovieMakerLib		com.samsung.app.newtrim
+MovieRideFX	k	tv.waterston.movieridefx
+MovieRideFXtmp.mp4		tv.waterston.movieridefx
+Movies	cu	android
+Movies	ck	com.android.providers.media,com.microsoft.hyperlapsemobile
+Movies/.thumbnails	ck	com.sec.android.app.myfiles
+Movies/1SE	k	co.touchlab.android.onesecondeveryday
+Movies/Alight Motion	k	com.alightcreative.motion
+Movies/B612	k	com.linecorp.b612.android
+Movies/FaceApp Video	k	io.faceapp
+Movies/Instagram	k	com.instagram.android
+Movies/NewPipe	k	org.schabi.newpipe
+Movies/PicsArt	k	com.picsart.studio
+Movies/Pixaloop	k	com.lightricks.pixaloop
+Movies/PixaMotion	k	com.pixamotion
+Movies/REFACE	k	video.reface.app
+Movies/StoryZ	k	com.lightx.storyz
+Movies/Viber	k	com.viber.voip
+Movies/VideoPanda	k	com.pandavideocompressor
+Movies/Vimages	k	com.vimage.android
+mp3	c	devian.tubemate.slide,devian.tubemate.home,devian.tubemate.amazon,devian.tubemate.v3
+Mp3Cutter	ck	uplayer.video.player,ringtone.maker.mp3.cutter.audio
+Mp3RingtoneMaker		mp3.lucky.star.mrtm
+MRingtoneMaker	k	com.meihillman.ringtonemaker
+msBackup	k	com.easeus.mobisaver
+msc	ck	com.iflytek.inputmethod,com.iflytek.inputmethod.google,com.iflytek.inputmethod.googleplay,com.quvideo.xiaoying
+MSN Droid		bingo.im.msn
+MSX.emu	k	com.explusalpha.MsxEmu
+MT2	k	bin.mt.plus,bin.mt.pro
+mtdownload	k	com.meitu.meiyancamera
+mtdownload		com.mt.mtxx.mtxx
+Mtime		com.mtime
+mtklog		com.mediatek.mtklogger
+MTMVCaches		com.mt.mtxx.mtxx
+Multi Calculator		com.jee.calc
+multirom	k	com.tassadar.multirommgr
+mumayi		com.mumayi.market.ui
+mupen64plus		paulscode.android.mupen64plusae,paulscode.android.mupen64plus,paulscode.android.mupen64plus.free,com.aspieapps.free.emulator,com.supern64.n64.emulator
+mupen64plus	k	com.wliquid.an64plus
+mupen64plus-fz	k	org.mupen64plusae.v3.fzurita
+Music	cu	android
+Music	ck	com.android.providers.media,com.lge.musicpicker
+Music Ocean		com.ghwth.tb3wn
+Music Studio Lite User Files	k	com.xewton.musicstudiolite
+Music Studio User Files	k	com.xewton.musicstudio3
+Music/com.fragileheart.mp3editor	k	com.fragileheart.mp3editor
+Music/DatPiff	k	com.datpiff.mobile
+Music/Deezloader Music	k	com.dt3264.deezloader
+Music/Music Maker JAM Records	k	com.magix.android.mmjam
+Music/NewPipe	k	org.schabi.newpipe
+Music/Podcast	ck	com.sonymobile.podcast
+Musicolet	k	in.krosbits.musicolet
+musicuu		com.qtfreet.musicuu
+MusicVideoMaker	k	com.photoeditor.musicvideo.slideshow.videomaker
+musicwizard		com.rike.mobile.music
+MxBrowser		com.mx.browser,com.mx.browser.tablet,com.mx.browser.star
+mxk		mxk.bytecode
+MXShare		com.mxtech.videoplayer.ad,com.mxtech.videoplayer.pro
+My Budget Book	k	com.onetwoapps.mh
+My Documents/My Recordings	ck	com.htc.soundrecorder
+My_APKs	k	com.frankygoes.myapks,com.frankygoes.myapksinstall,com.frankygoes.myapkspro
+MY_DIRECTORY	k	com.exideas.mekb
+my_temporary_skin_apk.apk		com.beard.zooperbybeardapp
+myalbum	k	com.tencent.qqshow.mall
+myandroidtools_backup.txt	k	cn.wq.myandroidtools
+MyAppList	k	com.projectsexception.myapplist
+myapplist-backup.html	k	com.projectsexception.myapplist
+MyAppSharer		com.yschi.MyAppSharer
+MyBackAPK	k	com.tgc.getapk
+MyBoy	k	com.fastemulator.gba,com.fastemulator.gbafree
+mycar		com.aguirre.android.mycar.activity,com.aguirre.android.mycarpro,com.aguirre.android.mycar.activity.beta
+MyColorScreen		com.mycolorscreen.themer
+MyFavorite	ck	com.android.providers.downloads.ui,com.android.providers.downloads,com.android.webview
+MyGameCollection		com.tuyware.mygamecollection,com.tuyware.mygamecollection.pro
+mymail	k	com.my.mail
+mymoney_downloads		com.mymoney
+MyOldBoy	k	com.fastemulator.gbcfree,com.fastemulator.gbc
+mySafebox	k	com.zholdak.safeboxpro,com.zholdak.safeboxsyncer,com.zholdak.safebox
+mySafeboxPro	k	com.zholdak.safeboxpro,com.zholdak.safeboxsyncer,com.zholdak.safebox
+MyTracks	k	com.google.android.maps.mytracks
+MyTracks		com.ilyabogdanovich.geotracker
+myxer		com.myxer.android
+mz_browser_crash_log		com.android.browser
+MzwBackup	k	com.muzhiwan.gamehelper.backup
+n7player		com.n7mobile.nplayer_1,com.n7mobile.nplayer
+Nandroid_Manager		com.h3r3t1c.bkrestore,com.h3r3t1c.bkrestore.pro
+Natar_Browser		jp.awalker.co.natar
+NAVER_LINE_MOVIE	k	jp.naver.line.android
+navigator		com.mapfactor.navigator
+Navigon		com.navigon.navigator_checkout_aus,com.navigon.navigator_select,com.navigon.navigator_checkout_eu40,com.navigon.navigator_checkout_nordics,com.navigon.navigator_checkout_france,com.navigon.navigator_checkout_dach,com.navigon.navigator_checkout_us,com.navigon.navigator_select_orange_uk,com.navigon.navigator_checkout_turkey,com.navigon.navigator_checkout_singapore,com.navigon.navigator_checkout_italy,com.navigon.navigator_checkout_southafrica,com.navigon.navigator_checkout_brasil,com.navigon.navigator_checkout_iberia,com.navigon.navigator_checkout_na,com.navigon.navigator_select_samsung_sa,com.navigon.navigator_select_samsung_pac,com.navigon.navigator_select_sony_eu,com.navigon.navigator_amazon_eu40_underground
+NaviOne.JYB		cld.navi.mainframe
+NavitelContent		com.navitel,com.navitelnavigator
+navkit_tombstones		com.tomtom.gplay.navapp
+ndcommplatform		com.dragon.android.pandaspace
+ndownloads		com.cootek.smartinputv5,com.cootek.smartinputv5.oem,com.emoji.keyboard.touchpal,com.keyboard.cb.oem,com.cootek.smartinputv5.freeoem,com.emoji.keyboard.touchpal.go
+nds4droid		com.opendoorstudios.ds4droid
+nDuoaMarket		com.nduoa.nmarket
+Nearby	k	com.sec.android.nearby.mediaserver,com.sec.android.allshare.service.mediashare
+NengApps		com.mobile.neng.apps
+net.andchat		net.andchat
+net.andchat.donate		net.andchat.donate
+net.isitvegan.androidfree		net.isitvegan.androidfree
+netease	ck	~^(?:com\.netease\..*?)$
+netease/cloudmusic		com.netease.cloudmusic
+netease/newsreader		com.netease.newsreader.activity
+netease/vopen		com.netease.vopen
+netease/weibo_cache		com.netease.wb
+netmon-mini	k	info.kfsoft.android.TrafficIndicatorPro
+NetX		com.tools.netgel.netx,com.tools.netgel.netxpro
+NetXPRO		com.tools.netgel.netx,com.tools.netgel.netxpro
+Neumob		com.neumob.accelerator
+neutrinote_export	k	com.appmindlab.nano,com.appmindlab.connectorplus
+NeutronMP	k	com.neutroncode.mpeval,com.neutroncode.mp
+NevoSmart		com.uei.nevosmart
+new_mp3	k	com.javaeye.hkliya.downloader
+newone.png		com.energysh.onlinecamera1
+news		com.baidu.news
+news_article		com.ss.android.article.news
+NewsHunt		com.eterno
+NewsPlus		com.noinnion.android.newsplus,com.noinnion.android.newsplus.premium
+NextBrowser		com.jiubang.browser
+nextcloud	ck	com.nextcloud.client
+NextLauncher_Data	k	com.gtp.nextlauncher.trial,com.gtp.nextlauncher
+NFCTL		com.jwsoft.nfcactionlauncher
+NfcTools		com.wakdev.nfctools,com.wakdev.nfctools.pro
+nh_files		com.offsec.nethunter
+NightVisionCamera		com.fingersoft.nightvisioncamera
+nikeplusgps		com.nike.plusgps
+Nikon_WU		com.nikon.wu.wmau
+nimbuzz		com.nimbuzz
+nitrodesk	k	com.nitrodesk.honey.nitroid
+nitrodesk.honey.touchdown	k	com.nitrodesk.touchdownpro,com.nitrodesk.droid20.nitroid,com.nitrodesk.honey.nitroid,com.nitrodesk.outlook.nitroid
+NodeScape	k	com.nerdsofparadise.nodescapef,com.nerdsofparadise.nodescape
+noid		com.bruce.android.noid
+Notebloc	k	com.notebloc.app
+Notebloc_pdf	k	com.notebloc.app
+NoteCrypt	k	com.notecryptpro,com.notecrypt
+noteeverything	k	de.softxperience.android.noteeverything
+notepad	c	zte.com.cn.notepad
+NotepadBackup	k	ru.andrey.notepad
+NotepadBackups	ck	ru.diman169.notepad
+Notes	ck	com.oneplus.note
+NoteToDo	ck	com.lucky.notewidget
+Notifications	u	android
+Notifications/Calendar Notification.ogg		com.google.android.calendar
+Notifications/theme	c	com.htc.launcher
+Notifications/TWC Breaking.mp3		com.weather.Weather
+Notifications/TWC Pollen.mp3		com.weather.Weather
+Notifications/TWC Precipitation.mp3		com.weather.Weather
+Notifications/TWC Severe.mp3		com.weather.Weather
+Notifications/viber_message.mp3		com.viber.voip
+NovaTV	k	com.seriesdownloader.to
+NPRPodcastPlayer	k	com.nprpodcastplayer.app
+ntv		de.lineas.lit.ntv.android
+NubiNews		com.nubinews.chinareader
+Nunti	k	com.nunti
+nyxdroid		sk.virtualvoid.nyxdroid.v2
+obb/com.flaregames.royalrevolt		com.flaregames.royalrevolt
+obsidian	ck	md.obsidian
+oem_log		com.oem.oemlogkit
+OfficeLens	k	com.microsoft.office.officelens
+offplayer	k	com.innogarage.offlineplayer
+okcupid		com.okcupid.okcupid
+OneBrowser		com.tencent.ibibo.mtt
+OneLyrics		com.lyricslover.onelyrics
+OneManWithCamera	k	com.onemanwithcamera
+oneplayer/.local		com.suning.mobile.ebuy
+OnePlus	ck	net.oneplus.odm
+OnePlusBBS		com.oneplus.bbs
+OneSync	k	com.ttxapps.onesyncv2
+OnTheRoad		com.scienvo.activity
+ooVooCache		com.oovoo
+opbackup	k	com.oneplus.backuprestore
+OpenDelta		eu.chainfire.opendelta
+OpenKeychain	k	org.sufficientlysecure.keychain
+opensignalmaps	k	com.staircase3.opensignal
+OpenTouch/Delta		com.opentouchgaming.deltatouch
+OpenTouch/Quad		com.opentouchgaming.quadtouch
+openvpn		de.schaeuffelhut.android.openvpn,net.openvpn.openvpn
+opsu	k	fluddokt.opsu.android
+Orbitrack		com.southernstars.orbitrack
+ordflyt		com.aspiro.ordflyt
+ORG	ck	com.sofeh.android.musicstudio3
+org.baole	k	org.baole.app.blacklist,org.baole.app.blacklistpro
+org.scr888.scr888		org.scr888.scr888
+ORKUT		com.google.android.apps.orkut
+oruxmaps		com.orux.oruxmapsbeta,com.orux.oruxmaps,com.orux.oruxmapsDonate
+osmand		net.osmand,net.osmand.plus
+osmdroid		org.osmdroid,org.mozilla.mozstumbler,net.osmand,net.osmand.plus,com.basarsoft.trafik,com.flightaware.android.liveFlightTracker,marko.android.flightmap,marko.android.flightmapHD,marko.android.flightmapfree,com.androits.gps.test.free,~^(?:com\.insdio\.aqicn\.airwidget(?:\.\w+)*)$
+osu!droid		ru.nsu.ccfit.zuev.osu,ru.nsu.ccfit.zuev.osuplus
+OTA-Updater		com.otaupdater,com.updater.ota
+Overlays	k	com.lovejoy777.rroandlayersmanager
+overlook		com.overlook.android.fing
+OvulationTracker		periodtracker.pregnancy.ovulationtracker
+owncloud		com.owncloud.android
+p2pcache		com.qvod.player
+pa_gapps.txt	k	com.paranoid.paranoidota
+PAD	ck	jp.gungho.padEN
+Painter.dat		com.brakefield.painter
+Palmstore		com.transsnet.store
+PandaSpace		com.dragon.android.pandaspace
+Panorama	k	panorama.activity
+PaperlandPics		com.joko.paperlandpro,com.joko.paperland
+parallel_intl		com.lbe.parallel.intl
+parallel_lite		com.parallel.space.lite
+paranoidota	k	com.paranoid.paranoidota
+PascalCompiler	k	com.duy.pascal.compiler
+Pass2U	k	com.passesalliance.wallet
+Path		com.path
+pconline		cn.com.pconline.android.browser
+PDF To Image	ck	ru.androidtools.pdftoimageconverter
+PDFReader	c	com.kdanmobile.android.pdfreader.google.pad
+PenHome	k	com.andraxboy.penmon
+PENUP	k	com.sec.penup
+Pepephone		com.spanishcoders.pepephone
+Perfdump	k	com.qualcomm.qti.perfdump
+PerfectPiano		com.gamestar.pianoperfect,com.gamestar.perfectpiano
+PerfectViewer		com.rookiestudio.perfectviewer
+Performance	ck	com.meizu.perfui
+PerformanceControl		com.brewcrewfoo.performance
+PeriodCalendar		com.popularapp.periodcalendar,com.popularapp.periodcalendar.pro
+PermMaster		com.gmail.heagoo.pmaster,com.gmail.heagoo.pmaster.pro
+Pharmeasy	k	com.phonegap.rxpal
+Pho.to Lab	k	vsin.t16_funny_photo
+phoenixmp3		com.ateneainnova.phoenixpro,com.ateneainnova.phoenix
+Phone 2.0		com.tmobile.digits
+phoneclean		com.cyou.clean
+phoneNumber	k	com.feiin
+PhoneProfilesPlus	k	sk.henrichg.phoneprofilesplus
+PhoneRecord	k	com.android.soundrecorder
+Photaf	k	obg1.PhotafPro
+Photo Art	k	com.funfactory.photoeditor
+Photo Editor	ck	photo.editor.photoeditor.photoeditorpro
+Photo Grid	k	com.roidapp.photogrid
+Photo Studio		com.kvadgroup.photostudio_pro,com.kvadgroup.photostudio
+photo.photoeditor.snappycamera.prettymakeup.onlinestore		photo.photoeditor.snappycamera.prettymakeup
+PhotoAffix BETA	k	com.afollestad.photoaffix
+PhotoEditor	k	com.iudesk.android.photo.editor,com.axiemsystems.photoeditor,com.axiemsystems.photoeditorminus
+PhotoFunia	k	com.photofunia.android
+PhotoMontagerCache		com.photomontager
+PhoTool		com.cerdillac.phototool
+PhotoRetouch	k	com.app.physique.photo.retouchh
+PhotoScannerPDF PDFs		com.grymala.photoscannerpdftrial,com.grymala.photoscannerpdf
+Photoshake	k	com.motionone.photoshake
+PhotoSketch	k	com.arthisoft.photosketch
+PhotoText	k	com.phototext.pokopow
+photowonder	k	cn.jingling.motu.photowonder
+PHXBrowser	k	com.transsion.phoenix
+PianistHD		com.rubycell.pianisthd
+picasa_tool		larry.zou.colorfullife
+picmax	k	com.picmax.cupace
+PicsArt		com.picsart.studio
+PicSay	k	com.shinycore.picsayfree
+Picsin	k	com.photo.picsinphoto
+PicSpeed Wallpapers		com.srsdev.wallpapers
+PicsPlay	k	com.jellybus.fxfree
+PicsPlay Pro	k	com.jellybus.fx
+PicStore	k	com.renren.mobile.android
+Pictures	cu	android
+Pictures	ck	com.android.providers.media
+Pictures/.LockMyPix	k	com.fourchars.lmpfree,com.fourchars.lmp
+Pictures/.privary	k	com.fourchars.privary
+Pictures/.WebImages		com.vyroai.AutoCutCut
+Pictures/AddText	k	com.nand.addtext
+Pictures/Adobe® Photoshop® Touch	k	air.com.adobe.pstouchphone,air.com.adobe.pstouch
+Pictures/B612	k	com.linecorp.b612.android
+Pictures/Background-Changer	k	com.vyroai.AutoCutCut
+Pictures/bili	k	tv.danmaku.bili
+Pictures/Boost	k	com.rubenmayayo.reddit
+Pictures/CoolMarket	k	com.coolapk.market
+Pictures/Crownit		com.goldvip.crownit
+Pictures/DeviantArt	k	com.deviantart.android.damobile
+Pictures/Discord	k	com.discord
+Pictures/EVERNOTE	k	com.evernote
+Pictures/FaceApp	k	io.faceapp
+Pictures/Facebook	k	com.facebook.katana,com.facebook.lite
+Pictures/FaceSlim	k	org.indywidualni.fblite
+Pictures/Giphy	k	com.giphy.messenger
+Pictures/Google Arts & Culture	k	com.google.android.apps.cultural
+Pictures/Gradient	k	com.tickettothemoon.gradient.photo
+Pictures/Hangouts	k	com.google.android.hangouts,com.google.android.talk,com.google.android.apps.hangouts,com.google.android.apps.hangoutsdialer
+Pictures/History-PhotoLayers	k	com.handycloset.android.photolayers
+Pictures/Hitrosti	k	com.zebu.hitrosti
+Pictures/Instagram	k	com.instagram.android
+Pictures/InstaPlace	k	air.byss.mobi.instaplace,air.byss.mobi.instaplacefree
+Pictures/InstaWeather	k	air.byss.mobi.instaweatherpro,air.byss.mobi.instaweatherfree
+Pictures/JPTT Saved Pictures	k	com.joshua.jptt
+Pictures/Lenka	k	com.lenka
+Pictures/LINE	k	jp.naver.line.android
+Pictures/LINE_MOVIE	k	jp.naver.line.android
+Pictures/Lumii	k	photo.editor.photoeditor.filtersforpictures
+Pictures/MangaRock	k	com.mangarockapp.beta,com.notabasement.mangarock.android.titan,com.notabasement.mangarock.android.lotus
+Pictures/Memes	ck	com.zombodroid.MemeGenerator,com.zombodroid.MemeGeneratorFullGplay
+Pictures/Messages	k	com.google.android.apps.messaging
+Pictures/Messenger	k	com.facebook.orca
+Pictures/Messenger_Lite	k	com.facebook.mlite
+Pictures/Mysplash	k	com.wangdaye.mysplash
+Pictures/NAVER_LINE	k	jp.naver.line.android
+Pictures/Notebloc	k	com.notebloc.app
+Pictures/Office Lens	k	com.microsoft.office.officelens
+Pictures/OneNote	k	com.microsoft.office.onenote
+Pictures/Opengur	k	com.kennyc.open.imgur
+Pictures/Optimized JPEGs	k	com.mixaimaging.jpegoptimizer
+Pictures/Pengyou	k	com.tencent.pengyou
+Pictures/perfectscreenshot_assets		com.mikedepaul.perfectscreenshot,com.mikedepaul.perfectscreenshotadfree
+Pictures/perfectscreenshot_tmp		com.mikedepaul.perfectscreenshot,com.mikedepaul.perfectscreenshotadfree
+Pictures/Photo2Cut		com.eabdrazakov.photomontage
+Pictures/Photo2Paste	k	com.eabdrazakov.photomontage
+Pictures/PhotoLayers	k	com.handycloset.android.photolayers
+Pictures/PhotoPuma	k	com.compressphotopuma
+Pictures/PhotoResizer	ck	com.simplemobilephotoresizer
+Pictures/PhotosEditor	ck	com.google.android.apps.photos
+Pictures/Photoshop Express	k	com.adobe.psmobile
+Pictures/PicPlus	k	photoeditor.collage.maker.photo.editor
+Pictures/PicsArt	k	com.picsart.studio
+Pictures/PolaroidFx	k	com.easybluecode.polaroidfx
+Pictures/PrettyMakeupExample	k	photo.photoeditor.snappycamera.prettymakeup
+Pictures/Reddit	k	com.laurencedawson.reddit_sync.pro,com.laurencedawson.reddit_sync.dev,com.laurencedawson.reddit_sync,com.reddit.frontpage
+Pictures/reddit_sync	k	com.laurencedawson.reddit_sync.pro,com.laurencedawson.reddit_sync.dev,com.laurencedawson.reddit_sync
+Pictures/Resplash	k	com.b_lam.resplash
+Pictures/ScreenshotGo	k	org.mozilla.screenshot.go
+Pictures/Screenshots	cku	com.android.systemui
+Pictures/Selfie	k	com.selfishop.camera
+Pictures/Simple Pro	k	com.creativetrends.simple.app,com.creativetrends.simple.app.pro
+Pictures/SmartHDR	k	com.playpix.smarthdr
+Pictures/Solar Walk 2 Free	k	com.vitotechnology.SolarWalk2Free
+Pictures/stellio_album_arts		ru.stellio.player,ru.stellio.player_unlocker
+Pictures/Stitch & Share	k	com.glitch.stitchandshare
+Pictures/SwipePro	k	com.happening.studios.swipeforfacebookfree,com.happening.studios.swipeforfacebookpro
+Pictures/Tachiyomi	k	eu.kanade.tachiyomi,eu.kanade.tachiyomi.debug,eu.kanade.tachiyomi.j2k
+Pictures/Tapet	k	com.sharpregion.tapet
+Pictures/Telegram	k	org.telegram.messenger,org.telegram.plus,org.telegram.messenger.web
+Pictures/Telegram X	k	org.thunderdog.challegram
+Pictures/TripAdvisor	k	com.tripadvisor.tripadvisor
+Pictures/Twitter	k	com.twitter.android
+Pictures/Viber	k	com.viber.voip
+Pictures/VSCO	k	com.vsco.cam
+Pictures/Walli Artworks	k	com.shanga.walli
+Pictures/Wikipedia	k	org.wikipedia
+Pictures/WPS Office	k	cn.wps.moffice_i18n,cn.wps.moffice_i18n_hd,cn.wps.moffice,cn.wps.moffice_eng
+Pictures/Размер Фото	k	de.vsmedia.imagesize
+Pictures/Фоторедактор	k	com.scoompa.faceeditor
+pinman		uk.co.cwd.pinman
+Pinterest	k	com.pinterest
+pixiv	k	jp.pxv.android
+Pixlr	k	com.pixlr.express
+pizzaboy		it.dbtecno.pizzaboy,it.dbtecno.pizzaboypro,it.dbtecno.pizzaboygba,it.dbtecno.pizzaboygbapro
+PK Film	k	com.pkmaster.pkfilms
+pl.org.zielinscy.freeciv		pl.org.zielinscy.freeciv
+Pl@ntNet		org.plantnet
+Plantsnap	k	com.fws.plantsnap2
+Plastic Surgery		com.kaeriasarl.vps,com.kaeriasarl.psslite
+PlayerPro		com.tbig.playerpro,com.tbig.playerprotrial
+playlist_manager	ck	com.flyingdutchman.newplaylistmanager
+Playlists	cu	android
+Playlists	ck	com.sec.android.app.music,com.samsung.music
+Playlists	k	com.jrtstudio.AnotherMusicPlayer,com.jrtstudio.AnotherMusicPlayer.Unlocker
+PlayMemories Mobile		com.sony.playmemories.mobile
+Playtube		com.thepandasteam.playtubedemo,com.thepandasteam.playtube,com.itube.colorseverywhere
+Playtube	k	com.tfsapps.playtube5
+plurk.log		mobi.qiss.plurq
+Plus	ck	org.telegram.messenger,org.telegram.plus,org.telegram.messenger.web
+pmw	k	ccc71.pmw.pro,ccc71.pmw
+Pocket Code	k	org.catrobat.catroid
+Pocket Paint	k	org.catrobat.paintroid
+Pocketband		net.uloops.android,net.uloops.android_full
+PocketBook	k	com.obreey.reader
+PocketCasts		au.com.shiftyjelly.pocketcasts
+PocoCamera	k	my.PCamera
+Podcasts	cu	android
+Podcasts/PocketCasts		au.com.shiftyjelly.pocketcasts
+Poker Session Logger	k	p.sm
+Portal	k	com.pushbullet.android.portal
+portfoliopdf		com.tencent.portfolio
+Positive	c	com.alek.positive
+PosterMaker	k	poster.maker.designer.scopic
+Pou		me.pou.app
+Power Toggles		com.painless.pc
+Poweramp	k	com.maxmpz.audioplayer,com.maxmpz.audioplayer.unlock
+PowerDirector	k	com.cyberlink.powerdirector.DRA140225_01
+powermax		com.voltup.powermax
+powerword		com.kingsoft
+PPS		com.meizu.alphame
+PPS	ck	com.meizu.pps
+PPTV		com.pplive.androidpad,com.pplive.androidphone
+pravoru	k	com.parcsis.asps
+Prepper_Inventory		com.cabal.bug.out.bag.wishlist
+Principia		com.bithack.principia,com.bithack.principialite
+pris		com.netease.pris
+Prisma	k	com.neuralprisma
+Private Notepad	ck	ru.alexandermalikov.protectednotes
+prodo	k	com.othelle.todopro
+ProfilePhoto	ck	demorapps.bigphotoforinstagram
+ProgramData	ck	com.hideitpro
+Projects	k	com.highandes.LiteTrakAx
+promo.txt	c	~^(?:com\.veewo\..+?)$
+PSP	k	com.xiaoji.emulator,org.ppsspp.ppssppgold,org.ppsspp.ppsspp,org.ppsspp.ppsspq
+PTPT		de.exb.mailbeat
+PuddingCamera	k	com.kth.PuddingCamera
+puffin.log		com.cloudmosa.puffin
+PujieBlack		com.pujie.wristwear.pujieblack
+pulse		com.alphonso.pulse
+PushUps		com.northpark.pushups
+QDReader		com.qidian.QDReader,com.qidian.QDReader.g
+Qfile	k	com.qnap.qfile
+Qianji		com.mutangtech.qianji
+Qianqian_music	k	com.ting.mp3.qianqian.android
+qianxun		com.qianxun.yingshi2,com.qianxun.kankan
+qieke		com.snda.uvanmobile
+qieke_log		com.snda.uvanmobile
+QieZi		com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+QingCamera	k	com.race604.camera
+QiYiCache		com.qiyi.video.pad
+QIYIVideo		com.xqiyi.xvideo,com.musicqiyi.mvideo,com.qiyi.video.market,com.qiyi.video
+QiYiVideo_Local		com.qiyi.video.market,com.qiyi.video
+qlua5	k	com.quseit.qlua5pro2
+Qmap		com.tencent.map
+QooApp		com.qooapp.qoohelper
+qpai	k	com.tencent.qqphoto
+QQ_Collection		com.tencent.qq.kddi,com.tencent.mobileqq,com.tencent.mobileqqi
+QQBrowser	k	com.tencent.padbrowser
+QQBrowser		com.tencent.qbx,com.tencent.mtt
+QQBrowser	ck	com.android.providers.downloads.ui,com.android.providers.downloads
+QQCamera	k	com.tencent.qqcamera,com.tencent.qqgallery
+QQDownload		com.tencent.mtt
+QQfile_recv		com.tencent.mobileqq,com.tencent.mobileqqi,com.tencent.qqlite
+QQInput		com.tencent.qqpinyin
+QQLive		com.tencent.qqlive
+QQMap		com.tencent.map
+QQMeishi		com.tencent.meishi
+qqmusic	k	com.tencent.padbrowser,com.tencent.qqmusic
+qqmusicPad		com.tencent.qqmusicpad
+qqpim		com.tencent.qqpim
+qqpinyin		com.tencent.qqpinyin
+QQPurify		me.zpp0196.qqpurify
+QQReader		com.tencent.padbrowser,com.qq.reader,com.tencent.hd.qq
+qqrss		com.rss.activity
+qqsecure		com.tencent.qqpadsecure,com.tencent.qqpimsecurepad
+QQSecureDownload		com.tencent.qqpimsecuret,com.tencent.qqpadsecure,com.tencent.qqpimsecurepad
+QQSecureDownload	k	com.tencent.qqpimsecure
+QQShowAblum		com.tencent.qqshow.mall
+QQUnrecalled		com.fkzhang.qqunrecalled
+QQXposed		com.fkzhang.qqxposed
+qqyujian		com.tencent.qqyujian
+QrDroid		la.droid.qr.priva,la.droid.qr
+qsbk		qsbk.app
+Qsms		info.laozhang.Qsms
+qsvf	c	com.tencent.mobileqq,com.tencent.mobileqqi
+QTAudioEngine		com.tencent.ig,com.vng.pubgmobile,com.activision.callofduty.shooter,com.vng.codmvn
+QTranslator		com.cardcam.QTranslator
+QuanFangCamera		com.xiaomi.smarthome
+Quark		com.quark.browser
+Quick PDF Scanner	k	com.mobisystems.mobiscanner
+QuickCleaner		com.quicklab.cleaner
+quickDic		com.hughes.android.dictionary,tool.offline.translation.dictionary,de.reimardoeffinger.quickdic
+QuickMemo		com.manickids.quickmemo,com.lge.QuickClip,com.lge.qmemoplus
+QuickMemo+	k	com.lge.qmemoplus
+QuickNotes	ck	com.task.notes
+QuicksetLite Setup		com.uei.lg.quicksetsdk.lite
+Quran TV		tv.quran.hafs.AOTSWHKPCJFVFZD
+quran_android		com.quran.labs.androidquran,com.quran.labs.androidquran.naskh,com.greentech.quran,com.muslim.labs.androidquran.naskh
+qvod		com.tencent.mtt,com.qvod.player
+qyer	k	~^(?:com\.qyer\..*?)$
+Qzone		com.qzone
+radardroid		com.ventel.android.radardroid2,com.ventel.android.radardroid.lite
+Radio	ck	com.sec.android.app.fm
+rammanager		com.smartprojects.RAMOptimization,com.smartprojects.RAMOptimizationFree
+rar	c	com.rarlab.rar
+RCoid	k	de.harrygr.rcoid,de.harrygr.rcoidpro
+Reader	ck	com.sony.drbd.reader.other.jp
+ReadEra	k	org.readera,org.readera.premium
+Real Drum		br.com.rodrigokolb.realdrum
+RealDash	k	com.napko.RealDash
+RealPlayer	k	com.real.RealPlayer,com.real.RealPlayerCloud
+Rec	ck	com.spectrl.rec
+ReceivedFiles		xcxin.filexpert,com.geeksoft.filexpert.donate,xcxin.fehd
+RecForge	k	dje073.android.modernrecforge,dje073.android.audiorecorder,dje073.android.audiorecorder.skin.old,dje073.android.audiorecorderlite,dje073.android.modernrecforgepro
+Record	ck	com.oneplus.soundrecorder
+Recorder	ck	com.hootapps.soundrecorder
+Recorders	ck	com.media.bestrecorder.audiorecorder
+Recording	cu	android
+Recording	k	com.android.soundrecorder
+Recordings	ck	com.spectrl.rec,com.sonymobile.androidapp.audiorecorder,com.hiqrecorder.full,com.sec.android.app.voicenote,com.google.android.apps.recorder,com.android.dialer
+recordmaster	k	com.duapps.recorder
+RecycleBin	ck	com.vietbm.computerlauncher
+RedditEmotes		reddit.news,free.reddit.news,com.dinsfire.ponymotes
+Redirect Backups	k	com.tobino.redirectspaid,com.tobino.redirectsfree
+redlaser		com.ebay.redlaser
+reloop	k	Loop.ReLoop,loop.relooplite
+RememberMe		org.bible.remember_me
+Remini	k	com.bigwinepot.nwdn.international
+RemoDuplicatePhotoRemover		com.remo.remoduplicatephotosremover
+RemoteControl		com.compute4you.remotecontrol
+Remove Content	k	vn.remove.photo.content
+Remove Objects		com.Robject.touchremove
+remove.unwanted.object		remove.unwanted.object
+RemoveObjects	k	remove.unwanted.object
+removertemp		remove.unwanted.object
+Remword		panso.remword
+Renren		com.renren.mobile.android
+Repostly	k	co.fameworks.repostly
+rerware	k	com.rerware.android.MyBackup,com.rerware.android.MyBackupPro
+RESIZE_CAMERA	k	jp.gr.java_conf.burstech.RESIZE_CAMERA
+RestoredVideos	ck	com.photoandvideo.recoveryfile,com.photoandvideo.recoveryfilepro
+Retro2ME	k	net.ovaplay.retro2me
+RetroArch	k	com.retroarch,com.retroarch.aarch64,com.retroarch.ra32
+retroCamera	k	org.urbian.android.tools.vintagecam.payed,org.urbian.android.tools.vintagecam
+RetroMusic	k	code.name.monkey.retromusic
+RetroSaga		com.retrosaga.psp_nds_snes
+Rewind	k	icechen1.com.blackbox
+rhapsody	k	com.rhapsody,com.rhapsody.napster
+richnote	ck	com.lge.app.richnote
+rime	k	com.osfans.trime
+rime.old	k	com.osfans.trime
+ringdiy_download		com.iflytek.voiceshow.ydzy
+RingtoneMaker	k	com.ringtonemakerpro.android
+Ringtones	cu	android
+Ringtones/hangouts_incoming_call.ogg		com.google.android.hangouts,com.google.android.talk,com.google.android.apps.hangouts,com.google.android.apps.hangoutsdialer
+Ringtones/hangouts_message.ogg		com.google.android.hangouts,com.google.android.talk,com.google.android.apps.hangouts,com.google.android.apps.hangoutsdialer
+Ringtones/hangouts_video_call.ogg		com.google.android.hangouts,com.google.android.talk,com.google.android.apps.hangouts,com.google.android.apps.hangoutsdialer
+RM		com.tencent.game.rhythmmaster
+rmaps		com.robert.maps
+robo_defense_full.bak	k	com.magicwach.rdefense
+rocketdial		intelgeen.rocketdial.pro,intelgeen.rocketdial.trail
+RocketPlayer	k	com.jrtstudio.AnotherMusicPlayer,com.jrtstudio.AnotherMusicPlayer.Unlocker
+rockplayer		com.redirectin.rockplayer.android.unified.lite,com.rockplayer
+romtoolbox		com.jrummy.liberty.toolbox,com.jrummy.liberty.toolboxpro,com.jrummy.apps.rom.installer,com.jrummy.apps.boot.animations,com.jrummy.root.browserfree,com.jrummy.root.browser,com.jrummyapps.rootbrowser.classic,com.jrummy.apps.build.prop.editor
+Root Essentials		com.superthomaslab.rootessentials
+rootFile	c	org.exobel.routerkeygen
+RootUninstaller		com.rootuninstaller.free,com.rootuninstaller.pro
+RouterCheck		com.Sericon.RouterCheck.client.android
+RouterKeygen.dic		org.exobel.routerkeygen,io.github.routerkeygen
+rssfeedreader		com.news.rssfeedreader
+Ruggy		com.esethnet.ruggy
+runtastic		~^(?:com\.runtastic\.android.*?)$
+runtasticPRO		~^(?:com\.runtastic\.android.*?)$
+rustedWarfare		com.corrodinggames.rts
+RW_LIB		com.samsung.app.newtrim
+SAI	k	com.aefyr.sai
+Samsung	k	com.sec.android.app.samsungapps
+Samsung Flow		com.samsung.android.galaxycontinuity
+Samsung Health	k	com.sec.android.app.shealth
+Samsung/Music/Over_the_Horizon.mp3		com.sec.android.app.soundalive,com.sec.hearingadjust
+SamsungMobilePrint		com.sec.print.mobileprint,com.sec.android.app.samsungapps
+SamsungMusic		com.sec.android.app.music,com.samsung.music
+Satellite Safari		com.southernstars.satellite_safari
+Saved Email	ck	com.samsung.android.email.provider
+ScanMaster		de.wgsoft.scanmaster
+ScanToPDF_Free		com.scan.to.pdf.trial
+ScanWritr	k	com.vanaia.scanwritr,com.vanaia.scanwritrneo.pro
+ScanWritrPro	k	com.vanaia.scanwritr,com.vanaia.scanwritrneo.pro
+Scarlet	k	com.bijoysingh.quicknote
+SCB EASY	k	com.scb.phone
+scloud	ck	com.sec.android.cloudagent,com.samsung.android.scloud,com.sec.android.cloudagent.dropboxoobe,com.samsung.android.scloud.backup,com.samsung.android.scloud.auth,com.samsung.android.scloud.sync,com.samsung.android.scloud.quota,com.samsung.android.scloud.proxy.calendar,com.samsung.android.scloud.proxy.contacts,com.samsung.android.scloud.proxy.memo,com.samsung.android.scloud.proxy.sbrowser,com.samsung.android.scloud.proxy.snote3
+Scoreloop		com.scoreloop.android.slapp
+Screen Recorder	ck	com.asus.screenrecorder
+Screencast	k	com.ms.screencast
+Screener	k	de.toastcode.screener
+ScreenMaster	k	pro.capture.screenshot
+ScreenRecorder	cu	android
+ScreenRecorder	k	com.iwobanas.screenrecorder.free,com.iwobanas.screenrecorder.pro,com.nll.screenrecorder,com.media.zatashima.studio
+ScreenRecorder	ck	com.kimcy929.screenrecorder
+ScreenRecorderWithInternalAudio	k	com.gravitycommunications.screen.recorder.with.internal.audio.screenrecorderwithinternalaudio
+ScreenRecords	k	videoeditor.videorecorder.screenrecorder
+Screenshots	cku	com.android.systemui
+ScreenshotTouch	k	com.mdiwebma.screenshot
+screenshotultimate		com.icecoldapps.screenshotultimate,com.icecoldapps.screenshotultimatepro
+Screenspro	k	com.fatowl.screensprofree,com.fatowl.screenspro
+scruff		com.appspot.scruffapp
+ScummVM		org.scummvm.scummvm,org.scummvm.sdl
+sdcard/.baike		com.baidu.baike
+sdm_force_debug_run		eu.thedarken.sdm,eu.thedarken.sdm.huawei
+se.mumu21.bootlog		se.mumu21.bootlog
+searchlite	k	com.orekie.search
+Secure Folder	ck	com.samsung.knox.securefolder
+secured_com.samsung.smartviewad	k	com.samsung.smartviewad
+Selenium		com.bavagnoli.selenium
+SendAnywhere	k	com.estmob.android.sendanywhere
+sepolicy_extends		com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+Server Cast		com.instantbits.cast.dcast
+ServiiGo	k	com.serviigo
+SettingsBackup	k	com.flextrick.settingssaverpro,com.flextrick.settingssaver
+SF_IV_DATA		jp.co.capcom.android.sf4hd,jp.co.capcom.android.sf4_no_compress_googleplay
+Sfera	k	com.yudo.sfera
+shading_otp	c	com.sonymobile.lockscreen.otp
+Shanbay		~^(?:com\.shanbay\..+?)$
+ShanTing		tiger.unfamous
+shape_predictor_68_face_landmarks.dat		com.zmobileapps.celebrityfacemorph,com.zmobileapps.xpress
+SHAREit	k	com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+SHAREit Lite	k	com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+SHAREit Premium	k	com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+SHAREit_Lite	k	com.lenovo.anyshare.gps,com.lenovo.anyshare,shareit.lite,shareit.premium
+ShareMemo	k	com.sec.android.widgetapp.diotek.smemo,com.sec.android.provider.smemo,com.samsung.android.app.memo
+ShareShot	k	com.samsung.shareshot
+ShimakazeGo		net.galstars.shimakazego
+Shizuku		moe.shizuku.privileged.api
+shopeeID		com.shopee.id
+shopeeMY		com.shopee.my
+shopeeTW		com.shopee.tw
+Shortcutter	ck	com.leedroid.shortcutter
+shoujiduoduo		com.shoujiduoduo.ringtone
+ShoujiKong		com.ijinshan.ShouJiKong.AndroidDaemon
+show_box		com.tdo.showbox
+ShowJava		com.njlabs.showjava
+ShrtcutCustomizer		com.alextern.shortcuthelper,com.alextern.shortcutexecutors
+shuqi		com.shuqi.controller,com.vipshuqi.controller
+SideSync	k	com.sec.android.sidesync30
+Signal	k	org.thoughtcrime.securesms
+SignalCheck		com.blueline.signalchecklite,com.blueline.signalcheck
+silmaril		outfox.silmaril
+SilverCrest		com.bugull.silvercrestsws
+SilverEdit		com.silver.edit
+Simeji		com.adamrocker.android.input.simeji
+Simpan		com.banyuw.simpan
+Simple Explorer		com.dnielfe.manager
+simpleHome		easy.browser.classic
+simplemp3	k	org.goldennuggetapps.simpledl
+SimpleNotes	k	ru.igarin.notes
+SimpleOCR	k	com.easyinc.scanocr
+Simpler	k	com.simpler.contacts,com.simpler.backup,com.simpler.dialer,com.simpler.merge
+SimpleScanner	k	com.easyinc.scanner
+sina		com.sina.weibo,com.sina.weibolite,com.sina.weibotab,com.sina.mfweibo,com.sina.hongweibo
+sina/blogs		com.sina.blogs
+sina/news		com.sina.news
+sina/shiye		com.sina.shiye
+sina/sinaEnt		cn.com.sina.ent,cn.com.sina.ent.hd
+sina/weibo		com.sina.weibo,com.sina.weibolite,com.sina.weibotab,com.sina.mfweibo,com.sina.hongweibo
+SINA/weibo-pad		com.sina.weibo,com.sina.weibolite,com.sina.weibotab,com.sina.mfweibo,com.sina.hongweibo
+SINA/WEIBO_PAD		com.sina.weibo,com.sina.weibolite,com.sina.weibotab,com.sina.mfweibo,com.sina.hongweibo
+sina_nba		com.itotem.sina.nba
+sina_reader		com.itotem.sinareader
+sinagame		com.pzoom.weitan.app
+SinaKandian		com.sina.sinakandian
+SinaMusic	k	cn.sina.music
+SinaVideo		com.sina.videocompanion
+Sipdroid		org.sipdroid.sipua
+Sketch	k	com.sonymobile.sketch
+SketchBook3		com.adsk.sketchbook
+SketchBookMobile		com.sketchbookexpress,com.sketchbook
+sketchcode	k	com.sketch.code.two
+sketcher	k	org.sketcher,org.sketcher.pro
+SketchGuru	k	com.seventeenmiles.sketch
+sketchme		com.roidgame.sketchmet
+sketchware	k	com.besome.sketch,~^(?:com\.sketchware\..+?)$
+Skins	c	net.cdeguet.smartkeyboardpro
+Skitch	k	com.evernote.skitch
+skyfire		com.skyfire.browser
+SkySafari		com.southernstars.skysafari_lite,com.southernstars.skysafari_plus,com.southernstars.skysafari_pro,com.simulationcurriculum.skysafari5
+SkySafari 4		com.simulationcurriculum.skysafari4pro,com.simulationcurriculum.skysafari4,com.simulationcurriculum.skysafari4plus
+sl4a	k	com.googlecode.android_scripting
+Slack	ck	com.Slack
+slacker		com.slacker.radio
+sleep-data	k	com.urbandroid.sleep
+SleepTalkRecorder		com.madinsweden.sleeptalk
+sleipnir		jp.co.fenrir.android.sleipnir
+SlidingMessaging		com.klinker.android.messaging_donate
+Slim	k	com.slim.ota
+Slotmachine		com.apostek.SlotMachine.paid
+smart app protector		com.sp.protector.free
+Smart AudioBook Player Backup	k	ak.alizandro.smartaudiobookplayer
+Smart Doc Scanner	k	com.mobilicy.docscanner
+smart-tools		kr.aboy.tools,kr.sira.sound,kr.sira.compass,kr.sira.measure,kr.sira.metal,kr.sira.speed,kr.sira.flash,kr.sira.vibration,kr.sira.distance,kr.sira.ruler,kr.sira.protractor,kr.sira.unit,kr.aboy.compass,kr.sira.thread,kr.sira.magnifier,kr.sira.mirror,kr.aboy.sound,kr.aboy.ruler,kr.aboy.measure,kr.aboy.distance,kr.aboy.light
+SmartHome		com.xiaomi.smarthome
+smarthome	ck	com.ogemary.smarthome
+smartkeyboardpro		net.cdeguet.smartkeyboardpro
+smartkeyboardtrial		net.cdeguet.smartkeyboardtrial
+smartParcel		com.sweettracker.smartparcel
+SmartRockets		edo.genetics
+SmartSwitch		com.sec.android.easyMover
+SmartSwitchBackup	k	com.sec.android.easyMover
+SmartThings		com.smartthings.android,com.samsung.android.beaconmanager,com.samsung.android.oneconnect
+smarttv_channels	k	com.adi.remote.phone,com.adi.remote
+SmartVoiceRecorder	k	com.andrwq.recorder
+SMemo	k	com.sec.android.widgetapp.diotek.smemo,com.sec.android.provider.smemo,com.samsung.android.app.memo
+Smith		rab.agentsmithv2exp
+sms_backup_plus.log		com.zegoggles.smssync
+SMSBackupRestore	k	com.riteshsahu.SMSBackupRestore,com.riteshsahu.SMSBackupRestorePro
+SmsContactsBackup	k	com.idea.backup.smscontacts,com.idea.backup.smscontactspro
+SMStoText		com.smeiti.smstotextpro,com.smeiti.smstotext
+SMZDM		com.smzdm.client.android
+snailreader		com.netease.snailread
+Snapchat	k	com.snapchat.android
+Snapseed	k	com.niksoftware.snapseed
+snaptube	k	com.snaptube,com.snaptube.premium
+snda/cloudary	k	com.snda.cloudary
+SNESDroid		ca.halsafar.snesdroid
+Snipback Audio Files	k	com.smart.recording
+SnoteData	k	com.samsung.android.snote
+snw	ck	com.giga.zonet
+SoftKeyZ		com.janis605.softkeyz
+SoftKeyZ_log.txt		com.janis605.softkeyz
+SoftMaker		~^(?:softmaker\.applications\..*?)$
+sogou		com.sohu.inputmethod.sogou,com.sohu.inputmethod.sogou.xiaomi,com.meizu.flyme.input
+Sogou-Wallpaper		com.sogou.wallpaper
+SogouBusMap		com.sogou.map.android.sogoubus
+SogouSearch		com.sogou.activity.src
+sohumblog		com.cola.twisohu
+soufun		com.soufun.app
+sound_recorder	k	net.micode.soundrecorder
+SoundCloud		com.soundcloud.android
+soundhound	k	com.melodis.midomiMusicIdentifier
+SoundRecorder	k	com.android.soundrecorder
+Sounds	ck	com.sec.android.app.voicenote
+sp_commonfunlist_v2		com.noxgroup.app.cleaner
+spaRSS_auto_backup.opml	k	net.etuldan.sparss.floss
+Spectacol		eu.licentia.games.spectacol
+SpeedSoftware		com.speedsoftware.explorer,com.speedsoftware.rootexplorer
+SpeedyBeeLogs		com.runcam.android.runcambf
+Spire		com.lifekraze.android
+SplitCamera	k	sc.splitcamera
+Splitwise		com.Splitwise.SplitwiseMobile
+sportstracker21		com.stt.android
+spycams		com.itoytoy.spycams
+SqlitePrime	k	com.lastempirestudio.sqliteprime
+SquarePic	ck	nocrop.photoeditor.squarepic
+sslCache	k	com.meizu.cloud
+stalkert.txt		ru.stalkert.tankapp
+Star_Chart_Screenshot.jpg		com.escapistgames.starchartgoogleeducation
+StardewScreenShots	k	com.chucklefish.stardewvalley,com.chucklefish.stardewvalleysamsung
+StardewValley		com.chucklefish.stardewvalley,com.chucklefish.stardewvalleysamsung,com.zane.stardewvalley
+starhubmusic	k	com.starhub.musicstore
+starmusic		com.music.star.startag,com.music.star.player
+Stash		com.m0216.stash
+statusbar-mini		info.kfsoft.android.statusinfo,info.kfsoft.android.statusinfoPro
+Stealthychief		stealthychief.icon.pack.stealth,stealthychief.theme.axis,stealthychief.theme.pulse,stealthychief.theme.vibe,stealthychief.custom.theme.fresh
+stericson-ls		stericson.busybox,stericson.busybox.donate
+Stock_Controller	k	com.dancingpixelstudios.sixaxiscontroller,com.dancingpixelstudios.sixaxiscompatibilitychecker
+storage/emulated/0/Android/data/screenrecorder.recorder.editor		screenrecorder.recorder.editor
+StorySaver	k	storysaverforinstagram.storydownloader.instastorysaver
+Streamzoo		com.phonezoo.android.streamzoo
+strelka		com.ivolk.strelkamap,com.ivolk.StrelkaGPS
+strelka.log		com.ivolk.strelkamap,com.ivolk.StrelkaGPS
+StressLocator		com.cootek.smartinputv5,com.cootek.smartinputv5.oem,com.emoji.keyboard.touchpal,com.keyboard.cb.oem,com.cootek.smartinputv5.freeoem,com.emoji.keyboard.touchpal.go,com.hecz.stresslocatorfree,com.hecz.stresslocatordemo,com.hecz.stresslocatorpro
+STRIP		iconic.theme.strip
+Studio	ck	com.sec.android.mimage.sstudio
+styluslabs	k	~^(?:com\.styluslabs\..+?)$
+subsonic		net.sourceforge.subsonic.androidapp,github.daneren2005.dsub
+substratum	k	projekt.substratum
+Subtitles	ck	com.mxtech.videoplayer.ad,com.mxtech.videoplayer.pro
+Sudoku		com.kiwifruitmobile.sudoku
+SugarSync	k	com.sharpcast.sugarsync
+sunnyranch		com.tencent.sunnyranch
+SuperBackup	k	com.idea.backup.smscontacts,com.idea.backup.smscontactspro
+SuperBeam	k	com.majedev.superbeam,com.majedev.superbeampro,com.livio.superbeam
+supercache		com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd
+supergnes	k	com.bubblezapgames.supergnes,com.bubblezapgames.supergnes_lite
+SuperNDS	k	com.supernds.free,com.supernds.pro
+superpower	ck	com.video.superpower
+Survivalcraft		com.candyrufusgames.survivalcraft2
+svox	k	com.svox.pico,com.svox.classic
+swably		goofy2.swably.zh,goofy2.swably
+Swagbucks	k	com.prodege.swagbucksmobile
+swap.swp	k	org.azasoft.free.swapper
+swapfile.swp		com.swapit.expander.de,lv.n3o.swapper2
+Swarm		com.foursquare.robin
+Swift Notes	ck	com.swiftnotes.android
+SwiftBackup	k	org.swiftapps.swiftbackup
+swiftkey		com.touchtype.swiftkey
+SxBrowser		jp.co.sofix.android.sxbrowser
+Sygic		com.sygic.aura,com.sygic.aura_mmi,com.sygic.amazon
+symantec_update_temp		~^(?:com\.symantec\..+?)$,~^(?:com\.nitrodesk\..+?)$
+Synapse		com.af.synapse
+system	c	com.yingyonghui.market
+system	ck	com.meitu.meiyancamera
+System cleaner		com.flaki.systemcleaner
+SystemAndroid		com.netqin.ps,com.nqmobile.antivirus20
+SystemControl	k	com.smartprojects.SystemControl,com.smartprojects.SystemControlFree
+t-ui	k	ohi.andre.consolelauncher
+tabloidpulsa		com.indomedia.tabpulsa
+tabmaster		susi.android.tabmaster.lite,susi.android.tabmaster
+Tachiyomi	k	eu.kanade.tachiyomi,eu.kanade.tachiyomi.debug,eu.kanade.tachiyomi.j2k
+TachiyomiEH		eu.kanade.tachiyomi.eh2
+TachiyomiJ2K		eu.kanade.tachiyomi,eu.kanade.tachiyomi.debug,eu.kanade.tachiyomi.j2k
+TachiyomiSY		eu.kanade.tachiyomi.sy
+tadu		com.tadu.android
+taguage		com.taguage.whatson.easymindmap
+TalkBox		com.gtomato.talkbox
+Talon		com.klinker.android.twitter,com.klinker.android.twitter_l
+taoapp		com.taobao.appcenter,com.taobao.taobao
+taoban		com.taobao.taoban
+taobao		com.taobao.taobao,com.alibaba.mobileim,com.alibaba.aliexpresshd
+taobaoEcoupon		com.taobao.ecoupon
+tap4fun		com.tap4fun.spartanwar,com.tap4fun.spartanwar.tango,com.tap4fun.kings_empire,com.tap4fun.kings_empire.tango,com.tap4fun.ge,com.tap4fun.ge.tango,com.tap4fun.ge.evolved,com.tap4fun.galaxyempire2_android,com.tap4fun.galaxyempire2_android_deluxe,com.tap4fun.reignofwar,com.tap4fun.islandraiders
+tap4fun/galaxylegend		com.tap4fun.galaxyempire2_android,com.tap4fun.galaxyempire2_android_deluxe
+tap4fun/spartanwar		com.tap4fun.spartanwar,com.tap4fun.spartanwar.tango
+tapatalk		com.quoord.tapatalkpro.activity,com.quoord.tapatalkHD,com.tapatalk.tapatalk4
+tapatalk4		com.quoord.tapatalkpro.activity,com.quoord.tapatalkHD,com.tapatalk.tapatalk4,com.quoord.tapatalkxdapre.activity
+tapatalkLog		com.quoord.tapatalkpro.activity
+tapeatalk_records	k	name.markus.droesser.tapeatalkpro,name.markus.droesser.tapeatalk
+Targeo		targeo.mobi.android
+Tasker	k	net.dinglisch.android.taskerm,net.dinglisch.android.tasker
+tbaby		com.taobao.baby
+tbs		com.mmbox.xbrowser.pro,com.mmbox.xbrowser.gp,com.mmbox.browser,com.mmbox.xbrowser,com.x.browser.x5,~^(?:com\.tencent\..+?)$
+Tele7		com.ldf.tele7.view
+Telegram	k	org.telegram.messenger,org.telegram.plus,org.telegram.messenger.web,org.thunderdog.challegram,ir.ilmili.telegraph
+Telegram Audio	k	org.telegram.messenger,org.telegram.plus,org.telegram.messenger.web
+Telegram Documents	k	org.telegram.messenger,org.telegram.plus,org.telegram.messenger.web
+Telegram Ultra	k	org.telegram.ultra
+Telegram Video	k	org.telegram.messenger,org.telegram.plus,org.telegram.messenger.web
+Telltale/Batman		com.telltalegames.batman100
+Telltale/Batman2		com.telltalegames.batman200
+Tencent	c	com.antutu.benchmark.full,com.antutu.ABenchMark,com.uzywpq.cqlzahm,com.antutu.tester,com.antutu.CpuMasterFree,com.antutu.videobench,com.qqfriends.com.music,com.antutu.ABenchMark5,com.antutu.redacc,com.antutu.phoneprofilefree,com.antutu.CpuMaster
+tencent		~^(?:com\.tencent\..+?)$,com.activision.callofduty.shooter,com.vng.codmvn
+tencent/.qqpb		com.tencent.qqphonebook
+tencent/.qqpbbackup		com.tencent.qqphonebook
+tencent/beacon		com.tencent.ig,com.vng.pubgmobile
+tencent/benchmark		com.tencent.benchmark
+tencent/com/tencent/hd/QQ		com.tencent.hd.qq
+tencent/com/tencent/mobileqq		com.tencent.mobileqq,com.tencent.mobileqqi
+tencent/MicroBlog		com.tencent.WBlog
+tencent/MicroBlog_Refact		com.tencent.WBlog,com.tencent.microblog
+tencent/MicroMsg		com.tencent.mm
+tencent/MobileQQ		com.tencent.minihd.qq,com.tencent.qq.kddi,com.tencent.mobileqq,com.tencent.mobileqqi
+tencent/pengyou		com.tencent.pengyou
+tencent/PengyouPic	k	com.tencent.pengyou
+tencent/PersonalCenter		com.tencent.qq.kddi
+tencent/QQ		com.tencent.qq
+tencent/QQ_Collection		com.tencent.qq.kddi,com.tencent.mobileqq,com.tencent.mobileqqi
+tencent/QQ_Favorite		com.tencent.qq.kddi,com.tencent.mobileqq,com.tencent.mobileqqi,com.tencent.qqlite
+tencent/QQ_for_Pad		com.tencent.android.pad
+tencent/QQ_Images	k	com.tencent.minihd.qq,com.tencent.qq.kddi,com.tencent.mobileqq,com.tencent.mobileqqi,com.tencent.qqlite
+tencent/QQAppMarketHD		com.tencent.hd.qq
+tencent/QQBuy		com.qq.buy
+tencent/QQfile_recv		com.tencent.minihd.qq,com.tencent.qq.kddi,com.tencent.mobileqq,com.tencent.mobileqqi,com.tencent.qqlite
+tencent/QQGame/hlddz		com.qqgame.hlddz
+tencent/QQHD		com.tencent.hd.qq
+tencent/QQHD_mini2		com.tencent.minihd.qq
+tencent/QQHD_pic		com.tencent.minihd.qq
+tencent/QQInput		com.tencent.qqpinyin
+tencent/QQLauncher		com.tencent.qqlauncher
+tencent/QQLite		com.tencent.qqlite
+tencent/QQmail		com.tencent.androidqqmail
+tencent/QQPlayerSavePic		com.tencent.research.drop
+tencent/QQSecure		com.tencent.qqpimsecure
+tencent/Qzone		com.qzone,com.tencent.qq.kddi
+tencent/QzonePic	k	com.qzone
+tencent/tassistant		com.tencent.android.qqdownloader
+tencent/Tencentnews		com.tencent.news
+tencent/weibo		com.tencent.WBlog
+tencent/weiyun		com.qq.qcloud
+tencent/wns		com.qzone
+tencentmapsdk/com.tencent.mm		com.tencent.mm
+Tendere		com.ryanmkelly.me.tendere
+teqanyco		com.teqanyco.fadi.tahweel
+teqanyco_backup	k	com.teqanyco.fadi.tahweel
+Termius	k	com.server.auditor.ssh.client
+termux-backup.tar.gz	k	com.termux
+Test/apns-conf.xml	k	com.mtk.telephony
+textfee	k	com.renard.ocr
+textgram	k	codeadore.textgram,codeadore.textgrampro
+textme		com.textmeinc.textme
+TextNow		com.enflick.android.TextNow
+Textra	k	com.textra
+TextScanner	c	com.offline.ocr.english.image.to.text,com.offline.ocr.english.image.to.text.pro
+TextSecurePlaintextBackup.xml	k	org.thoughtcrime.securesms
+TextSecurePlaintextBackup.xml.checksum	k	org.thoughtcrime.securesms
+ThemeCooker	k	net.darkion.theme.maker
+ThemeDIY	k	net.darkion.theme.maker
+theStore		com.thestore.main
+thinkingJigsaw/hellokitty		org.thinking.puzzles.hellokitty
+thinkingJigsaw/mickey		org.thinking.puzzles.mickey
+ThirtyDayFit		com.popularapp.thirtydayfitnesschallengepro,com.popularapp.thirtydayfitnesschallenge
+ThirtyDayFitTTS		com.popularapp.thirtydayfitnesschallengepro,com.popularapp.thirtydayfitnesschallenge
+Thomson		org.underdev.penetrate,org.underdev.penetratepro
+Threema	k	ch.threema.app
+ThumbKeyboard		com.beansoft.keyboardplus
+thunder		xunlei.com
+TianQiTong		sina.mobile.tianqitong
+tianqu/8684COACH		cn.tianqu.coach.main
+tianqu/8684metro		cn.chinabus.metro.main
+tianqu/8684Social		cn.chinabus.main
+tianqu/8684Square		com.chinabus.square2
+tianqu/8684train		cn.lieche.main
+tianqu/takeout		cn.com.tianqu.takeout.main
+tieba		com.baidu.tiebaz,com.baidu.tieba,com.baidu.tieba_mini,com.baidu.tiebar,com.baidu.xxtieba,com.baidu.tieba.noAD
+TIFF_To_PDF	k	com.tscnpm.convert.tiff.to.pdf.file.converter
+time4popcorn	k	dp.ws.popcorntime
+TimeSpread		com.timespread.Timetable2
+timezone		com.force.timezonefixer
+tingshu		bubei.tingshu
+TinnyGIFMaker	k	com.tinny.gifmaker
+tinycammon	k	com.alexvas.dvr.pro,com.alexvas.dvr
+tinytunes	k	com.exigo.tinytunes
+Titanium Backup Pro	k	com.keramidas.TitaniumBackup,com.keramidas.TitaniumBackupPro
+TitaniumBackup	k	com.keramidas.TitaniumBackup,com.keramidas.TitaniumBackupPro
+TitaniumBackup_license.txt	k	com.keramidas.TitaniumBackup,com.keramidas.TitaniumBackupPro
+tm_profiles	k	com.bigeyes0x0.trickstermod
+TMemo	k	com.sec.android.widgetapp.memo
+tmp/.astro		com.metago.astro
+tmp/opera_max_preinstall_referrer		com.opera.max.global
+TMSOFT	k	com.tmsoft.whitenoise.market
+Today Weather		mobi.lockdown.weather
+Toolbox		imoblife.toolbox.full,imoblife.toolbox.full.prokey
+toolbox-stericson		stericson.busybox,stericson.busybox.donate
+toolwiz/faceswap	k	com.btows.faceswaper
+toolwizPhoto	k	com.btows.photo
+torqueLogs		org.prowl.torque,org.prowl.torquefree
+torrent	ck	hu.tagsoft.ttorrent.lite
+TouchMacroPro		com.jake.TouchMacro,com.jake.touchmacro.pro
+TouchPal2015	k	com.cootek.smartinputv5,com.cootek.smartinputv5.oem,com.emoji.keyboard.touchpal,com.keyboard.cb.oem,com.cootek.smartinputv5.freeoem,com.emoji.keyboard.touchpal.go
+TouchPal_go		com.cootek.smartinputv5,com.cootek.smartinputv5.oem,com.emoji.keyboard.touchpal,com.keyboard.cb.oem,com.cootek.smartinputv5.freeoem,com.emoji.keyboard.touchpal.go
+TouchPal_OEM		com.cootek.smartinputv5,com.cootek.smartinputv5.oem,com.emoji.keyboard.touchpal,com.keyboard.cb.oem,com.cootek.smartinputv5.freeoem,com.emoji.keyboard.touchpal.go
+TouchPalContact		com.cootek.smartdialer
+TouchPalv5	k	com.cootek.smartinputv5,com.cootek.smartinputv5.oem,com.emoji.keyboard.touchpal,com.keyboard.cb.oem,com.cootek.smartinputv5.freeoem,com.emoji.keyboard.touchpal.go
+TouchRetouch	k	com.advasoft.touchretouchfree,com.advasoft.touchretouch
+touchretouchfree		com.advasoft.touchretouchfree,com.advasoft.touchretouch
+touchTalk		com.pentabreed.pentatouch
+touchtao		com.touchtao.urbanchaserongoogleelite
+TowerCollector	k	info.zamojski.soft.towercollector
+trace_export	k	com.pleasure.trace_wechat
+TrackChecker_Mobile		com.metalsoft.trackchecker_mobile
+transparent clock and weather		com.droid27.transparentclockweather
+TransparentClockWeather		com.droid27.transparentclockweather
+Trigger		com.jwsoft.nfcactionlauncher
+Trinea		cn.trinea.android.developertools
+TruePhone		com.hb.dialer,com.hb.dialer.dem,com.hb.dialer.free
+TS3		com.teamspeak.ts3client
+TTDownload		com.tiantian.android.browser
+ttndata		com.tomtom.gplay.navapp
+TTPod	k	com.sds.android.ttpod
+TTPOD_LOG		com.sds.android.ttpod
+tudou		com.tudou.android
+tudoucache		com.tudou.android
+Tumblr	k	com.tumblr
+TumblrDownloader	k	com.tuangiao.tumblrdownloader
+TuneIn Radio		radiotime.player,tunein.player
+tuneme		com.tuneme.tuneme,com.tuneme.pro
+tunes_home_version		com.ryan.w.gtunesmusic
+TuneWiki		com.tunewiki.smp.moto.audio,com.tunewiki.lyricplayer.android.pro,com.tunewiki.lyricplayer.android
+tunity.log		com.tunityapp.tunityapp
+TunnyBrowser		mobi.mgeek.TunnyBrowser,com.dolphin.browser.lab.en
+Turbo Client		turbo.client,turboclient.free
+TurboScan	k	com.piksoft.turboscan,com.piksoft.turboscan.free
+TurboViewer		com.imsi.TurboViewer.Pro
+tv.danmaku.bili		tv.danmaku.bili
+Tvitaliane		com.iuculano.tvitaliane2
+TweetCaster		com.handmark.tweetcaster.premium,com.handmark.tweetcaster
+TwinApps		com.asus.twinapps
+TwitterForSina		com.android307.MicroBlog
+twonky		com.pv.twonkybeam
+TWRP	ck	com.jmz.soft.livebackuppaid,me.twrp.twrpapp,com.jmz.soft.twrpmanager
+tydr	k	de.dynamic_project.tydr
+Typhoon	c	com.typhoon.tv
+UCam	k	com.ucamera.ucam,com.ucamera.ucamtablet
+ucappstore		com.uc.appstore
+ucdesk		com.uc.news
+UCDLFiles		uc.ucdl
+UCDownloads	k	com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd
+UCDownloadsPad	k	com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd
+UCMobileConfig		com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd
+ucplayer		uc.ucplayer
+UCShare	k	com.UCMobile,com.UCMobile.intl,com.UCMobile.x86,com.UCMobile.xiaoma,com.UCMobile.ac,com.UCMobile.testch,com.uc.browser.en,com.uc.browser,com.uc.browser.hd
+UDraw	k	com.udrawfreeversion,com.udrawproversion
+UE4Game/Solitairica		com.RighteousHammerGames.Solitairica
+UglyBooth	k	com.piviandco.uglybooth
+uloops		net.uloops.android_full
+UltimateCustomClockWidget		in.vineetsirohi.customwidget
+UMETrip		com.umetrip.android.msky.app
+unicom		com.sinovatech.unicom.ui
+unigine_oilrush		com.unigine.oilrush,com.unigine.oilrush_full
+UnlimitedScreenRecorder	k	org.mistygames.screenrecord
+UnrealEngine3/EpochSave	k	com.uppercut_games.epoch
+updatehlddz		com.qqgame.hlddz
+Uptodown App Store		com.uptodown
+Urlaubsgruss		de.Postkarte
+URLtoPDF	k	com.nop.urltopdf
+USBJoyGoldData		com.poke64738.usbjoygold,com.poke64738.usbjoygolddemo
+usbterminal	k	de.kai_morich.serial_usb_terminal
+UserDictionaryPlus	k	com.paolinoalessandro.dictionaryplus,com.paolinoalessandro.userdictionaryplusfree
+vancl		com.vancl.activity
+VapeTool		com.stasbar.vape_tool,com.stasbar.vapetoolpro
+veewo		~^(?:com\.veewo\..+?)$
+Velur		com.vertumus.velur
+verbose_sdm		eu.thedarken.sdm,eu.thedarken.sdm.huawei,eu.thedarken.sdm.unlocker
+Vespucci		de.blau.android
+VGBAnext	k	com.fms.emu
+VHS1984	k	com.ffff.vhs1984
+ViaFly		com.iflytek.viafly,com.iflytek.android.viafly.news
+viber		com.viber.voip
+Video	c	devian.tubemate.slide,devian.tubemate.home,devian.tubemate.amazon,devian.tubemate.v3
+Video	ck	com.oneplus.gallery
+Video To Mp3	ck	gl.app.videotomp3
+Video.Guru	k	videoeditor.videomaker.videoeditorforyoutube
+video.like	k	video.like
+videocallid		org.taiga.avesha.videocallid,org.taiga.avesha.videocallerid
+VideoCompressor	k	com.videoconverter.videocompressor
+VideoConverter	k	com.inverseai.video_converter
+videocutter	k	video.tophotoconverter
+Videoder	k	com.rahul.videoderbeta,com.rahul.videoderbeta.lite
+Videoder Downloads	k	com.rahul.videoderbeta,com.rahul.videoderbeta.lite
+VideoDownloader	k	com.snowwhiteapps.downloader
+VideoEditorPro		com.videoeditorpro.android
+VideoGlitch	k	glitchvideoeditor.videoeffects.glitchvideoeffect
+Videoshop	ck	com.videoshop.app
+VideoToGif	ck	com.kayak.studio.gifmaker
+VideoToMp3	k	mp3videoconverter.videotomp3.videotomp3converter
+videotophoto	k	video.tophotoconverter
+VidMate	k	com.nemo.vidmate,com.video.fun.app
+Vids	ck	com.zte.videoplayer
+viewranger		com.augmentra.viewranger.android
+Vimages	k	com.vimage.android
+ViPER4Android		com.audlabs.viperfx,com.vipercn.viper4android,com.vipercn.viper4android_v2,com.vipercn.viper4android_v2_fx,com.pittvandewitt.viperfx,com.vipercn.viper4android.xhifi
+viral		com.Mata.YTplayer,com.Mata.YTplayerP
+VirtualRecorder		ix.com.android.VirtualRecorderDonate,ix.com.android.VirtualRecorder
+VirtualXposed		io.va.exposed
+viva2		viva.reader
+vivalog		viva.reader
+vivawallet		gr.viva.vivagr,~^(?:com\.vivawallet\..*?)$
+VK	k	com.vkontakte.android,re.sova.five
+VKCoffee		com.vkcoffee.android
+vlc_media.db		org.videolan.vlc,org.videolan.vlc.betav7neon,org.videolan.vlc.debug
+vmlog		com.vmos.glb,com.vmos.web,com.vmos.pro
+vmos	k	com.vmos.glb,com.vmos.web,com.vmos.pro
+VMOSfiletransferstation		com.vmos.glb,com.vmos.web,com.vmos.pro
+vnapps.ikara		vnapps.ikara
+VocalizerEx2		vocalizer_e2.tts
+Voice Recorder	ck	com.sec.android.app.voicenote
+VoiceChangerWE/VoiceChanger Audio	k	com.baviux.voicechanger
+Voicemails	ck	com.tct.voicemail
+voicenote	ck	com.iflytek.vflynote
+Voicer	ck	org.qstudio.voicer
+VoiceRecorder	ck	com.lge.voicerecorder,com.splendapps.voicerec
+voix	k	com.skvalex.callrecorder,org.skvalex.cr.root,org.skvalex.cr,org.skvalex.cr.unlock
+Voxer		com.rebelvox.voxer
+Voyages-SNCF		com.vsct.vsc.mobile.horaireetresa.android
+VpnRoot		com.did.vpnroot,com.did.vpnroot.pro
+vpnroot.db		com.did.vpnroot,com.did.vpnroot.pro
+Vuze	k	com.vuze.torrent.downloader
+VVM	k	com.tmobile.vvm.application,com.coremobility.app.vnotes
+VysionApps		com.vysionapps.niceeyesfree,com.vysionapps.niceeyespro
+wacai		com.wacai365
+WalkBand	k	com.gamestar.pianoperfect
+Wallbase		com.citc.wallbase
+Walloid	k	com.hashcode.walloidpro,com.hashcode.walloid
+Wallpaper Images		com.appspot.swisscodemonkeys.wallpaper
+wallpapercasa		com.nasthon.wpcasa
+WallpapersHD	k	com.pixign.premiumwallpapers
+wallrox		com.material.wallrox
+WalP	k	com.stresscodes.wallp
+wamp4		com.cloneapp.parallelspace.dualspace
+wangxin		com.alibaba.mobileim
+Wapedia		com.taptu.wapedia.android
+wattpad_logs		wp.wattpad,wp.wpbeta
+WaveEditor	k	io.sbaud.wavstudio
+waze		com.waze
+WBTO		cn.wbto.weibo
+weatherbomb.bak	k	com.enzuredigital.weatherbomb
+Weave	ck	com.journey.capture
+Web Video Caster		com.instantbits.cast.webvideo
+webex		com.cisco.webex.meetings
+Webmd968.html		com.webmd.android
+webtopdf	k	com.smobileteam.pdf.activity
+WechatXposed		com.fkzhang.wechatxposed,com.fkzhang.wxencoder
+WeiboInternational		com.weico.international
+Weico		com.eico.weico
+WeiFocus		com.jawastudio.WeiboScanner
+weishi_yt_model		com.tencent.mm
+weiyou		com.weibo.messenger
+weread		cn.onewaystreet.weread
+wetransferCache		com.wetransfer.app.live
+WhatsApp	k	com.whatsapp
+WhatsApp Business	k	com.whatsapp.w4b
+WhatsRemoved		color.dev.com.whatsremoved
+Wi-Fi SD	k	com.transcend.sjc
+Widgetsoid		com.jim2
+wifi_config.log		~^(?:com\.xiaomi\..+?)$
+WifiAnalyzer_Snapshot		com.farproc.wifi.analyzer
+wifiDownload		com.youku.ui
+WifiMasterKey_Overseas	k	com.halo.wifikey.wifilocating
+WifiVisualizer		net.i.akihiro.simplewifianalyzer
+WiiWatch_Files_log		com.weitetech.WiiWatchPro
+WikiCamps/Australia		au.com.angryrobot.wikicamps
+WikiExplorer		animaonline.android.wikiexplorer
+wimp		com.aspiro.wamp
+Winamp		com.nullsoft.winamp
+wingletter		com.piaomsg
+winkreader		pirate.reader
+WinZip		com.winzip.android
+wlpapR		com.yackovsky.wlpapr
+wochacha		com.wochacha,com.wochacha.android.enigmacode
+WolframAlpha		com.wolfram.android.alpha
+WonderCamera		com.baidu.baiducamera
+Wonderland	k	com.samsung.android.wonderland.wallpaper
+Wonderwall		com.ignacemaes.wonderwall
+WoodenLetter		com.One.WoodenLetter
+WoodenLetter	k	com.song.woodbox
+woow	k	com.woow.talk
+wowapp	k	com.wowapp.shareappspro,com.wowapp.shareapps
+WpcasaCache		com.nasthon.wpcasa
+Write on PDF	k	com.samsung.android.spdfnote
+WS_Map		com.navinfo.uie
+wuba		com.wuba
+wuba/jiaoyou		com.wuba.jiaoyou
+WunderlistFiles		com.wunderkinder.wunderlistandroidedu,com.wunderkinder.wunderlistandroid
+www.joy.cn		cn.joy.android.activity
+X Video Player	k	video.player.videoplayer
+xash		in.celest.xash3d.hl,in.celest.xash3d.cs16client,in.celest.xash3d.bshift,in.celest.xash3d.bubblemod,su.xash.xash3d.dmc,su.xash.xash3d.parabot,su.xash.xash3d.ag,in.celest.xash3d.vendetta,in.celest.xash3d.poke646,in.celest.xash3d.eftd,in.celest.xash3d.visitors,in.celest.xash3d.tot,in.celest.xash3d.noffice,in.celest.xash3d.xenwar,in.celest.xash3d.blackops,in.celest.xash3d.hunger
+xbmc_env.properties		org.xbmc.kodi
+xbrowser		com.mmbox.xbrowser.pro,com.mmbox.xbrowser.gp,com.mmbox.browser,com.mmbox.xbrowser,com.x.browser.x5,com.xbrowser.play
+XCOM - Enemy Unknown		com.tt2kgames.xcomeu,com.selvas.xcom
+xconstruction		de.hms.xconstructionfull,de.hms.xconstruction
+Xender	k	cn.xender
+Xfinity		net.comcast.ottclient
+xiami		com.xiami,fm.xiami.main
+XiaoFangCamera		com.xiaomi.smarthome
+Xiaomi	ck	~^(?:com\.xiaomi\..*?)$
+Xiaomi/.vdevid.LOCK		~^(?:com\.xiaomi\..*?)$
+XiaoYing	k	com.quvideo.xiaoying
+XiaoYing		com.quvideo.xiaoying
+XiaoYingPro	k	com.quvideo.xiaoying
+xiialive		com.android.DroidLivePlayer,com.android.DroidLiveLite
+XMEye	k	com.mobile.myeye
+Xmp for Android		org.helllabs.android.xmp
+XMS		com.ebuddy.android.xms
+XMusic	k	musicplayer.musicapps.music.mp3player
+xnetplayer		app.xnet.tv
+XPlayer3D		com.tamalbasak.musicplayer
+Xposed-Disabler-CWM.zip		de.robv.android.xposed.installer
+Xposed-Disabler-Recovery.zip		de.robv.android.xposed.installer
+XposedGELSettings		de.theknut.xposedgelsettings
+XposedInstaller		de.robv.android.xposed.installer
+XPrivacy_license.txt	k	biz.bokhorst.xprivacy,biz.bokhorst.xprivacy.pro,biz.bokhorst.xprivacy.installer
+xScope		sui.m,sui.mRelease
+xshare_downloads		com.xiaomi.xshare
+xstana		lfprodev.xposed.xstana
+XWidget		com.xwidgetsoft.xwidget,com.xwidgetsoft.xwidget_pro
+yabause	k	org.uoyabause.uranus
+Yahoo!/mail		com.yahoo.mobile.client.android.mail
+Yahoo!/Messenger		com.yahoo.mobile.client.android.im
+Yahoo!/YMail		com.yahoo.mobile.client.android.mail
+yahoo/atom		com.yahoo.mobile.client.android.atom
+yahoo/com.tumblr		com.tumblr
+yahoo/com.yahoo.mobile.client.android.atom		com.yahoo.mobile.client.android.atom
+yahoo/com.yahoo.mobile.client.android.cricket		com.yahoo.mobile.client.android.cricket
+yahoo/com.yahoo.mobile.client.android.ecauction		com.yahoo.mobile.client.android.ecauction
+yahoo/com.yahoo.mobile.client.android.fantasyfootball		com.yahoo.mobile.client.android.fantasyfootball
+yahoo/com.yahoo.mobile.client.android.finance		com.yahoo.mobile.client.android.finance
+yahoo/com.yahoo.mobile.client.android.flickr		com.yahoo.mobile.client.android.flickr
+yahoo/com.yahoo.mobile.client.android.im		com.yahoo.mobile.client.android.im
+yahoo/com.yahoo.mobile.client.android.mail		com.yahoo.mobile.client.android.mail
+yahoo/com.yahoo.mobile.client.android.search		com.yahoo.mobile.client.android.search
+yahoo/com.yahoo.mobile.client.android.weather		com.yahoo.mobile.client.android.weather
+yahoo/com.yahoo.mobile.client.android.yahoo		com.yahoo.mobile.client.android.yahoo
+yahoo/com.yahoo.mobile.client.android.yeti		com.yahoo.mobile.client.android.yeti
+yahoo/cricket		com.yahoo.mobile.client.android.cricket
+yahoo/ecauction		com.yahoo.mobile.client.android.ecauction
+yahoo/fantasyfootball		com.yahoo.mobile.client.android.fantasyfootball
+yahoo/finance		com.yahoo.mobile.client.android.finance
+yahoo/flickr		com.yahoo.mobile.client.android.flickr
+yahoo/mail		com.yahoo.mobile.client.android.mail
+yahoo/messenger		com.yahoo.mobile.client.android.im
+yahoo/search		com.yahoo.mobile.client.android.search
+yahoo/weather		com.yahoo.mobile.client.android.weather
+yahoo/yahoo		com.yahoo.mobile.client.android.yahoo
+yahoo/yeti		com.yahoo.mobile.client.android.yeti
+yandexmaps		ru.yandex.yandexmaps,ru.yandex.yandexnavi,ru.yandex.searchplugin
+yandexnavi		ru.yandex.yandexnavi
+yanosik-new		pl.neptis.yanosik.mobi.android
+yello.csv	k	de.yellostrom
+yinghe		com.yinghe
+Yingyonghui		com.yingyonghui.market
+YinyuetaiVideo		com.yinyuetai.ui
+yixia		com.yixia.videoeditor.sina
+Yixin		im.yixin
+YMusic	k	com.kapp.youtube.final
+Yogiplay		com.yogiplay.yogiplayparentcenter
+yoosee		com.yoosee
+youba_ring		com.youba.ringtones
+youba_ring_temp		com.youba.ringtones
+youcut	k	com.camerasideas.trimmer
+Youdao		com.youdao.dict,com.youdao.translator
+youku		com.youku.phone,com.youku.pad
+youku/paike		com.youku.paike
+youlu		com.youlu
+Youni		com.snda.youni
+Youni_Downloads		com.snda.youni
+YourQuote	k	in.yourquote.app
+YouShow/com.clov4r.android.nil		com.clov4r.android.nil
+YoWindow		yo.app
+YuzuBrowser	k	jp.hazuki.yuzubrowser
+z7logs		com.outlook.Z7
+ZAKER		com.myzaker.zaker_phone_smartbar,com.myzaker.ZAKERShopping,com.myzaker.ZAKER_Phone,com.myzaker.ZAKER_HD
+zalo		com.zing.zalo
+zapya		com.dewmobile.kuaiya,com.dewmobile.kuaiya.play
+ZBeautyCamera		com.jb.beautycam
+ZCamera		com.jb.zcamera
+zdclock		com.zdworks.android.zdclock
+zedge	k	net.zedge.android
+Zedge2	k	net.zedge.android
+Zello		com.loudtalks
+ZeptoLab		com.zeptolab.monsters.paid.nook,com.zeptolab.timetravel.paid.google,com.zeptolab.ctr.ads,com.zeptolab.timetravel.free.google,com.zeptolab.cuttheropexmas.google,com.zeptolab.ctrexperiments.google.paid,com.zeptolab.ctrexperiments.ads,com.zeptolab.ctr.paid,com.zeptolab.ctr.hd.google.paid,com.zeptolab.ctrexperiments.hd.google.paid
+ZhuiShuShenQi		com.ushaqi.zhuishushenqi
+zhwyd_manke		cn.manke.client
+Zing TV		com.zing.tv3
+ZingMe		me.zing.vn
+ZingMp3	k	mp3.zing.vn
+zingnews		com.zing.zingnews
+ZipMeupdate.zip	k	zip.me
+Zipper		org.joa.zipperplus7,org.joa.zipperplus7v2_x86,org.joa.zipperplus,org.joa.zipperplus_x86,org.joa.zipperplus7v2
+ZombieBooth	k	com.motionportrait.ZombieBooth
+zoomCamera	k	ar.com.moula.zoomcamera,ar.com.moula.zoomcamerapro
+ZooperWidget		com.mycolorscreen.themer,org.zooper.zwpro,org.zooper.zwfree
+ZWUtilities		de.thinkkwer.zwutilities
+zzenglish		com.zzenglish.client
+Сбербанк	k	ru.sberbankmobile
+Удалить нежелательный объект	k	vn.remove.photo.content
+便签	ck	com.oneplus.note
+星空视频壁纸		yyc.xk
+漫画吧		iMan.Hua
+百度网盘下载		com.baidu.netdisk,com.baidu.netdisk_sony,com.baidu.netdisk_ss,com.baidu.netdisk.xiaomi.appunion
+脚本	k	org.autojs.autojs
+腾讯动漫	k	com.qq.ac.android

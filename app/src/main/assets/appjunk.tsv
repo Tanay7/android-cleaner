@@ -1,0 +1,144 @@
+ads	tencent/MicroMsg/sns_ad_landingpages/|tencent/MicroMsg/hbstoryvideo/|com.tencent.mm/MicroMsg/sns_ad_landingpages/|com.tencent.mm/MicroMsg/hbstoryvideo/			
+ads	MidasOversea/			^(?>MidasOversea/)(.+?)$
+ads	.bmob/			^(?>\.bmob/)(.+?)$
+ads	TouchPal2015/plugin_cache			^(?:TouchPal2015/plugin_cache/)(?:.+?)$
+ads	TouchPal2015/plugin_cache			^(?:TouchPal2015/plugin_cache/)(?:.+?)$
+ads	._sdk_ruuid			^(?:\._sdk_ruuid)$
+ads	.appodeal			^(?:\.appodeal)$
+ads	data/.push_deviceid|data/.push_udid			^(?:data/\.push_deviceid)$^(?:data/\.push_udid)$
+ads	tencent/beacon/			^(?>tencent/beacon/)(.+?)$
+ads	.sysdv/			^(?>.sysdv/)(.+?)$
+logs		Splashtop.log.		^(?:Splashtop\.log\.[0-9]+?)$
+logs	yahoo/atom/Debug/|yahoo/mail/Debug/|yahoo/weather/Debug/|yahoo/yeti/Debug/|yahoo/ecauction/Debug/|yahoo/fantasyfootball/Debug/|yahoo/search/Debug/|yahoo/finance/Debug/|yahoo/im/Debug/|yahoo/flickr/Debug/|yahoo/cricket/Debug/|yahoo/com.yahoo.mobile.client.android			^(?:yahoo/[\w.]+/Debug/)([\W\w]+)$
+logs	tapatalkLog/			^(?:tapatalkLog/)([0-9\-]+?Log.txt)$
+logs	amazonmp3/temp/			^(?:amazonmp3/temp/)(log.txt)$^(?:amazonmp3/temp/)(AMPmetrics_v2.txt)$
+logs	com.kanjian.radio_			^(?>com\.kanjian\.radio_[0-9]+?\.log)$
+logs	mobilecare/			^(?:mobilecare/)(update.log)$^(?:mobilecare/)(screen_shot.log)$
+logs	FrostWire/.azureus/logs/			^(?:FrostWire/\.azureus/logs/)(debug_.\.log)$^(?:FrostWire/\.azureus/logs/)(UPnP_.\.log)$
+logs		btsnoop_hci.log		^(?:btsnoop_hci.log(?:\.last)?)$
+logs	MaleWorkout/crash/			^(?:MaleWorkout/crash/)(.+?)$
+logs	archos_debug/			^(?:archos_debug/)(.+?)$
+logs	tencent/MicroMsg/			^(?>tencent/MicroMsg/crash/)(.+?)$^(?>tencent/MicroMsg/xlog/)(.+?)$^(?>tencent/MicroMsg/locallog/)(.+?)$^(?>tencent/MicroMsg/watchdog/)(.+?)$^(?>tencent/MicroMsg/failmsgfilecache/)(.+?)$^(?>tencent/MicroMsg/)(FTS5IndexMicroMsgInfo.txt)$^(?>tencent/MicroMsg/[0-9a-z-]{32}/logcat/)(?>.+)
+logs	AirDroid			^(?>AirDroid/exception\.log)$
+logs	tencent/wns/EncryptLogs/			^(?>tencent/wns/EncryptLogs/[\w\.]+/)(.+?)$
+logs	tencent/msflogs/			^(?>tencent/msflogs/(?>\w+/){3})(.+?)$
+logs	log/GearLog/			^(?:log/GearLog/)(.+?)$
+logs	log/0_com.samsung.android.bixby.service			^(?:log/)(0_com\.samsung\.android\.bixby\.service.+?)$
+logs	wifi_config.log			^(?:wifi_config\.log)$
+logs	ICBCWAPLog/			^(?:ICBCWAPLog/)(.+?)$
+logs	vmlog/			^(?:vmlog/)(.+?)$
+logs	log.txt			^(?:log\.txt)$
+logs	Pictures/Microsoft Edge feedback			^(?:Pictures/Microsoft Edge feedback(?: \(\d+\))?.jpg)$
+logs	Android/flyme_sync_sdk_log			^(?:Android/flyme_sync_sdk_log.txt(/.+?)?)$
+logs	KaerosLogs			^(?:KaerosLogs/)(.+?)$
+logs	sogou			^(?:sogou/corelog/)(.+?)$
+logs	logger/logs_			^(?:logger/logs_\d+.csv)$
+logs	MIUI/debug_log/			^(?:MIUI/debug_log/)(.+?)$
+logs	debuglogger			^(?:debuglogger/)(.+?)$
+logs	Android/contacts_db_log.txt			^Android/contacts_db_log\.txt$
+logs	PPS/			^PPS/.+?\.txt$
+logs	Download/crash_log			^Download/crash_log_\d+\.txt$
+logs	netease/cloudmusic/Stacktrace/|com.netease.cloudmusic/files/Stacktrace/			
+cache	unigine_oilrush/			^(?:unigine_oilrush/game\.cache)$^(?:unigine_oilrush/menu\.cache)$^(?:unigine_oilrush/log\.html)$
+cache	.aptoide/			^(?:\.aptoide/icons/)(.+?)$^(?:\.aptoide/apks/)(.+?\.apk)$
+cache	FrostWire/.image_cache/			^(?:FrostWire/\.image_cache/)([\W\w]+)$
+cache	Wallbase/.WallbaseCache/			^(?:Wallbase/\.WallbaseCache/)([\W\w]+)$
+cache	com.facebook.katana/fb_temp/			^(?:com\.facebook\.katana/fb_temp/)(\.facebook_[0-9]+\.jpg)$
+cache	.facebook_cache/			^(?:\.facebook_cache/)([\W\w]+)$
+cache	com.facebook.orca/fb_temp/			^(?:com\.facebook\.orca/fb_temp/)(\.facebook_[0-9]+\.jpg)$
+cache	.facebook_cache/			^(?:\.facebook_cache/)([\W\w]+)$
+cache	.antutu/benchmark/avatars/			^(?:\.antutu/benchmark/avatars/)(.+?)$
+cache	.antutu/benchmark/avatars/			^(?:\.antutu/benchmark/avatars/)(.+?)$
+cache	Audials/temporary/			^(?:Audials/temporary/)(.+?)$
+cache	FlightRadar24/Alerts/			^(?:FlightRadar24/Alerts/)([0-9]{10})$
+cache	.polaris_temp			^(\.polaris_temp/)(.+?)$
+cache	Turbo Client/temp/			^(?:Turbo Client/temp/)(.+?)$
+cache	yahoo/mail/imgCache/			^(?:yahoo/mail/imgCache/)([\W\w]+)$
+cache	.eFile_trash/			^(?:\.eFile_trash/)([\W\w]+)$
+cache	.QQMovieTicket/.cache/			^(?:\.QQMovieTicket/\.cache/)([\W\w]+)$
+cache	.lbsGo/avatar_cache/			^(?:\.lbsGo/avatar_cache/)([\W\w]+)$
+cache	wuba/jiaoyou/			^(?:wuba/jiaoyou/casheimage/)([\W\w]+)$
+cache	Skitch/Temp/			^(?:Skitch/Temp/)([\W\w]+)$
+cache	yahoo/weather/imgCache/			^(?:yahoo/weather/imgCache/)([\W\w]+)$
+cache		cache/mc.json		^(?:cache/)(mc.json)$
+cache	Pictures/perfectscreenshot_tmp/		.nomedia	^(?:Pictures/perfectscreenshot_tmp/)([\W\w]+)$
+cache	Magix/.tmp/			^(?:Magix/\.tmp/)([\W\w]+)$
+cache	amazonmp3/temp/			^(?:amazonmp3/temp/)([\W\w]+)$
+cache	.EveryplayCache/com.jundroo.SimplePlanes			^(?>.EveryplayCache/com.jundroo.SimplePlanes)([\W\w]+)$
+cache	.PolarisViewer4/polarisTemp/			^(?>\.PolarisViewer4/polarisTemp/)(.+?)$
+cache	.estrongs/dianxin/notify			^(?>\.estrongs/dianxin/notify/.cache/)(.+?)$
+cache	.estrongs/.app_icon_back			^(?>\.estrongs/\.app_icon_back/)(.+?)$
+cache	dianxin/notify			^(?>dianxin/notify/.cache/)(.+?)$
+cache	.BD_SAPI_CACHE/			^(?>\.BD_SAPI_CACHE/)(.+?)$
+cache	.EveryplayCache/images/		.nomedia	^(?>\.EveryplayCache/images/)(.+?)$
+cache	.face/		.nomedia	^(?>\.face/)(.+?)$
+cache	cabotEL.log			^(cabotEL\.log)$
+cache	motionstills/warp_grid_cache		.nomedia	^(?:motionstills/warp_grid_cache/)(.+?)$
+cache	.fotadownload/			^(?:.fotadownload/)(.+?)$
+cache	UCDownloads/video/.apolloCache|UCDownloadsPad/video/.apolloCache			^(?:UCDownloads(?:Pad)?/video/.apolloCache/)(.+?)$
+cache	supercache			^(?:supercache/)(.+?)$
+cache	Download/|.crdownload			^(?:Download/)(.+?.crdownload)$
+cache	Keerby/FormatFactory/tmp/			^(?>Keerby/FormatFactory/tmp/)(.+?)$
+cache	LocalKingMapTempN5/			^(?>LocalKingMapTempN5/)(.+?)$
+cache	WhatsApp/.Shared/			^(?>WhatsApp/\.Shared/)(.+?)$
+cache	WhatsApp Business/.Shared/			^(?>WhatsApp Business/\.Shared/)(.+?)$
+cache	tencent/MicroMsg/|VideoCache/com.tencent.mm/|tencent/assistant/|com.tencent.mm/MicroMsg/|com.tencent.mm/assistant/			^(?>VideoCache/com.tencent.mm/)(.+?)$^(?>tencent/MicroMsg/CheckResUpdate/)(.+?)$^(?>tencent/MicroMsg/WebviewCache/)(.+?)$^(?>tencent/MicroMsg/Cache/)(.+?)$^(?>tencent/MicroMsg/wxacache/)(.+?)$^(?>tencent/MicroMsg/wxafiles/)(.+?)$^(?>tencent/MicroMsg/wxvideocache/)(.+?)$^(?>tencent/MicroMsg/wxanewfiles/)(.+?)$^(?>tencent/MicroMsg/wxvideotmp/)(.+?)$^(?>tencent/MicroMsg/.tmp/)(.+?)$^(?>tencent/MicroMsg/CDNTemp/)(.+?)$^(?>tencent/MicroMsg/FailMsgFileCache/)(.+?)$^(?>tencent/MicroMsg/diskcache/)(.+?)$^(?>tencent/MicroMsg/)([0-9a-z-]{32}temp[\d]{13})$^(?>tencent/MicroMsg/[0-9a-z-]{32}/brandicon/)(?>.+)^(?>tencent/MicroMsg/[0-9a-z-]{32}/openapi_cache/)(?>.+)^(?>tencent/MicroMsg/[0-9a-z-]{32}/cdn/download/)(?>.+)^(?>tencent/MicroMsg/emoji/cover/)(?>.+)^(?>tencent/MicroMsg/mmslot/webcached/)(?>.+)^(?>tencent/assistant/cache/)(.+?)$^(?>tencent/assistant/tmp/)(.+?)$^(?>tencent/assistant/thumbnailcache/)(.+?)$^(?>com.tencent.mm/MicroMsg/CheckResUpdate/)(.+?)$^(?>com.tencent.mm/MicroMsg/WebviewCache/)(.+?)$^(?>com.tencent.mm/MicroMsg/Cache/)(.+?)$^(?>com.tencent.mm/MicroMsg/wxacache/)(.+?)$^(?>com.tencent.mm/MicroMsg/wxafiles/)(.+?)$^(?>com.tencent.mm/MicroMsg/wxvideocache/)(.+?)$^(?>com.tencent.mm/MicroMsg/wxanewfiles/)(.+?)$^(?>com.tencent.mm/MicroMsg/wxvideotmp/)(.+?)$^(?>com.tencent.mm/MicroMsg/.tmp/)(.+?)$^(?>com.tencent.mm/MicroMsg/CDNTemp/)(.+?)$^(?>com.tencent.mm/MicroMsg/FailMsgFileCache/)(.+?)$^(?>com.tencent.mm/MicroMsg/diskcache/)(.+?)$^(?>com.tencent.mm/MicroMsg/)([0-9a-z-]{32}temp[\d]{13})$^(?>com.tencent.mm/MicroMsg/[0-9a-z-]{32}/brandicon/)(?>.+)^(?>com.tencent.mm/MicroMsg/[0-9a-z-]{32}/openapi_cache/)(?>.+)^(?>com.tencent.mm/MicroMsg/[0-9a-z-]{32}/cdn/download/)(?>.+)^(?>com.tencent.mm/MicroMsg/emoji/cover/)(?>.+)^(?>com.tencent.mm/MicroMsg/mmslot/webcached/)(?>.+)^(?>com.tencent.mm/assistant/cache/)(.+?)$^(?>com.tencent.mm/assistant/tmp/)(.+?)$^(?>com.tencent.mm/assistant/thumbnailcache/)(.+?)$
+cache	.newsbreak/image/			^(?>\.newsbreak/image/)(.+?)$
+cache	.sems/			^(?>\.sems/)(.+?)$
+cache	qpython/log/|qpython/cache/			^(?>qpython/log/)(.+?)$^(?>qpython/cache/)(.+?)$
+cache	VMOSfiletransferstation/			^(?>VMOSfiletransferstation/)(.+?)$
+cache	.vkontakte/autoplay_gif_cache			^(?>\.vkontakte/autoplay_gif_cache)$
+cache	.tmp			^(?:\.tmp[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89aAbB][a-f0-9]{3}-[a-f0-9]{12})$
+cache	video.like/nerv-cache			^(?>video.like/nerv-cache/)(.+?)$
+cache	Lumii/.tattooTemp			^(?>Lumii/\.tattooTemp/)(.+?)$
+cache	Photo Editor/.brush/|Photo Editor/.neon/|Photo Editor/.mosaic/|Photo Editor/.lightfx/|Photo Editor/.filter/|Photo Editor/.edited_photo/|Photo Editor/.eraser/|Photo Editor/.sticker/|Photo Editor/.bg/			^(?>Photo Editor/\.brush)(.+?)$^(?>Photo Editor/\.neon)(.+?)$^(?>Photo Editor/\.mosaic)(.+?)$^(?>Photo Editor/\.lightfx)(.+?)$^(?>Photo Editor/\.filter)(.+?)$^(?>Photo Editor/\.edited_photo)(.+?)$^(?>Photo Editor/\.eraser)(.+?)$^(?>Photo Editor/\.sticker)(.+?)$^(?>Photo Editor/\.bg)(.+?)$
+cache	DCIM/Auto Photo Cut Paste/.temp/			^(?>DCIM/Auto Photo Cut Paste/\.temp/)(.+?)$
+cache	DCIM/Cut Paste Frames/.temp/			^(?>DCIM/Cut Paste Frames/\.temp/)(.+?)$
+cache	Body Editor/.cache/|Body Editor/.bg/|Body Editor/.filter/|Body Editor/.font/|Body Editor/.sticker/|Body Editor/.tattooTemp/			^(?>Body Editor/\.cache/)(.+?)$^(?>Body Editor/\.bg/)(.+?)$^(?>Body Editor/\.filter/)(.+?)$^(?>Body Editor/\.font/)(.+?)$^(?>Body Editor/\.sticker/)(.+?)$^(?>Body Editor/\.tattooTemp/)(.+?)$
+cache	Pictures/.WebImages/			^(?>Pictures/\.WebImages/)(?:.+?)$
+cache	removertemp			^(?>removertemp/)(?:.+?)$
+cache	ZCamera/image/cache/			^(?>ZCamera/image/cache/)(?:.+?)$
+cache	.InstagramLive/tmp_			^(?>\.InstagramLive/)(?:tmp_.+?)$
+cache	AlbumCache/			^(?>AlbumCache/)(?:.+?)$
+cache	.dygameres.apps/game_res/3rd/icon/			^(?>\.dygameres.apps/game_res/3rd/icon/)(?:.+?)$
+cache	newone.png			^(?>newone.png)$
+cache	ZBeautyCamera/image/cache/			^(?>ZBeautyCamera/image/cache/)(?:.+?)$
+cache	.temp.jpg			^(?>\.temp\.jpg)$
+cache	MovieRideFXtmp.mp4			^(?>MovieRideFXtmp\.mp4)$
+cache	FightBattle/.smalltemp|FightBattle/.temp			^(?>FightBattle/.temp\d*?\.jpg)$^(?>FightBattle/.smalltemp\d*?\.jpg)$
+cache	DCIM/Creative/temp			^(?:DCIM/Creative/temp/)(.+?)$
+cache	MIUI/Gallery/cloud/.cache/			^(?:MIUI/Gallery/cloud/.cache/)(.+?)$
+cache	TinnyGIFMaker/GIF/.temp			^(?:TinnyGIFMaker/GIF/\.temp/)(.+?)$
+cache	.Android/.data/com.visky.gallery.data/.data/.secure/.cache			^(?:\.Android/\.data/com\.visky\.gallery\.data/\.data/\.secure/\.cache/)(.+?)$
+cache	Movies/Vimages/.data			^(?:Movies/Vimages/.data/)(.+?)$
+cache	Download/MiuiFastConnect			^(?:Download/MiuiFastConnect/)(.+?)$
+cache	com.eg.android.AlipayGphone/files/multimedia/|alipay/com.eg.android.AlipayGphone/nebulaDownload/downloads/|alipay/com.eg.android.AlipayGphone/openplatform/downloads/|alipay/multimedia/			^com.eg.android.AlipayGphone/files/multimedia/[0-9a-z]+?/[0-9a-z]{2}/.+?^alipay/com.eg.android.AlipayGphone/nebulaDownload/downloads/.+?$^alipay/com.eg.android.AlipayGphone/openplatform/downloads/.+?$^alipay/multimedia/[0-9a-z]+?/[0-9a-z]{2}/.+?$
+cache	com.jingdong.app.mall/files/image/|JDIM/cache/image/		.nomedia	
+cache	com.suning.mobile.ebuy/files/Pictures/cache/|oneplayer/.local/			
+cache	SHAREit/.status/|SHAREit Lite/.status/|SHAREit Premium/.status/			
+cache	WhatsApp/Media/.Links/			^(?>WhatsApp/Media/\.Links/)(.+?)$
+cache	WhatsApp Business/Media/.Links/			^(?>WhatsApp Business/Media/\.Links/)(.+?)$
+cache	LocalKingMapN5/			^(?>LocalKingMapN5/)(.+?)$
+cache	inshot/.sound/			^(?>inshot/\.sound/)(.+?)$
+cache	Books/cr3_manual_			^Books/cr3_manual_.+?\.fb2$
+cache	.estrongs/.app_icon_back			^\.estrongs/\.app_icon_back/.+?$
+cache	SHAREit/.offline/|SHAREit Lite/.offline/|SHAREit Premium/.offline/			
+thumbs	.FX/CloudThumbnail/			^(?:\.FX/CloudThumbnail/)(.+?)$
+thumbs	.FX/ImageThumbnail/			^(?:\.FX/ImageThumbnail/)(.+?)$
+thumbs	infzm/thumb_image/			^(?:infzm/thumb_image/)([\W\w]+)$
+thumbs	kascend/videoshow/.thumbcache/			^(?:kascend/videoshow/\.thumbcache/)([\W\w]+)$
+thumbs	Walloid/.Thumbnail/			^(?:Walloid/\.Thumbnail/)([\W\w]+)$
+thumbs	.thumbnails/		.nomedia	^(?:\.thumbnails/.+?/)(.+?)$
+thumbs	MIUI/music/album/.player_thumb			^(?:MIUI/music/album/\.player_thumb/)(.+?)$
+thumbs	MIUI/Video/thumb/			^(?:MIUI/Video/thumb/)(.+?)$
+thumbs	SHAREit/.thumbnails/|SHAREit Lite/.thumbnails/|SHAREit Premium/.thumbnails/|SHAREit/.mediathumbs/|SHAREit Lite/.mediathumbs/|SHAREit Premium/.mediathumbs/			
+cache	RecycleBin/			^(?:RecycleBin/)(.+?)$
+cache	.$recycle_bin$			^(?:\.\$recycle_bin\$/)(.+?)$
+cache	.recycle/			^(?:\.recycle/)(.+?)$
+cache	.SFM_trash/			^(?:\.SFM_trash/)(.+?)$
+cache	MIUI/Gallery/cloud/.trashBin			^(?:MIUI/Gallery/cloud/\.trashBin/)(.+?)$
+cache	.Android/.data/com.visky.gallery.data/.data/.secure/.recyclebin			^(?:\.Android/\.data/com\.visky\.gallery\.data/\.data/\.secure/\.recyclebin/)(.+?)$
+cache	.FileManagerRecycler			^(?:\.FileManagerRecycler/)(.+?)$
+cache	.$Trash$			^(?:\.\$Trash\$/)(.+?)$
+cache	.FilesByGoogleTrash			^(?:\.FilesByGoogleTrash/)(.+?)$
+cache	.estrongs/recycle/			^(?:\.estrongs/recycle/)(.+?)$

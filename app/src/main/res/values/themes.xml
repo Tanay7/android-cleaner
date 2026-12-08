@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 15+ always draws apps edge to edge: the bars are transparent and the screens pad themselves. -->
+    <style name="Base.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+        <item name="android:alertDialogTheme">@style/AppDialog.Light</item>
+        <item name="android:popupMenuStyle">@style/AppPopup</item>
+        <item name="cStroke">1dp</item>
+        <item name="cOnPrimary">#FFFFFFFF</item>
+        <item name="android:colorPrimary">?attr/cPrimary</item>
+        <item name="android:colorAccent">?attr/cPrimary</item>
+        <item name="android:colorControlActivated">?attr/cPrimary</item>
+        <item name="android:colorControlHighlight">?attr/cRipple</item>
+        <item name="android:windowBackground">?attr/cBg</item>
+        <item name="android:colorBackground">?attr/cBg</item>
+        <item name="android:textColorPrimary">?attr/cText</item>
+        <item name="android:textColorSecondary">?attr/cText2</item>
+        <item name="android:textColorHint">?attr/cText3</item>
+    </style>
+    <style name="Base.Dark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+        <item name="android:alertDialogTheme">@style/AppDialog.Dark</item>
+        <item name="android:popupMenuStyle">@style/AppPopup</item>
+        <item name="cStroke">1dp</item>
+        <item name="cOnPrimary">#FFFFFFFF</item>
+        <item name="android:colorPrimary">?attr/cPrimary</item>
+        <item name="android:colorAccent">?attr/cPrimary</item>
+        <item name="android:colorControlActivated">?attr/cPrimary</item>
+        <item name="android:colorControlHighlight">?attr/cRipple</item>
+        <item name="android:windowBackground">?attr/cBg</item>
+        <item name="android:colorBackground">?attr/cBg</item>
+        <item name="android:textColorPrimary">?attr/cText</item>
+        <item name="android:textColorSecondary">?attr/cText2</item>
+        <item name="android:textColorHint">?attr/cText3</item>
+    </style>
+
+    <!-- Kraft paper (Budget Tracker's background 47) with its matching accent, Coffee. -->
+    <style name="Theme.Cleaner.Kraft" parent="Base.Light">
+        <item name="cBg">#FFCEBD96</item>
+        <item name="cSurface">#FFDDD0B4</item>
+        <item name="cSurface2">#FFC4B083</item>
+        <item name="cOutline">#FFB29966</item>
+        <item name="cText">#FF2A2016</item>
+        <item name="cText2">#FF4F3E2C</item>
+        <item name="cText3">#FF756149</item>
+        <item name="cDanger">#FF8A2710</item>
+        <item name="cSuccess">#FF335212</item>
+        <item name="cWarning">#FF6B4200</item>
+        <item name="cInfo">#FF4E407F</item>
+        <item name="cNavBar">#FFDDD0B4</item>
+        <item name="cSnackbar">#FF3B2E21</item>
+        <item name="cSnackbarText">#FFDDD0B4</item>
+        <item name="cTrack">#FFBBA472</item>
+        <item name="cPrimary">#FF92400E</item>
+        <item name="cPrimaryContainer">#3892400E</item>
+        <item name="cRipple">#2992400E</item>
+        <item name="cHeroStart">#FF92400E</item>
+        <item name="cHeroEnd">#FF7C2D12</item>
+    </style>
+
+    <!-- Walnut, the dark companion (Budget Tracker's background 11) with its accent, Ochre. -->
+    <style name="Theme.Cleaner.Walnut" parent="Base.Dark">
+        <item name="cBg">#FF1B1814</item>
+        <item name="cSurface">#FF25211B</item>
+        <item name="cSurface2">#FF302A22</item>
+        <item name="cOutline">#FF3B342A</item>
+        <item name="cText">#FFF1E8D6</item>
+        <item name="cText2">#FFC4B79F</item>
+        <item name="cText3">#FF8D816D</item>
+        <item name="cDanger">#FFF08A6C</item>
+        <item name="cSuccess">#FF9DC77F</item>
+        <item name="cWarning">#FFE3B457</item>
+        <item name="cInfo">#FFB6A9E6</item>
+        <item name="cNavBar">#FF211D18</item>
+        <item name="cSnackbar">#FFEFE5D2</item>
+        <item name="cSnackbarText">#FF1B1814</item>
+        <item name="cTrack">#FF3A332A</item>
+        <item name="cPrimary">#FFA0680C</item>
+        <item name="cPrimaryContainer">#38A0680C</item>
+        <item name="cRipple">#29A0680C</item>
+        <item name="cHeroStart">#FFA0680C</item>
+        <item name="cHeroEnd">#FF6B4A0C</item>
+    </style>
+
+    <!-- Photo Cleaner's window: Kraft until it reads the app's choice (it sets Walnut itself when that's chosen). -->
+    <style name="Theme.Cleaner.Photo" parent="Theme.Cleaner.Kraft" />
+
+    <style name="AppDialog.Light" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">?attr/cPrimary</item>
+        <item name="android:colorControlActivated">?attr/cPrimary</item>
+        <item name="android:colorBackground">?attr/cSurface</item>
+        <item name="android:textColorPrimary">?attr/cText</item>
+        <item name="android:textColorSecondary">?attr/cText2</item>
+    </style>
+    <style name="AppDialog.Dark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">?attr/cPrimary</item>
+        <item name="android:colorControlActivated">?attr/cPrimary</item>
+        <item name="android:colorBackground">?attr/cSurface</item>
+        <item name="android:textColorPrimary">?attr/cText</item>
+        <item name="android:textColorSecondary">?attr/cText2</item>
+    </style>
+    <style name="AppPopup" parent="@android:style/Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup</item>
+    </style>
+</resources>
