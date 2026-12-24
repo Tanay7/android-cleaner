@@ -1,7 +1,7 @@
 package io.github.tanay7.cleaner.ui
 
+import android.os.SystemClock
 import android.view.View
-import android.widget.LinearLayout
 import android.widget.ListView
 import io.github.tanay7.cleaner.R
 import io.github.tanay7.cleaner.core.Fmt
@@ -9,14 +9,12 @@ import io.github.tanay7.cleaner.sys.AppRow
 import io.github.tanay7.cleaner.sys.Apps
 import io.github.tanay7.cleaner.sys.Jobs
 import io.github.tanay7.cleaner.sys.Prefs
-import io.github.tanay7.cleaner.sys.Storage
 
 /** Your apps by size, cache or how long ago you used them: open their page in Settings, or uninstall them. */
 class AppsPage(a: MainActivity) : Page(a) {
     private lateinit var listView: ListView
     private val rows = Rows()
     private var built: Any? = null
-    private var version = 0
     private val prefs = Prefs(a)
 
     override fun title() = "Apps"
@@ -31,27 +29,29 @@ class AppsPage(a: MainActivity) : Page(a) {
         listView.setPadding(dp(16), dp(4), dp(16), dp(24) + a.pageBottomInset)
     }
 
-    override fun actions(bar: LinearLayout) {
+    override fun actions() {
         // Without usage access there's nothing to sort by but the name, which is how the list is then.
-        if (Storage.hasUsage(a)) a.addAction(bar, R.drawable.ic_sort, "Sort") { v ->
-            a.itemMenu(v, SORTS.mapIndexed { i, s -> s to { prefs.appSort = i; changed() } })
+        if (a.usage) a.addAction(R.drawable.ic_sort, "Sort") { v ->
+            a.itemMenu(v, SORTS.mapIndexed { i, s -> s to { prefs.appSort = i; refresh() } })
         }
     }
 
     override fun shown() {
-        // Sizes change as apps run, and apps come and go: read again when the tab opens (not more than every 20 s).
-        if (Jobs.apps == null || android.os.SystemClock.elapsedRealtime() - Jobs.appsAt > 20_000) Jobs.loadApps(a)
+        // Sizes change as apps run: read again when the tab opens (not more than every 20 s), and at once when usage
+        // access was just given and no size is known yet.
+        val apps = Jobs.apps
+        if (apps == null || SystemClock.elapsedRealtime() - Jobs.appsAt > 20_000 || (a.usage && apps.none { it.appBytes >= 0 })) Jobs.loadApps(a)
     }
 
     override fun scrollToTop() = listView.smoothScrollToPosition(0)
 
     override fun refresh() {
         view()
-        val key = listOf(Jobs.apps, Jobs.appsLoading && Jobs.apps == null, Storage.hasUsage(a), prefs.appSort, prefs.systemApps, version)
+        val usage = a.usage
+        val key = listOf(Jobs.apps, usage, prefs.appSort, prefs.systemApps)
         if (key == built) return
         built = key
         val out = ArrayList<Any>()
-        val usage = Storage.hasUsage(a)
         if (!usage) out += block(Kit.card(a).apply {
             addView(Kit.header(a, "See what each app takes"))
             addView(Kit.text(a, "Allow usage access to see each app's size and cache, and when you last used it. Lean Cleaner only reads these numbers.", 14f, R.color.text2))
@@ -82,7 +82,7 @@ class AppsPage(a: MainActivity) : Page(a) {
             prefs.systemApps = !prefs.systemApps
             Jobs.apps = null
             Jobs.loadApps(a)
-            changed()
+            refresh()
         })
         totals.addView(buttons)
         out += block(totals, 4, 12)
@@ -121,11 +121,6 @@ class AppsPage(a: MainActivity) : Page(a) {
         e += "App info (clear cache or storage)" to { a.startSafely(Apps.detailsIntent(r.pkg)) }
         if (!r.system) e += "Uninstall" to { a.startSafely(Apps.uninstallIntent(r.pkg)) }
         a.itemMenu(anchor, e)
-    }
-
-    private fun changed() {
-        version++
-        refresh()
     }
 
     companion object {

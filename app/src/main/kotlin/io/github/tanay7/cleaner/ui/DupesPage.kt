@@ -27,6 +27,7 @@ class DupesPage(a: MainActivity) : Page(a) {
     private val working by lazy { Working(a) }
     private var groupsShown = 100
     private var version = 0
+    private var looking = false
     private var built: Any? = null
     private val prefs = Prefs(a)
 
@@ -59,12 +60,12 @@ class DupesPage(a: MainActivity) : Page(a) {
         listView.setPadding(dp(16), dp(4), dp(16), dp(96) + a.pageBottomInset)
     }
 
-    override fun actions(bar: LinearLayout) {
+    override fun actions() {
         if (!hasFiles()) return
-        if (Jobs.findingDupes) a.addAction(bar, R.drawable.ic_close, "Stop looking") { Jobs.stopDupes() }
+        if (Jobs.findingDupes) a.addAction(R.drawable.ic_close, "Stop looking") { Jobs.stopDupes() }
         else if (Jobs.dupes != null && !Jobs.cleaning) {
-            a.addAction(bar, R.drawable.ic_history, "Look again") { Jobs.findDupes(a) }
-            a.addAction(bar, R.drawable.ic_select_all, "Tick") { v -> tickMenu(v) }
+            a.addAction(R.drawable.ic_history, "Look again") { Jobs.findDupes(a) }
+            a.addAction(R.drawable.ic_select_all, "Tick") { v -> tickMenu(v) }
         }
     }
 
@@ -76,6 +77,7 @@ class DupesPage(a: MainActivity) : Page(a) {
         if (key != built) {
             built = key
             build()
+            updateBottom()
         }
         val f = Jobs.dupeFinder
         if (f != null) {
@@ -87,7 +89,6 @@ class DupesPage(a: MainActivity) : Page(a) {
             working.set("Deleting copies…", "${Fmt.number(Jobs.cleanDone.toLong())} of ${Fmt.count(Jobs.cleanTotal, "copy", "copies")}",
                 if (Jobs.cleanTotal > 0) Jobs.cleanDone.toFloat() / Jobs.cleanTotal else -1f, null)
         }
-        updateBottom()
     }
 
     private fun build() {
@@ -211,7 +212,7 @@ class DupesPage(a: MainActivity) : Page(a) {
             return
         }
         bottom.visibility = View.VISIBLE
-        // As Jobs.dupesToDelete counts them, less its look at the disk (that's done when you delete).
+        // As DupeGroup.deletable counts them, less its look at the disk (that's done when you delete).
         var n = 0
         var bytes = 0L
         var blocked = 0
@@ -233,9 +234,21 @@ class DupesPage(a: MainActivity) : Page(a) {
         deleteButton.alpha = if (can) 1f else 0.5f
     }
 
+    /** Looks at every copy that stays first (off the main thread), so what it asks about is what goes. */
     private fun deleteTicked() {
-        val del = Jobs.dupesToDelete()
-        if (del.isEmpty()) return
+        if (looking) return
+        looking = true
+        Bg.run({ Jobs.dupesToDelete() }) { del ->
+            looking = false
+            if (!a.isFinishing && !a.isDestroyed) ask(del.orEmpty())
+        }
+    }
+
+    private fun ask(del: List<Item>) {
+        if (del.isEmpty()) {
+            a.snack("The copies that would stay are gone or changed: look again")
+            return
+        }
         val bytes = del.sumOf { it.size }
         a.confirm("Delete ${Fmt.count(del.size, "copy", "copies")}?",
             "${Fmt.size(bytes)}. One copy of every file stays where it is. " + a.binNote(Jobs.binCount(a, del) { true }, del.size), "Delete") {

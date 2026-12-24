@@ -80,6 +80,11 @@ object Kit {
         typeface = if (bold) medium else Typeface.DEFAULT
     }
 
+    /** Puts [s] in [t], if it isn't there already: setting a text lays the screen out again, even the same text. */
+    fun show(t: TextView, s: CharSequence) {
+        if (!TextUtils.equals(t.text, s)) t.text = s
+    }
+
     fun <T : TextView> single(t: T): T = t.apply {
         isSingleLine = true
         ellipsize = TextUtils.TruncateAt.END

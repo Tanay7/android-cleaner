@@ -36,6 +36,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -529,6 +530,77 @@ class ScreensTest {
             Jobs.cleaning = false
         }
         assertNotNull(Stat.of(Jobs.safeJunk(ctx).first().items.first().path))
+    }
+
+    @Test
+    fun theBarsButtonsStayWhileAJobRuns() {
+        // A job refreshes the screen four times a second: a button made again under your finger never hears it lift.
+        val a = main()
+        a.show(MainActivity.TAB_JUNK)
+        settle()
+        fun button(description: String) = find(a.window.decorView) { it is android.widget.ImageButton && it.contentDescription == description }
+        val tick = button("Tick")
+        val settings = button("Settings")
+        assertNotNull(tick)
+        repeat(3) { Jobs.changed() }
+        assertSame(tick, button("Tick"))
+        assertSame(settings, button("Settings"))
+        // Another tab has others.
+        a.show(MainActivity.TAB_FILES)
+        assertNull(button("Tick"))
+        assertNotNull(button("Sort"))
+        assertNotNull(button("Settings"))
+        // …and while cleaning there's no scan to ask for.
+        Jobs.cleaning = true
+        try {
+            Jobs.changed()
+            assertNull(button("Measure again"))
+        } finally {
+            Jobs.cleaning = false
+        }
+        Jobs.changed()
+        assertNotNull(button("Measure again"))
+    }
+
+    @Test
+    fun whatGoesToTheBinIsSaidInWords() {
+        val a = main()
+        assertEquals("It's deleted for good.", a.binNote(0, 1))
+        assertEquals("They're deleted for good.", a.binNote(0, 5))
+        assertTrue(a.binNote(1, 1).startsWith("It waits in the bin for 1 week"))
+        assertTrue(a.binNote(3, 3).startsWith("They wait in the bin for 1 week"))
+        assertTrue(a.binNote(1, 5).startsWith("1 file of yours waits in the bin for 1 week"))
+        assertTrue(a.binNote(2, 5).startsWith("2 files of yours wait in the bin for 1 week"))
+    }
+
+    @Test
+    fun usageAccessGivenBringsTheSizesAtOnce() {
+        // Read without usage access the apps have no sizes: given it, the list is read again however new it is.
+        Storage.forceUsage = false
+        val a = main()
+        Jobs.apps = listOf(AppRow("com.example.game", "Puzzle Quest", false, "3.2", 0))
+        a.show(MainActivity.TAB_APPS)
+        settle()
+        assertEquals("com.example.game", Jobs.apps!!.single().pkg)
+        Storage.forceUsage = true
+        a.onWindowFocusChanged(true)
+        settle()
+        assertTrue(a.usage)
+        assertTrue("read again", Jobs.apps!!.none { it.pkg == "com.example.game" })
+    }
+
+    @Test
+    fun copiesDeletedElsewhereLeaveTheDuplicates() {
+        val a = main()
+        settle()
+        val pair = Jobs.dupes!!.groups.first { it.files.size == 2 }
+        val groups = Jobs.dupes!!.groups.size
+        a.deleteWithConfirm(listOf(pair.files[1]), "it", { true })
+        (ShadowDialog.getLatestDialog() as AlertDialog).getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+        waitJobs()
+        assertNull(Stat.of(pair.files[1].path))
+        assertEquals(groups - 1, Jobs.dupes!!.groups.size)
+        assertFalse(pair.files[1].path in Jobs.dupeTicked)
     }
 
     @Test

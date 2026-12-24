@@ -1,8 +1,10 @@
 package io.github.tanay7.cleaner.core
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
 import java.nio.file.Files
@@ -42,6 +44,13 @@ class GuardTest {
         assertNotNull(g.check(t.path("Stuff/Keep/a.txt")))
         assertNotNull("holds a protected folder", g.check(t.path("Stuff")))
         assertNull(g.check(t.path("Stuff/Other/b.txt")))
+        // A name that only starts the same is another folder.
+        assertFalse(g.isExcluded(t.path("Stuff/Keepsakes/c.txt")))
+        assertFalse(g.holdsExcluded(t.path("Stuff/Ke")))
+        assertFalse(g.holdsExcluded(t.path("Stu")))
+        assertTrue(g.isExcluded(t.path("Stuff/Keep")) && g.holdsExcluded(t.path("Stuff/Keep")))
+        assertNull("beside the volume, not in it", g.rootOf(t.root + "2/a.txt"))
+        assertNull("the volume itself", g.rootOf(t.root))
     }
 
     @Test

@@ -18,7 +18,7 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 
   | Safe, ticked for you | Look first |
   |---|---|
-  | App junk (SD Maid SE's rules) · Thumbnail caches · Temporary files more than a day old · Logs (never in your own folders) · Junk from computers (Thumbs.db, .DS_Store, \_\_MACOSX…) · Installers of apps you already have installed | Leftovers of removed apps · Empty folders · Android's trash · LOST.DIR fragments · Other installers · Empty files · Old downloads · Chat media ("WhatsApp · Videos", never chat backups) · The bin |
+  | App junk (SD Maid SE's rules) · Thumbnail caches · Temporary files more than a day old · Logs (never in your own folders) · Junk from computers (Thumbs.db, .DS_Store, \_\_MACOSX…) · Installers of apps you already have installed | Leftovers of removed apps · Empty folders · Trash (Android's, other apps' recycle bins, a computer's) · LOST.DIR fragments · Other installers · Empty files · Old downloads · Chat media ("WhatsApp · Videos", never chat backups) · The bin |
 
   You can tick or untick a whole kind or a single item, and open, share or protect any item.
 - **Duplicates**: files of the same size are first compared by samples from their start, middle and end, and then by a SHA-256 hash of all their bytes. In each group every copy is ticked except one. The copy kept is the original: one in the camera folder or your own folders comes before one in Download, a chat app's media or a file named "(1)" or "copy", and after that the oldest copy wins.
@@ -33,11 +33,11 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 
 - **Only shared storage.** Nothing outside the storage volumes is ever touched, and neither is a volume itself.
 - **Android's folders stay.** That means `Android`, `Android/data`, `Android/obb` and `Android/media`, and the standard folders themselves (DCIM, Download, Pictures, Music…). What is *in* them can still be cleaned.
-- **Protected folders** (you add them from any item's menu) are never offered and never deleted, and neither is anything inside them. A folder that holds a protected one is never deleted either.
+- **Protected folders and files** (you add them from any item's menu) are never offered and never deleted, and neither is anything inside them: not as junk, not among the largest files, not as duplicates. A folder that holds a protected one is never deleted either.
 - **Checked again right before deleting.** A file is deleted only if it is still the same file the scan saw, with the same size and the same time. A file that changed since the scan stays. An empty folder goes only if it is still empty.
 - **Links are never followed.** A link is removed as a link, and a path that leads through a link is refused.
 - **Leftovers follow SD Maid SE's rules.** A folder is a leftover only when none of its owners is installed and nothing in it belongs to an installed app. Folders that may hold your own work, or that several apps share, are offered only when you switch that on in Settings. If the list of installed apps can't be read, nothing is called a leftover.
-- **Duplicates never lose the file.** Copies are deleted only from groups where a copy you kept is still there, unchanged.
+- **Duplicates never lose the file.** Right before deleting, copies go only from groups where a copy you kept is still there, with the same size and the same time.
 - **It asks before deleting.** Every deletion first shows a dialog with the count, the size and whether they go to the bin or for good, and then a report: what was freed, what was moved to the bin, what was left alone and what couldn't be deleted.
 - **The bin never loses a file.** Each item's note (where it was, when, its size) is written before it moves; one that can't be moved stays where it was and is reported, and is never deleted for good instead. Galleries skip the bin (`.nomedia`).
 - **Android's media index is told.** After every clean the deleted paths go to Android's media scanner, as File Explorer does, so no gallery shows a photo that isn't there any more.
@@ -46,8 +46,8 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 
 - **No libraries** in the APK: only the Android framework and Kotlin. Photo Cleaner has no libraries either.
 - **No internet permission.** The app can't go online, so nothing on your phone leaves it, and there are no ads or tracking.
-- **One walk for everything.** A single parallel pass over the storage (a fork/join pool, reading file details without following links) collects the junk, the leftovers, the folder sizes and the largest files together. After a clean, the deleted items are taken out of the results, so the app doesn't scan again.
-- Lists reuse their rows, pictures are loaded on two background threads (newest first) into a small cache, and the screens update a few times a second while something runs.
+- **One walk for everything.** A single parallel pass over the storage (a fork/join pool, reading file details without following links) collects the junk, the leftovers, the folder sizes and the largest files together. Which rules can apply is worked out once for each folder, not for each file. After a clean, the deleted items are taken out of the results, so the app doesn't scan again (unless something had changed or couldn't be deleted).
+- **Nothing slow on the screen's thread.** Lists reuse their rows, pictures are loaded on two background threads (newest first) into a small cache, folders and copies are looked at in the background, and while something runs only its progress is redrawn, four times a second.
 
 ## Access it asks for
 

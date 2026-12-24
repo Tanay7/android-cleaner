@@ -16,13 +16,16 @@ class Clutter private constructor(private val byPath: HashMap<String, Marker>) {
             owners.any { it in installed } || (ownerPatterns.isNotEmpty() && installed.any { p -> ownerPatterns.any { it.matches(p) } })
     }
 
-    /** The deepest marker (in folders), so a walk only looks up paths that deep. */
-    val maxDepth: Int = byPath.keys.maxOfOrNull { k -> k.count { it == '/' } + 1 } ?: 0
+    /** The folders that markers lie right in ("" for the top of a volume): few, so a walk looks up little else. */
+    private val parents: Set<String> = byPath.keys.mapTo(HashSet()) { it.substringBeforeLast('/', "") }
 
     val size: Int get() = byPath.size
 
     /** The marker for a path below a volume, in lower case ("telegram/telegram video"). */
     fun lookup(relLower: String): Marker? = byPath[relLower]
+
+    /** Whether anything right in the folder [relLower] ("" for the top) can have a marker. */
+    fun holdsMarkers(relLower: String): Boolean = relLower in parents
 
     companion object {
         fun parse(lines: Sequence<String>): Clutter {
@@ -55,17 +58,25 @@ class Clutter private constructor(private val byPath: HashMap<String, Marker>) {
 
 /**
  * Junk apps write to shared storage, from SD Maid SE's app cleaner databases (assets/appjunk.tsv): crash and debug
- * logs, ad and analytics caches, hidden caches and thumbnails, as path rules below a volume.
+ * logs, ad and analytics caches, hidden caches, thumbnails and other apps' recycle bins, as path rules below a volume.
  */
-class AppJunk private constructor(private val bySegment: HashMap<String, MutableList<Rule>>, private val loose: List<Rule>) {
+class AppJunk private constructor(val rules: List<Rule>) {
 
     class Rule(val kind: String, val starts: List<String>, val contains: List<String>, val notContains: List<String>, val patterns: List<Regex>) {
         val label: String get() = when (kind) {
             "ads" -> "Ad or tracking data"
             "logs" -> "Crash or debug log"
             "thumbs" -> "Thumbnails"
+            "bins" -> "Another app's recycle bin"
             else -> "App cache"
         }
+
+        /** What you deleted in another app and can still bring back there: never deleted without a look. */
+        val isBin: Boolean get() = kind == "bins"
+
+        /** Whether a file right in the folder [dirLower] ("" or "dcim/camera/", lower case) could match. */
+        fun fitsIn(dirLower: String): Boolean = notContains.none { it in dirLower } &&
+            (starts.isEmpty() || starts.any { dirLower.startsWith(it) || (it.startsWith(dirLower) && it.indexOf('/', dirLower.length) < 0) })
 
         fun matches(rel: String, relLower: String): Boolean {
             if (notContains.any { it in relLower }) return false
@@ -75,34 +86,32 @@ class AppJunk private constructor(private val bySegment: HashMap<String, Mutable
         }
     }
 
-    val size: Int get() = loose.size + bySegment.values.sumOf { it.size }
+    /** Rules that start in a named top folder, by that folder: only paths in it are tried against them. */
+    private val named = HashMap<String, ArrayList<Rule>>()
+    private val loose = ArrayList<Rule>()
 
-    fun match(rel: String, relLower: String): Rule? {
-        val seg = relLower.substringBefore('/')
-        bySegment[seg]?.let { rules -> for (r in rules) if (r.matches(rel, relLower)) return r }
-        for (r in loose) if (r.matches(rel, relLower)) return r
-        return null
+    init {
+        for (r in rules) {
+            if (r.starts.isEmpty() || r.starts.any { '/' !in it }) loose += r
+            else for (top in r.starts.mapTo(HashSet()) { it.substringBefore('/') }) named.getOrPut(top) { ArrayList() } += r
+        }
     }
+
+    /** The rules a file right in the folder [dirLower] ("" or "dcim/camera/", lower case) could match: none, mostly. */
+    fun rulesIn(dirLower: String): List<Rule> =
+        (named[dirLower.substringBefore('/')].orEmpty() + loose).filter { it.fitsIn(dirLower) }
 
     companion object {
         fun parse(lines: Sequence<String>): AppJunk {
-            val bySegment = HashMap<String, MutableList<Rule>>()
-            val loose = ArrayList<Rule>()
+            val rules = ArrayList<Rule>()
             for (line in lines) {
                 val c = line.split('\t')
                 if (c.size < 5) continue
                 fun list(s: String) = s.split('|').filter { it.isNotEmpty() }.map { it.lowercase() }
                 val patterns = c[4].split('\u001f').filter { it.isNotEmpty() }.mapNotNull { runCatching { Regex(it, RegexOption.IGNORE_CASE) }.getOrNull() }
-                val rule = Rule(c[0], list(c[1]), list(c[2]), list(c[3]), patterns)
-                // Rules that start in a named top folder are only tried for paths in it.
-                val segments = rule.starts.map { if ('/' in it) it.substringBefore('/') else "" }
-                if (rule.starts.isNotEmpty() && segments.none { it.isEmpty() }) {
-                    for (s in segments.distinct()) bySegment.getOrPut(s) { ArrayList() } += rule
-                } else {
-                    loose += rule
-                }
+                rules += Rule(c[0], list(c[1]), list(c[2]), list(c[3]), patterns)
             }
-            return AppJunk(bySegment, loose)
+            return AppJunk(rules)
         }
     }
 }
@@ -112,7 +121,7 @@ class AppJunk private constructor(private val bySegment: HashMap<String, Mutable
  * [yours]: they may hold what you made or saved, so with the bin on they go there first instead of for good.
  */
 enum class Cat(val title: String, val about: String, val safe: Boolean, val yours: Boolean = false) {
-    APP_JUNK("App junk", "Crash logs, ad and tracking files, and hidden caches that apps leave in your storage (SD Maid SE's database of 3,000+ apps). Apps make new ones when they need them.", true),
+    APP_JUNK("App junk", "Crash logs, ad and tracking files, and hidden caches that apps leave in your storage (found with SD Maid SE's rules). Apps make new ones when they need them.", true),
     THUMBS("Thumbnail caches", "Small copies of pictures and videos that galleries keep so they open quickly. They're made again when needed.", true),
     TEMP("Temporary files", "Unfinished downloads, lock files and other temporary files more than a day old.", true),
     LOGS("Logs", "Log files apps wrote to your storage. Logs in your own folders (Documents, Download, Pictures and the like) are left alone.", true),
@@ -120,7 +129,7 @@ enum class Cat(val title: String, val about: String, val safe: Boolean, val your
     APKS("Installers of installed apps", "App packages (APK) of apps installed with the same or a newer version. Download them again if you ever need them.", true),
     LEFTOVERS("Leftovers of removed apps", "Folders apps made and left behind when they were uninstalled. They may hold things you made with those apps, so look first.", false, yours = true),
     EMPTY("Empty folders", "Folders with no file anywhere inside. Some apps make theirs again when they start.", false),
-    TRASH("Android trash", "Files you deleted in Photos, Files and similar apps. Android empties each one 30 days after you delete it.", false),
+    TRASH("Trash", "Files you deleted in Photos, Files and other apps, or on a computer, that you can still bring back there. Android empties its own trash 30 days after you delete a file.", false),
     LOST("Recovered fragments", "Pieces of files that Android rescued into LOST.DIR after a memory card was removed while in use.", false, yours = true),
     OTHER_APKS("Other app installers", "Packages of apps that aren't installed, newer versions and bundles. Keep the ones you still want to install.", false, yours = true),
     EMPTY_FILES("Empty files", "Files of zero bytes. A few apps use empty files as markers, so look at the list first.", false),
@@ -135,6 +144,9 @@ enum class Cat(val title: String, val about: String, val safe: Boolean, val your
  */
 class Item(val path: String, val size: Long, val mtime: Long, val kind: Int = FILE, val note: String = "") {
     val name: String get() = path.substringAfterLast('/')
+
+    /** Whether [st], read from its path now, is still the very file that was seen: of the same size and time. */
+    fun isStill(st: Stat?): Boolean = st != null && st.type == Stat.FILE && st.size == size && (mtime <= 0 || st.mtime == mtime)
 
     companion object {
         const val FILE = 0

@@ -4,31 +4,8 @@ import java.util.PriorityQueue
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentLinkedQueue
 
-/** A storage volume: the phone's own storage or a memory card / USB drive. */
-class Volume(val name: String, val path: String, val removable: Boolean = false)
-
-/** A folder in the index: its own files, its subfolders, and (after the scan) everything below it. */
-class Dir(val path: String, val own: Long, val ownFiles: Int, val subdirs: List<String>, val others: Int, val listed: Boolean) {
-    var total: Long = own
-    var totalFiles: Int = ownFiles
-}
-
 /** What an installer (APK) is: its package, and whether that app is installed with this version or a newer one. */
 class ApkInfo(val pkg: String, val label: String?, val installedSameOrNewer: Boolean, val installed: Boolean)
-
-/** One scan: the size of every folder, the junk found, and the largest files. */
-class Snapshot(
-    val volumes: List<Volume>,
-    val dirs: Map<String, Dir>,
-    val found: List<Found>,
-    val large: List<Item>,
-    val files: Int,
-    val bytes: Long,
-    val tookMs: Long,
-    val at: Long,
-) {
-    fun of(cat: Cat): Found? = found.firstOrNull { it.cat == cat }
-}
 
 /**
  * Finds junk the way SD Maid SE and File Explorer's Disk Cleanup do, in one walk of every volume: SD Maid SE's
@@ -67,32 +44,35 @@ class Scanner(
     private val large = PriorityQueue<Item>(compareBy { it.size })
     private val now = options.now
 
+    /** Shared storage ignores letter case, so a folder named after an app is looked up in lower case. */
+    private val installedLower = installed.mapTo(HashSet()) { it.lowercase() }
+
     fun run(): Snapshot {
         val started = System.currentTimeMillis()
         walker.walk(volumes.map { it.path }, sink)
         totals()
-        val treeRoots = HashSet<String>()
-        // A path inside (not at) a folder that's listed whole.
-        fun insideTree(p: String): Boolean {
-            val lower = p.lowercase()
-            var i = lower.lastIndexOf('/')
-            while (i > 0) {
-                if (lower.substring(0, i) in treeRoots) return true
-                i = lower.lastIndexOf('/', i - 1)
-            }
-            return false
-        }
-        for (item in leftovers()) treeRoots += item.path.lowercase()
+        // What's listed whole (leftovers and ad folders), in lower case: what's in or at one isn't listed again.
+        val trees = HashSet<String>()
+        for (item in leftovers()) trees += item.path.lowercase()
         for (path in adDirs) {
-            if (guard.isExcluded(path) || guard.holdsExcluded(path) || path.lowercase() in treeRoots || insideTree(path)) continue
+            if (path.lowercase() in trees || guard.isExcluded(path) || guard.holdsExcluded(path)) continue
             val d = dirs[path] ?: continue
             add(Cat.APP_JUNK, Item(path, d.total, 0, Item.TREE, "Ad network cache"))
-            treeRoots += path.lowercase()
+            trees += path.lowercase()
         }
-        // One place per file: what's inside a leftover or an ad folder goes with it.
-        for ((cat, q) in buckets) if (cat != Cat.LEFTOVERS) q.removeIf { it.kind == Item.FILE && insideTree(it.path) }
-        apks.removeIf { insideTree(it.path) }
-        emptyFolders(::insideTree)
+        if (trees.isNotEmpty()) {
+            // Thousands of files share a few folders: whether a folder is in a tree is worked out once.
+            val known = HashMap<String, Boolean>()
+            fun folderIn(dir: String): Boolean = known.getOrPut(dir) {
+                var up = dir.lowercase()
+                while (up.isNotEmpty() && up !in trees) up = parent(up)
+                up.isNotEmpty()
+            }
+            fun listed(i: Item) = i.kind == Item.FILE && (folderIn(parent(i.path)) || i.path.lowercase() in trees)
+            for (q in buckets.values) q.removeIf(::listed)
+            apks.removeIf(::listed)
+        }
+        emptyFolders(trees)
         judgeApks()
         bin?.let { for (item in it.items(volumes, now)) add(Cat.BIN, item) }
         val found = Cat.entries.mapNotNull { cat ->
@@ -108,49 +88,39 @@ class Scanner(
         buckets.getOrPut(cat) { ConcurrentLinkedQueue() }.add(item)
     }
 
-    private val sink = object : Walker.Sink {
-        override fun file(root: String, dir: String, rel: String, name: String, size: Long, mtime: Long) {
-            // The bin counts in the sizes; what's in it is listed from its notes, below.
-            if (Bin.isBinRel(rel)) return
-            val path = "$dir/$name"
-            if (size >= options.largeMin && options.largeCount > 0) synchronized(large) {
-                val smallest = large.peek()
-                if (large.size < options.largeCount) large.add(Item(path, size, mtime))
-                else if (smallest != null && size > smallest.size) {
-                    large.poll()
-                    large.add(Item(path, size, mtime))
-                }
-            }
-            if (guard.isExcluded(path)) return
-            val relLower = rel.lowercase()
-            if (clutter != null && installed.isNotEmpty() && depth(rel) <= clutter.maxDepth) {
-                clutter.lookup(relLower)?.let { marker(path, relLower, false, size, it) }
-            }
-            classify(path, rel, relLower, name.lowercase(), size, mtime)
+    /** One of the largest files, if it's large enough. */
+    private fun offerLarge(path: String, size: Long, mtime: Long) = synchronized(large) {
+        if (large.size >= options.largeCount) {
+            if (size <= (large.peek()?.size ?: return)) return
+            large.poll()
         }
+        large.add(Item(path, size, mtime))
+        Unit
+    }
+
+    private val sink = object : Walker.Sink {
+        // The bin counts in the sizes; what's in it is listed from its notes.
+        override fun files(root: String, path: String, rel: String): Walker.Files? =
+            if (Bin.isBinRel(rel) || guard.isExcluded(path)) null else Judge(path, rel)
 
         override fun folder(root: String, path: String, rel: String, bytes: Long, files: Int, subdirs: List<String>, others: Int, listed: Boolean) {
             dirs[path] = Dir(path, bytes, files, subdirs, others, listed)
             if (rel.isEmpty() || guard.isExcluded(path) || Bin.isBinRel(rel)) return
             val relLower = rel.lowercase()
-            val name = rel.substringAfterLast('/')
-            if ('/' !in rel && relLower in AD_DIRS) adDirs += path
+            val top = '/' !in rel
+            if (top && relLower in AD_DIRS) adDirs += path
             if (installed.isEmpty()) return
-            if (clutter != null && depth(rel) <= clutter.maxDepth) clutter.lookup(relLower)?.let { marker(path, relLower, true, 0, it) }
+            val marker = clutter?.lookup(relLower)
+            if (marker != null) marker(path, relLower, true, 0, marker)
             // A folder named after an app, in Android/media (where every folder is one) or at the top (only a name that
-            // can't be anything else, such as com.example.app): the app's, if it's installed.
-            val mediaPkg = relLower.startsWith("android/media/") && depth(rel) == 3
-            val topPkg = '/' !in rel && PACKAGE.matches(name) && name.substringBefore('.').lowercase() in PACKAGE_STARTS
-            if ((mediaPkg && PACKAGE.matches(name)) || topPkg) {
-                val alive = name in installed
-                if (alive || mediaPkg || clutter?.lookup(relLower) == null) {
-                    hits += Hit(path, true, 0, alive, "$name isn't installed")
-                }
-            }
+            // can't be anything else, such as com.example.app): the app's, if it's installed (whatever the letter case).
+            val name = rel.substringAfterLast('/')
+            val mediaPkg = !top && rel.length - name.length == MEDIA.length && relLower.startsWith(MEDIA)
+            if (!mediaPkg && !(top && relLower.substringBefore('.') in PACKAGE_STARTS) || !PACKAGE.matches(name)) return
+            val alive = name.lowercase() in installedLower
+            if (alive || mediaPkg || marker == null) hits += Hit(path, true, 0, alive, "$name isn't installed")
         }
     }
-
-    private fun depth(rel: String): Int = rel.count { it == '/' } + 1
 
     private fun parent(path: String): String = path.substringBeforeLast('/', "")
 
@@ -169,43 +139,81 @@ class Scanner(
         hits += Hit(path, isDir, size, alive, note)
     }
 
-    private fun classify(path: String, rel: String, relLower: String, nameLower: String, size: Long, mtime: Long) {
-        val age = if (mtime > 0) now - mtime else 0L
-        val ext = nameLower.substringAfterLast('.', "")
-        fun item(note: String = "") = Item(path, size, mtime, Item.FILE, note)
-        val temp = isTemp(nameLower, ext, relLower)
-        // A temporary file changed in the last day may still be being written (a download in progress): nothing takes it,
-        // whatever an app junk rule says (SD Maid SE's database lists every Download/*.crdownload, of any age).
-        if (temp && age <= DAY) return
+    /**
+     * Says what the files right in one folder are ([rel]: below its volume, "" for the volume itself). What depends on
+     * the folder alone is worked out here, once: in most folders a file then needs a look at its name and size only.
+     */
+    private inner class Judge(dir: String, rel: String) : Walker.Files {
+        private val under = if (rel.isEmpty()) "" else "$rel/"
+        private val underLower = under.lowercase()
+        private val inside = "/$underLower"
+        private val hasProtected = guard.holdsExcluded(dir)
+        private val hasMarkers = installed.isNotEmpty() && clutter?.holdsMarkers(rel.lowercase()) == true
+        private val rules = appJunk?.rulesIn(underLower).orEmpty()
+        private val trackers = TRACKERS[underLower].orEmpty()
+        private val thumbs = "/.thumbnails/" in inside
+        private val chat = chat(underLower)
         // Android/media holds apps' media (WhatsApp's, Telegram's): only thumbnails are taken from there (as SD Maid SE).
-        val appMedia = relLower.startsWith("android/")
-        // An old partial download is a temporary file, not an app's cache.
-        if (!temp || appMedia) appJunk?.match(rel, relLower)?.let { add(Cat.APP_JUNK, item(it.label)); return }
-        if (relLower in ANALYTICS_FILES) { add(Cat.APP_JUNK, item("Tracking ID file")); return }
-        val chat = if (nameLower != ".nomedia") chat(relLower) else null
-        when {
-            "/.thumbnails/" in "/$relLower" || nameLower.startsWith(".thumbdata") -> add(Cat.THUMBS, item())
-            chat != null -> add(Cat.CHAT_MEDIA, item(chat))
-            appMedia -> {}
-            nameLower.startsWith(".trashed-") -> {
-                val until = nameLower.removePrefix(".trashed-").substringBefore('-').toLongOrNull()?.times(1000)
-                val note = if (until != null && until > now) "Android deletes it on " + java.text.DateFormat.getDateInstance().format(java.util.Date(until)) else ""
-                add(Cat.TRASH, item(note))
+        private val appMedia = underLower.startsWith("android/")
+        private val lost = underLower.startsWith("lost.dir/")
+        private val computerTrash = COMPUTER_TRASH.matches(underLower.substringBefore('/'))
+        private val computerDir = "/__macosx/" in inside || underLower.substringBefore('/') in MAC_DIRS
+        // SD Maid SE: never temporary files of a backup or a recovery in progress.
+        private val noTemp = "/backup/pending/" in inside || "/cache/recovery/" in inside
+        private val noLogs = USER_FOLDERS.any { underLower.startsWith(it) } || LOG_KEEP.any { it in inside }
+        private val noApks = APK_KEEP.any { it in inside }
+        private val downloads = underLower.startsWith("download/") || underLower.startsWith("downloads/")
+
+        override fun file(path: String, name: String, size: Long, mtime: Long) {
+            if (hasProtected && guard.isExcluded(path)) return
+            if (size >= options.largeMin && options.largeCount > 0) offerLarge(path, size, mtime)
+            val lower = name.lowercase()
+            if (hasMarkers) (underLower + lower).let { r -> clutter?.lookup(r)?.let { marker(path, r, false, size, it) } }
+            val age = if (mtime > 0) now - mtime else 0L
+            val ext = lower.substringAfterLast('.', "")
+            fun item(note: String = "") = Item(path, size, mtime, Item.FILE, note)
+            val temp = !noTemp && (ext in TEMP_EXT || lower == ".mmsyscache" || lower.startsWith("~$") || lower.startsWith(".pending-") ||
+                lower.startsWith("sdm_write_test-"))
+            // A temporary file changed in the last day may still be being written (a download in progress): nothing takes
+            // it, whatever an app junk rule says (SD Maid SE's database lists every Download/*.crdownload, of any age).
+            if (temp && age <= DAY) return
+            // An old partial download is a temporary file, not an app's cache.
+            if (rules.isNotEmpty() && (!temp || appMedia)) {
+                val rule = rules.firstOrNull { it.matches(under + name, underLower + lower) }
+                if (rule != null) { add(if (rule.isBin) Cat.TRASH else Cat.APP_JUNK, item(rule.label)); return }
             }
-            relLower.startsWith("lost.dir/") -> add(Cat.LOST, item())
-            nameLower in OS_JUNK_NAMES || (nameLower.startsWith("._") && size <= 4096) ||
-                OS_JUNK_DIRS.any { "/$it/" in "/$relLower" } || TRASH_DIR.containsMatchIn("/$relLower") -> add(Cat.COMPUTER, item())
-            temp -> add(Cat.TEMP, item())
-            LOG_NAME.matches(nameLower) && USER_FOLDERS.none { relLower.startsWith(it) } && LOG_KEEP.none { it in "/$relLower" } -> add(Cat.LOGS, item())
-            // Installers kept in a backup or recovery folder were put there on purpose (SD Maid SE).
-            ext in APK_EXT -> if (APK_KEEP.none { "/$it/" in "/$relLower" }) apks += item()
-            size == 0L && !nameLower.startsWith(".") && age > DAY -> add(Cat.EMPTY_FILES, item())
-            (relLower.startsWith("download/") || relLower.startsWith("downloads/")) && age > options.oldDownloadDays * DAY ->
-                add(Cat.OLD_DOWNLOADS, item("Last changed " + Fmt.age(mtime, now)))
+            if (lower in trackers) { add(Cat.APP_JUNK, item("Tracking ID file")); return }
+            when {
+                thumbs || lower.startsWith(".thumbdata") -> add(Cat.THUMBS, item())
+                chat != null && lower != ".nomedia" -> add(Cat.CHAT_MEDIA, item(chat))
+                appMedia -> {}
+                lower.startsWith(".trashed-") -> {
+                    val until = lower.removePrefix(".trashed-").substringBefore('-').toLongOrNull()?.times(1000)
+                    val note = if (until != null && until > now) "Android deletes it on " + java.text.DateFormat.getDateInstance().format(java.util.Date(until)) else ""
+                    add(Cat.TRASH, item(note))
+                }
+                lost -> add(Cat.LOST, item())
+                computerTrash -> add(Cat.TRASH, item("A computer's trash"))
+                computerDir || lower in OS_JUNK_NAMES || (lower.startsWith("._") && size <= 4096) -> add(Cat.COMPUTER, item())
+                temp -> add(Cat.TEMP, item())
+                !noLogs && isLog(lower, ext) -> add(Cat.LOGS, item())
+                // Installers kept in a backup or recovery folder were put there on purpose (SD Maid SE).
+                ext in APK_EXT -> if (!noApks) apks += item()
+                size == 0L && !lower.startsWith(".") && age > DAY -> add(Cat.EMPTY_FILES, item())
+                downloads && age > options.oldDownloadDays * DAY -> add(Cat.OLD_DOWNLOADS, item("Last changed " + Fmt.age(mtime, now)))
+            }
         }
     }
 
-    /** "WhatsApp · Videos" for a file a messenger saved (File Explorer's rules), or null. */
+    /** "x.log", "x.dmp" and the like, and older logs kept under a number ("x.log.3"). */
+    private fun isLog(lower: String, ext: String): Boolean {
+        val stem = lower.length - ext.length - 1 // where the last dot is
+        val log = if (ext in LOG_EXT) stem > 0
+        else stem > 4 && ext.isNotEmpty() && ext.all { it in '0'..'9' } && lower.startsWith(".log", stem - 4)
+        return log && ".indexeddb.leveldb" !in lower
+    }
+
+    /** "WhatsApp · Videos" for what a messenger saved in a folder (File Explorer's rules), or null. */
     private fun chat(relLower: String): String? {
         val (dir, app) = MESSENGERS.firstOrNull { relLower.startsWith(it.first) } ?: return null
         val folder = relLower.substring(dir.length).substringBefore('/', "")
@@ -224,27 +232,25 @@ class Scanner(
         return "$app · $kind"
     }
 
-    private fun isTemp(nameLower: String, ext: String, relLower: String): Boolean {
-        val temp = ext in TEMP_EXT || nameLower == ".mmsyscache" || nameLower.startsWith("~$") || nameLower.startsWith(".pending-") ||
-            nameLower.startsWith("sdm_write_test-")
-        // SD Maid SE: never temporary files of a backup or a recovery in progress.
-        return temp && "/backup/pending/" !in "/$relLower" && "/cache/recovery/" !in "/$relLower"
-    }
-
-    /** Every folder's size and number of files, with everything below it. */
+    /** Every folder's size and number of files with everything below it, and whether anything below holds it. */
     private fun totals() {
         // Deepest first, so each folder's subfolders are done before it.
-        val order = dirs.values.sortedByDescending { d -> d.path.count { it == '/' } }
-        for (d in order) {
+        val order = dirs.values.map { d -> d.path.count { it == '/' } to d }.sortedByDescending { it.first }
+        for ((_, d) in order) {
             var total = d.own
             var files = d.ownFiles
+            var filled = !d.listed || d.ownFiles > 0 || d.others > 0
             for (s in d.subdirs) {
-                val sub = dirs["${d.path}/$s"] ?: continue
-                total += sub.total
-                files += sub.totalFiles
+                val sub = dirs["${d.path}/$s"]
+                total += sub?.total ?: 0
+                files += sub?.totalFiles ?: 0
+                // A folder the walk didn't record (not entered) counts as holding something, and so does Syncthing's
+                // marker: an empty .stfolder is what keeps a synced folder syncing (SD Maid SE leaves it too).
+                if (sub == null || sub.filled || s.equals(SYNC_MARKER, ignoreCase = true)) filled = true
             }
             d.total = total
             d.totalFiles = files
+            d.filled = filled
         }
     }
 
@@ -283,19 +289,8 @@ class Scanner(
         return items
     }
 
-    /** Folders with no file anywhere below: the outermost of each, never Android's tree or a standard folder. */
-    private fun emptyFolders(insideTree: (String) -> Boolean) {
-        val memo = HashMap<String, Boolean>()
-        fun filled(path: String): Boolean {
-            memo[path]?.let { return it }
-            val d = dirs[path]
-            // A folder the walk didn't record (unreadable, or not entered) counts as holding something, and so does
-            // Syncthing's marker: an empty .stfolder is what keeps a synced folder syncing (SD Maid SE leaves it too).
-            val r = d == null || !d.listed || d.ownFiles > 0 || d.others > 0 ||
-                d.subdirs.any { it.equals(".stfolder", ignoreCase = true) || filled("$path/$it") }
-            memo[path] = r
-            return r
-        }
+    /** Folders with no file anywhere below: the outermost of each, never Android's tree, a standard folder or one of [trees]. */
+    private fun emptyFolders(trees: Set<String>) {
         for (v in volumes) {
             val stack = ArrayDeque<String>()
             stack.addLast(v.path)
@@ -303,34 +298,32 @@ class Scanner(
                 val path = stack.removeLast()
                 val d = dirs[path] ?: continue
                 for (s in d.subdirs) {
-                    if (s.equals(".stfolder", ignoreCase = true)) continue
                     val child = "$path/$s"
-                    val rel = guard.relOf(child) ?: continue
-                    if (rel.lowercase().let { it == "android" || it.startsWith("android/") } || Bin.isBinRel(rel)) continue
-                    if (guard.isExcluded(child) || insideTree(child)) continue
-                    if (!filled(child)) {
-                        if (!Guard.isProtectedRel(rel) && !guard.holdsExcluded(child)) add(Cat.EMPTY, Item(child, 0, 0, Item.EMPTY))
-                    } else {
-                        stack.addLast(child)
-                    }
+                    val sub = dirs[child] ?: continue
+                    if (s.equals(SYNC_MARKER, ignoreCase = true)) continue
+                    val rel = child.substring(v.path.length + 1)
+                    if (rel.equals("Android", ignoreCase = true) || Bin.isBinRel(rel)) continue
+                    if (child.lowercase() in trees || guard.isExcluded(child)) continue
+                    if (sub.filled) stack.addLast(child)
+                    else if (!Guard.isProtectedRel(rel) && !guard.holdsExcluded(child)) add(Cat.EMPTY, Item(child, 0, 0, Item.EMPTY))
                 }
             }
         }
     }
 
-    private fun judgeApks() {
-        for (apk in apks) {
-            // Bundles (.apks, .xapk, .apkm) hold several packages: Android can't read them as one.
-            if (!apk.path.endsWith(".apk", ignoreCase = true)) {
-                add(Cat.OTHER_APKS, Item(apk.path, apk.size, apk.mtime, Item.FILE, "App bundle"))
-                continue
-            }
+    /** Says what each installer is. Android opens and reads the whole package for that, so several are read at once. */
+    private fun judgeApks() = walker.each(apks) { apk ->
+        fun add(cat: Cat, note: String) = add(cat, Item(apk.path, apk.size, apk.mtime, Item.FILE, note))
+        // Bundles (.apks, .xapk, .apkm) hold several packages: Android can't read them as one.
+        if (!apk.path.endsWith(".apk", ignoreCase = true)) add(Cat.OTHER_APKS, "App bundle")
+        else {
             val info = runCatching { apkInfo(apk.path) }.getOrNull()
+            val name = info?.label ?: info?.pkg
             when {
-                info == null -> add(Cat.OTHER_APKS, Item(apk.path, apk.size, apk.mtime, Item.FILE, "Damaged or not an Android package"))
-                info.installedSameOrNewer -> add(Cat.APKS, Item(apk.path, apk.size, apk.mtime, Item.FILE, (info.label ?: info.pkg) + " is installed"))
-                info.installed -> add(Cat.OTHER_APKS, Item(apk.path, apk.size, apk.mtime, Item.FILE, "Newer than the installed " + (info.label ?: info.pkg)))
-                else -> add(Cat.OTHER_APKS, Item(apk.path, apk.size, apk.mtime, Item.FILE, (info.label ?: info.pkg) + " isn't installed"))
+                info == null -> add(Cat.OTHER_APKS, "Damaged or not an Android package")
+                info.installedSameOrNewer -> add(Cat.APKS, "$name is installed")
+                info.installed -> add(Cat.OTHER_APKS, "Newer than the installed $name")
+                else -> add(Cat.OTHER_APKS, "$name isn't installed")
             }
         }
     }
@@ -338,14 +331,17 @@ class Scanner(
     companion object {
         const val DAY = 86_400_000L
 
+        private const val MEDIA = "android/media/"
+        private const val SYNC_MARKER = ".stfolder"
         private val TEMP_EXT = setOf("tmp", "temp", "crdownload", "part", "partial", "download", "opdownload", "!ut", "bc!", "dlpart", "aria2", "~tmp")
-        private val LOG_NAME = Regex("""(?i).+\.(log|log\.\d+|dmp|mdmp|stacktrace|tombstone)$""")
+        private val LOG_EXT = setOf("log", "dmp", "mdmp", "stacktrace", "tombstone")
         private val APK_EXT = setOf("apk", "apks", "xapk", "apkm")
-        private val APK_KEEP = listOf("backup", "backups", "recover", "recovery", "twrp")
+        private val APK_KEEP = listOf("/backup/", "/backups/", "/recover/", "/recovery/", "/twrp/")
         private val OS_JUNK_NAMES = setOf("thumbs.db", "ehthumbs.db", "ehthumbs_vista.db", "desktop.ini", ".ds_store", ".localized")
-        private val OS_JUNK_DIRS = setOf("__macosx", ".spotlight-v100", ".spotlight", ".trashes", ".fseventsd", ".temporaryitems", ".documentrevisions-v100")
-        /** Linux desktops' trash folders (SD Maid SE). */
-        private val TRASH_DIR = Regex("""/\.trash(-\d+)?/""")
+        /** What macOS keeps at the top of a volume it has used. */
+        private val MAC_DIRS = setOf(".spotlight-v100", ".spotlight", ".fseventsd", ".temporaryitems", ".documentrevisions-v100")
+        /** Where Linux and macOS keep what you deleted from a volume: at its top (deeper, such a folder is an app's own). */
+        private val COMPUTER_TRASH = Regex("""\.trash(-\d+)?|\.trashes""")
         /** Where messengers keep the media they saved (in Android/media since Android 11, at the top before). */
         private val MESSENGERS = listOf(
             "android/media/com.whatsapp/whatsapp/media/" to "WhatsApp",
@@ -364,20 +360,20 @@ class Scanner(
         private val PACKAGE_STARTS = setOf("com", "org", "net", "io", "app", "de", "eu", "me", "co", "cn", "ru", "jp", "tv", "uk", "fr", "in", "info", "dev", "air")
 
         /** Your own folders: logs and app folders kept there may be yours. */
-        val USER_FOLDERS = listOf("documents/", "download/", "downloads/", "dcim/", "pictures/", "movies/", "music/", "recordings/", "audiobooks/", "podcasts/")
+        private val USER_FOLDERS = listOf("documents/", "download/", "downloads/", "dcim/", "pictures/", "movies/", "music/", "recordings/", "audiobooks/", "podcasts/")
 
         /** Logs that are part of an app's working data (SD Maid SE's exclusions): databases and browser engines. */
         private val LOG_KEEP = listOf(".indexeddb.leveldb", "/app_chrome/", "/app_webview/", "/leveldb/", "/shared_proto_db/", "/t/paths/")
 
         /** Ad networks' cache folders at the top of a volume (SD Maid SE). */
-        val AD_DIRS = setOf(
+        private val AD_DIRS = setOf(
             "ppy_cross", ".mologiq", ".adcenix", "applifiervideocache", "applifierimagecache", "burstlyvideocache",
             "burstlyimagecache", "unityadsimagecache", "unityadsvideocache", ".chartboost", "__chartboost", ".goadsdk",
             ".goproduct", ".mobvista", "adhub", ".bugsense",
         )
 
         /** Device-tracking files analytics kits leave (SD Maid SE). */
-        val ANALYTICS_FILES = setOf(
+        private val ANALYTICS_FILES = setOf(
             ".tlocalcookieid", ".installation", ".wps_preloaded_2.txt", ".utsystemconfig/global/alvin2.xml",
             ".datastorage/contextdata.xml", "com.snssdk.api.embed/cache/clientudid.dat", "tencent/ams/cache/meta.dat",
             "com.tencent.ams/cache/meta.dat", "backups/.systemconfig/.cuid", "backups/.systemconfig/.cuid2", "backups/.adiu",
@@ -385,5 +381,9 @@ class Scanner(
             ".um/sysid.dat", ".oukdtft", "libs/com.igexin.sdk.deviceid.db", "data/.push_deviceid", "msc/.2f6e2c5b63f0f83b",
             ".lm_device/.lm_device_id", "lmdevice/lm_device_id",
         )
+
+        /** Those files by the folder they lie in ("" or "msc/"). */
+        private val TRACKERS: Map<String, Set<String>> = ANALYTICS_FILES
+            .groupBy({ it.substring(0, it.lastIndexOf('/') + 1) }, { it.substringAfterLast('/') }).mapValues { it.value.toSet() }
     }
 }

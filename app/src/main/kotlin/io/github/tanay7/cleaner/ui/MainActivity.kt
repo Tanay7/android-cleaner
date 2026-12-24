@@ -3,8 +3,10 @@ package io.github.tanay7.cleaner.ui
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.view.Gravity
@@ -22,6 +24,9 @@ import io.github.tanay7.cleaner.R
 import io.github.tanay7.cleaner.core.Fmt
 import io.github.tanay7.cleaner.core.Item
 import io.github.tanay7.cleaner.core.Report
+import io.github.tanay7.cleaner.core.Stat
+import io.github.tanay7.cleaner.core.Volume
+import io.github.tanay7.cleaner.sys.FileShare
 import io.github.tanay7.cleaner.sys.Jobs
 import io.github.tanay7.cleaner.sys.Prefs
 import io.github.tanay7.cleaner.sys.Storage
@@ -48,13 +53,37 @@ class MainActivity : Activity() {
     var pageBottomInset = 0
         private set
 
+    /** Whether the app may read your files, and apps' usage: asked when the screen comes up, not on every refresh. */
+    var files = false
+        private set
+    var usage = false
+        private set
+
     private val onChange: () -> Unit = { if (!isFinishing && !isDestroyed) refresh() }
+
+    /**
+     * An app came or went (uninstalled from the Apps tab, say): the list of apps is read again. What a removed app left
+     * behind shows with the next scan, when the screen comes up again.
+     */
+    private val onPackages = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) {
+            val removed = i.action == Intent.ACTION_PACKAGE_REMOVED
+            if (removed && i.getBooleanExtra(Intent.EXTRA_REPLACING, false)) return // an update: it's added next
+            if (removed) Jobs.wantScan = true
+            if (Jobs.apps != null) Jobs.loadApps(this@MainActivity)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         prefs = Prefs(this)
         lookApplied = Look.key(this)
         Look.apply(this)
         super.onCreate(savedInstanceState)
+        readAccess()
+        registerReceiver(onPackages, IntentFilter(Intent.ACTION_PACKAGE_ADDED).apply {
+            addAction(Intent.ACTION_PACKAGE_REMOVED)
+            addDataScheme("package")
+        }, RECEIVER_NOT_EXPORTED)
         pages = arrayOf(HomePage(this), JunkPage(this), DupesPage(this), FilesPage(this), AppsPage(this))
         savedInstanceState?.let { b -> pages.forEach { it.restore(b) } }
         wide = resources.configuration.screenWidthDp >= 600
@@ -181,16 +210,59 @@ class MainActivity : Activity() {
 
     /** Fills the bar and the page from what the jobs know now. */
     fun refresh() {
-        title.text = pages[tab].title()
-        actions.removeAllViews()
-        pages[tab].actions(actions)
-        actions.addView(Kit.iconButton(this, R.drawable.ic_settings, "Settings") { startActivity(Intent(this, SettingsActivity::class.java)) })
+        Kit.show(title, pages[tab].title())
+        wanted.clear()
+        pages[tab].actions()
+        addAction(R.drawable.ic_settings, "Settings") { startActivity(Intent(this, SettingsActivity::class.java)) }
+        showActions()
         pages[tab].refresh()
         updateBack()
     }
 
-    fun addAction(bar: LinearLayout, icon: Int, description: String, onClick: (View) -> Unit) {
-        bar.addView(Kit.iconButton(this, icon, description, onClick))
+    private class Action(val icon: Int, val description: String, val onClick: (View) -> Unit)
+
+    private val wanted = ArrayList<Action>()
+    private var shownActions: List<Any> = emptyList()
+
+    /** A button in the bar at the top, asked for by the page on each refresh. */
+    fun addAction(icon: Int, description: String, onClick: (View) -> Unit) {
+        wanted += Action(icon, description, onClick)
+    }
+
+    /**
+     * The bar's buttons are made again only when others are wanted: a running job refreshes the screen four times a
+     * second, and a button replaced under your finger never hears it lift.
+     */
+    private fun showActions() {
+        val key = wanted.map { it.icon to it.description }
+        if (key != shownActions) {
+            shownActions = key
+            actions.removeAllViews()
+            for (w in wanted) actions.addView(Kit.iconButton(this, w.icon, w.description, w.onClick))
+        } else for ((i, w) in wanted.withIndex()) actions.getChildAt(i).setOnClickListener(w.onClick)
+    }
+
+    /** Reads what the app may do; whether that changed. */
+    private fun readAccess(): Boolean {
+        val f = Storage.hasAllFiles()
+        val u = Storage.hasUsage(this)
+        val changed = f != files || u != usage
+        files = f
+        usage = u
+        return changed
+    }
+
+    /** Up to date once more: scans at once when the app may (at start, and after a setting changed what it finds). */
+    private fun catchUp() {
+        pages[tab].shown()
+        if (files && Jobs.wantScan && !Jobs.scanning && !Jobs.cleaning) Jobs.scan(this)
+        refresh()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        // In split screen access can be given right beside the app, which never leaves the screen.
+        if (hasFocus && readAccess()) catchUp()
     }
 
     override fun onResume() {
@@ -200,16 +272,19 @@ class MainActivity : Activity() {
             return
         }
         Jobs.listen(onChange)
-        volumes = Storage.volumes(this)
-        pages[tab].shown()
-        // Scan at once when the app may (at start, and after a setting changed what it finds), so Home shows what can go.
-        if (Storage.hasAllFiles() && Jobs.wantScan && !Jobs.scanning && !Jobs.cleaning) Jobs.scan(this)
-        refresh()
+        mounted = null
+        readAccess()
+        catchUp()
     }
 
     override fun onPause() {
         super.onPause()
         Jobs.unlisten(onChange)
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        unregisterReceiver(onPackages)
     }
 
     // ------------------------------------------------------------------ back
@@ -286,7 +361,7 @@ class MainActivity : Activity() {
         return when (toBin) {
             0 -> if (all == 1) "It's deleted for good." else "They're deleted for good."
             all -> (if (all == 1) "It waits" else "They wait") + " in the bin for $days: put back what you want from Junk › Bin."
-            else -> "${Fmt.count(toBin, "file")} of yours wait in the bin for $days; the junk is deleted for good."
+            else -> "${Fmt.count(toBin, "file")} of yours ${if (toBin == 1) "waits" else "wait"} in the bin for $days; the junk is deleted for good."
         }
     }
 
@@ -332,12 +407,14 @@ class MainActivity : Activity() {
 
     fun pageOf(i: Int): Page = pages[i]
 
-    private var volumes: List<io.github.tanay7.cleaner.core.Volume> = emptyList()
+    private var mounted: List<Volume>? = null
+
+    /** The volumes of the last scan, or (before the first one) those there were when the screen came up. */
+    fun volumes(): List<Volume> = Jobs.snapshot?.volumes ?: mounted ?: Storage.volumes(this).also { mounted = it }
 
     /** Where a path is, for people: "Download/Old", or "SD card/DCIM" on a memory card. */
     fun where(path: String): String {
-        if (volumes.isEmpty()) volumes = Storage.volumes(this)
-        for (v in volumes) {
+        for (v in volumes()) {
             if (path == v.path) return v.name
             if (path.startsWith(v.path + "/")) {
                 val rel = path.substring(v.path.length + 1)
@@ -353,8 +430,8 @@ class MainActivity : Activity() {
         if (dir) {
             e += "Open in Files" to { openFolder(path) }
         } else {
-            e += "Open" to { if (!io.github.tanay7.cleaner.sys.FileShare.open(this, path)) snack("No app here opens this kind of file") }
-            e += "Share" to { if (!io.github.tanay7.cleaner.sys.FileShare.share(this, path)) snack("No app here can share it") }
+            e += "Open" to { if (!FileShare.open(this, path)) snack("No app here opens this kind of file") }
+            e += "Share" to { if (!FileShare.share(this, path)) snack("No app here can share it") }
             e += "Show in Files" to { openFolder(path.substringBeforeLast('/')) }
         }
         e += (if (junk) "Never offer this again" else "Protect from cleaning") to { protect(path) }
@@ -363,7 +440,7 @@ class MainActivity : Activity() {
     }
 
     private fun deleteOne(path: String, dir: Boolean, onDeleted: () -> Unit) {
-        val st = io.github.tanay7.cleaner.core.Stat.of(path)
+        val st = Stat.of(path)
         if (st == null) {
             snack("It's gone already")
             onDeleted()

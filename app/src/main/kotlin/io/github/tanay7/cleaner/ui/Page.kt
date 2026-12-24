@@ -1,10 +1,14 @@
 package io.github.tanay7.cleaner.ui
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.Outline
+import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.media.ThumbnailUtils
 import android.os.Bundle
 import android.os.CancellationSignal
@@ -19,14 +23,12 @@ import android.view.ViewOutlineProvider
 import android.widget.AbsListView
 import android.widget.BaseAdapter
 import android.widget.FrameLayout
-import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.ProgressBar
 import android.widget.TextView
 import io.github.tanay7.cleaner.R
-import io.github.tanay7.cleaner.sys.Storage
 import java.io.File
 import java.lang.ref.WeakReference
 import java.util.concurrent.LinkedBlockingDeque
@@ -47,7 +49,8 @@ abstract class Page(val a: MainActivity) {
     /** Whether [view] was made: the window's insets only go to pages that exist. */
     val made: Boolean get() = root != null
 
-    open fun actions(bar: LinearLayout) {}
+    /** Asks for the page's buttons in the bar at the top ([MainActivity.addAction]). */
+    open fun actions() {}
     open fun shown() {}
     open fun insets() {}
     open fun canGoBack(): Boolean = false
@@ -82,7 +85,7 @@ abstract class Page(val a: MainActivity) {
         })
     }
 
-    protected fun hasFiles() = Storage.hasAllFiles()
+    protected fun hasFiles() = a.files
 }
 
 /** Puts a view in a list with space above and below it (lists can't hold margins). */
@@ -118,7 +121,6 @@ class Entry(
     val onClick: (() -> Unit)? = null,
     val onTick: (() -> Unit)? = null,
     val onMore: ((View) -> Unit)? = null,
-    val onLong: ((View) -> Unit)? = null,
 ) {
     companion object {
         const val TOP = 0
@@ -184,7 +186,9 @@ class EntryView(c: Context) : LinearLayout(c) {
     private val chevron = Kit.vector(c, R.drawable.ic_chevron_right, c.getColor(R.color.text3), 20)
     private val text1 = c.getColor(R.color.text)
     private val text3 = c.getColor(R.color.text3)
-    private var entry: Entry? = null
+    /** The round background of the icon, coloured for each row, and the tick boxes made so far. */
+    private val circle = GradientDrawable().apply { shape = GradientDrawable.OVAL }
+    private val boxes = arrayOfNulls<Drawable>(3)
 
     init {
         orientation = VERTICAL
@@ -195,6 +199,7 @@ class EntryView(c: Context) : LinearLayout(c) {
         addView(body, LayoutParams(MATCH, WRAP))
 
         tick.scaleType = ImageView.ScaleType.CENTER
+        tick.setBackgroundResource(R.drawable.bg_drawer_item)
         tick.setPadding(Kit.dp(c, 2), Kit.dp(c, 2), Kit.dp(c, 2), Kit.dp(c, 2))
         body.addView(tick, LayoutParams(Kit.dp(c, 40), Kit.dp(c, 40)).apply { marginEnd = Kit.dp(c, 6) })
 
@@ -219,7 +224,6 @@ class EntryView(c: Context) : LinearLayout(c) {
     }
 
     fun bind(e: Entry) {
-        entry = e
         val c = context
         setBackgroundResource(when (e.place) {
             Entry.TOP -> R.drawable.bg_row_top
@@ -231,33 +235,23 @@ class EntryView(c: Context) : LinearLayout(c) {
 
         if (e.tick == null) tick.visibility = GONE else {
             tick.visibility = VISIBLE
-            tick.setImageDrawable(TickBox.of(c, e.tick))
+            tick.setImageDrawable(boxes[e.tick] ?: TickBox.of(c, e.tick).also { boxes[e.tick] = it })
             tick.contentDescription = if (e.tick == Entry.TICK_OFF) "Not ticked: ${e.title}" else "Ticked: ${e.title}"
-            tick.setBackgroundResource(R.drawable.bg_drawer_item)
             tick.setOnClickListener { e.onTick?.invoke() }
         }
 
-        if (e.thumb != null) {
-            iconBox.visibility = VISIBLE
+        iconBox.visibility = if (e.thumb != null || e.icon != 0) VISIBLE else GONE
+        if (e.thumb == null || !Thumbs.show(icon, e.thumb, Kit.dp(c, 40))) {
+            if (e.thumb == null) Thumbs.forget(icon)
             icon.scaleType = ImageView.ScaleType.CENTER
-            icon.imageTintList = android.content.res.ColorStateList.valueOf(e.tint)
-            icon.setImageResource(if (e.icon != 0) e.icon else R.drawable.ic_file)
-            icon.background = circle(e.tint)
-            Thumbs.load(icon, e.thumb, Kit.dp(c, 40))
-        } else if (e.icon != 0) {
-            Thumbs.forget(icon)
-            iconBox.visibility = VISIBLE
-            icon.scaleType = ImageView.ScaleType.CENTER
-            icon.imageTintList = android.content.res.ColorStateList.valueOf(e.tint)
+            icon.imageTintList = ColorStateList.valueOf(e.tint)
             icon.setImageResource(e.icon)
-            icon.background = circle(e.tint)
-        } else {
-            Thumbs.forget(icon)
-            iconBox.visibility = GONE
+            circle.setColor((e.tint and 0x00FFFFFF) or 0x26000000)
+            icon.background = circle
         }
 
         title.text = e.title
-        title.typeface = if (e.strong) Kit.medium else android.graphics.Typeface.DEFAULT
+        title.typeface = if (e.strong) Kit.medium else Typeface.DEFAULT
         title.textSize = if (e.note) 13f else 16f
         title.setTextColor(if (e.note) text3 else text1)
         title.maxLines = if (e.note) 8 else 2
@@ -295,21 +289,12 @@ class EntryView(c: Context) : LinearLayout(c) {
             setOnClickListener(null)
             isClickable = false
         }
-        if (e.onLong != null) setOnLongClickListener { e.onLong.invoke(it); true } else {
-            setOnLongClickListener(null)
-            isLongClickable = false
-        }
-    }
-
-    private fun circle(tint: Int) = GradientDrawable().apply {
-        shape = GradientDrawable.OVAL
-        setColor((tint and 0x00FFFFFF) or 0x26000000)
     }
 }
 
 /** Material style tick boxes, drawn in the app's colours. */
 object TickBox {
-    fun of(c: Context, state: Int): android.graphics.drawable.Drawable {
+    fun of(c: Context, state: Int): Drawable {
         val size = Kit.dp(c, 20)
         val primary = c.getColor(R.color.primary)
         val box = GradientDrawable().apply {
@@ -324,7 +309,7 @@ object TickBox {
             setSize(Kit.dp(c, 10), Kit.dp(c, 2))
         }
         mark.setTint(c.getColor(R.color.on_primary))
-        val layers = android.graphics.drawable.LayerDrawable(arrayOf(box, mark))
+        val layers = LayerDrawable(arrayOf(box, mark))
         val inset = if (state == Entry.TICK_ON) Kit.dp(c, 2) else 0
         layers.setLayerSize(1, if (state == Entry.TICK_ON) size - 2 * inset else Kit.dp(c, 10), if (state == Entry.TICK_ON) size - 2 * inset else Kit.dp(c, 2))
         layers.setLayerGravity(1, Gravity.CENTER)
@@ -359,23 +344,22 @@ object Thumbs {
     /** For the screen tests, whose pretend files hold no pictures: nothing is decoded. */
     @Volatile var off = false
 
-    fun load(v: ImageView, key: String, px: Int) {
+    /** Shows the picture of [key] if it's there already; false: not yet (it comes when it's made, if [v] still wants it). */
+    fun show(v: ImageView, key: String, px: Int): Boolean {
         v.setTag(R.id.thumb, key)
-        if (off) return
-        cache.get(key)?.let { show(v, it); return }
-        if (key in failed) return
+        if (off) return false
+        cache.get(key)?.let { show(v, it); return true }
+        if (key in failed) return false
         val ref = WeakReference(v)
         val ctx = v.context.applicationContext
         pool.execute {
-            if (ref.get()?.getTag(R.id.thumb) != key) return@execute
-            val bmp = runCatching { make(ctx, key, px) }.getOrNull()
-            if (bmp == null) {
-                failed += key
-                return@execute
-            }
-            cache.put(key, bmp)
-            main.post { ref.get()?.takeIf { it.getTag(R.id.thumb) == key }?.let { show(it, bmp) } }
+            if (ref.get()?.getTag(R.id.thumb) != key || key in failed) return@execute
+            // A list brought up to date while its pictures are made asks for them again: it's made once all the same.
+            val bmp = cache.get(key) ?: runCatching { make(ctx, key, px) }.getOrNull()?.also { cache.put(key, it) }
+            if (bmp == null) failed += key
+            else main.post { ref.get()?.takeIf { it.getTag(R.id.thumb) == key }?.let { show(it, bmp) } }
         }
+        return false
     }
 
     private fun show(v: ImageView, b: Bitmap) {
@@ -455,11 +439,11 @@ class Working(c: Context) : LinearLayout(c) {
 
     /** [fraction] < 0: no measure of how far along it is. */
     fun set(head: String, detail: String, fraction: Float, onStop: (() -> Unit)?) {
-        this.head.text = head
-        this.detail.text = detail
+        Kit.show(this.head, head)
+        Kit.show(this.detail, detail)
         bar.isIndeterminate = fraction < 0
         if (fraction >= 0) bar.progress = (fraction * 1000).toInt()
-        if (bar.isIndeterminate) bar.indeterminateTintList = android.content.res.ColorStateList.valueOf(context.getColor(R.color.primary))
+        if (bar.isIndeterminate) bar.indeterminateTintList = ColorStateList.valueOf(context.getColor(R.color.primary))
         stop.visibility = if (onStop == null) View.GONE else View.VISIBLE
         stop.setOnClickListener { onStop?.invoke() }
     }

@@ -16,20 +16,23 @@ class Guard(roots: Collection<String>, exclusions: Collection<String> = emptyLis
     val roots: List<String> = roots.mapNotNull { r -> clean(r)?.let { runCatching { File(it).canonicalPath }.getOrNull() ?: it } }
         .distinct().sortedByDescending { it.length }
 
-    /** Protected folders (cleaned paths). */
+    /** Protected folders and files (cleaned paths). */
     val exclusions: List<String> = exclusions.mapNotNull { clean(it) }.distinct()
 
-    fun rootOf(path: String): String? = roots.firstOrNull { path.startsWith("$it/", ignoreCase = true) }
+    fun rootOf(path: String): String? = roots.firstOrNull { path.length > it.length && path.isAtOrIn(it) }
 
     /** The path below its volume ("DCIM/Camera/x.jpg"), or null outside every volume or for a volume itself. */
     fun relOf(path: String): String? = rootOf(path)?.let { path.substring(it.length + 1) }
 
-    fun isExcluded(path: String): Boolean =
-        exclusions.any { path.equals(it, ignoreCase = true) || path.startsWith("$it/", ignoreCase = true) }
+    /** Whether [path] is protected or lies in a protected folder. */
+    fun isExcluded(path: String): Boolean = exclusions.any { path.isAtOrIn(it) }
 
     /** Whether [path] is protected or holds a protected folder (deleting it would delete one). */
-    fun holdsExcluded(path: String): Boolean =
-        exclusions.any { it.equals(path, ignoreCase = true) || it.startsWith("$path/", ignoreCase = true) }
+    fun holdsExcluded(path: String): Boolean = exclusions.any { it.isAtOrIn(path) }
+
+    /** Whether this path is [folder] or lies in it (asked for every file, so nothing is made here). */
+    private fun String.isAtOrIn(folder: String): Boolean =
+        startsWith(folder, ignoreCase = true) && (length == folder.length || this[folder.length] == '/')
 
     /** Null when [path] may be deleted, otherwise why not. Touches the disk once (to see links in the path). */
     fun check(path: String): String? {

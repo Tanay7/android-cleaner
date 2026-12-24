@@ -1,5 +1,6 @@
 package io.github.tanay7.cleaner.ui
 
+import android.os.SystemClock
 import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
@@ -28,8 +29,10 @@ class HomePage(a: MainActivity) : Page(a) {
     private lateinit var heroButton: TextView
     private lateinit var rest: LinearLayout
     private var built: Any? = null
-    private var space = LongArray(2)
-    private var spaceAt = -1L
+    private val prefs = Prefs(a)
+    private var stateFor: Any? = null
+    private var space: LongArray? = null
+    private var spaceAt = 0L
 
     override fun title() = "Lean Cleaner"
 
@@ -78,8 +81,8 @@ class HomePage(a: MainActivity) : Page(a) {
         return h
     }
 
-    override fun actions(bar: LinearLayout) {
-        if (hasFiles() && !Jobs.scanning && !Jobs.cleaning) a.addAction(bar, R.drawable.ic_history, "Scan again") { Jobs.scan(a) }
+    override fun actions() {
+        if (hasFiles() && !Jobs.scanning && !Jobs.cleaning) a.addAction(R.drawable.ic_history, "Scan again") { Jobs.scan(a) }
     }
 
     override fun scrollToTop() = scroll.smoothScrollTo(0, 0)
@@ -88,25 +91,46 @@ class HomePage(a: MainActivity) : Page(a) {
         list.setPadding(dp(16), dp(4), dp(16), dp(24) + a.pageBottomInset)
     }
 
+    /** What's ticked may have changed in Junk meanwhile. */
+    override fun shown() {
+        stateFor = null
+    }
+
+    /** {total, free}. Android takes a while to say how full it is: after the first time it's asked off the main thread. */
+    private fun space(): LongArray {
+        val now = SystemClock.elapsedRealtime()
+        val known = space
+        if (known == null) {
+            spaceAt = now
+            return Storage.space(a).also { space = it }
+        }
+        // Not more than once a second while a job refreshes the screen.
+        if (now - spaceAt > 1000) {
+            spaceAt = now
+            val app = a.applicationContext
+            Bg.run({ Storage.space(app) }) { s ->
+                if (s != null && !s.contentEquals(space)) {
+                    space = s
+                    refresh()
+                }
+            }
+        }
+        return known
+    }
+
     override fun refresh() {
         view()
-        // Asking Android how full it is costs a call to it: not more than once a second while a job ticks.
-        val now = android.os.SystemClock.elapsedRealtime()
-        if (spaceAt < 0 || now - spaceAt > 1000) {
-            space = Storage.space(a)
-            spaceAt = now
-        }
-        val space = space
+        heroState()
+        val space = space()
         val total = space[0]
         val usedBytes = (space[0] - space[1]).coerceAtLeast(0)
         ring.set(if (total > 0) usedBytes.toFloat() / total else 0f, Fmt.percent(usedBytes, total), "used")
-        used.text = "${Fmt.size(usedBytes)} used"
-        of.text = "of ${Fmt.size(total)} · ${Fmt.size(space[1])} free"
-        heroState()
+        Kit.show(used, "${Fmt.size(usedBytes)} used")
+        Kit.show(of, "of ${Fmt.size(total)} · ${Fmt.size(space[1])} free")
 
         // The cards below change only when there's something new to show.
         val snap = Jobs.snapshot
-        val key = listOf(hasFiles(), snap, Jobs.dupes, Jobs.apps?.size, Prefs(a).freedTotal, Prefs(a).autoLast, Look.dark(a))
+        val key = listOf(snap, Jobs.dupes, Jobs.apps?.size, prefs.freedTotal, prefs.autoLast)
         if (key != built) {
             built = key
             rest.removeAllViews()
@@ -121,6 +145,19 @@ class HomePage(a: MainActivity) : Page(a) {
 
     private fun heroState() {
         val snap = Jobs.snapshot
+        val key = listOf(hasFiles(), snap, Jobs.cleaning, Jobs.scanning, Jobs.scanError)
+        if (key != stateFor) {
+            stateFor = key
+            buildHero(snap)
+            // A job began or ended: how full the phone is has likely changed.
+            spaceAt = 0L
+        }
+        // The one line that moves while a job runs.
+        if (hasFiles() && Jobs.cleaning) Kit.show(sub, "${Fmt.number(Jobs.cleanDone.toLong())} of ${Fmt.count(Jobs.cleanTotal, "item")}")
+        else if (hasFiles()) Jobs.scanProgress?.let { p -> Kit.show(sub, "${Fmt.count(p.files.get(), "file")} · ${Fmt.size(p.bytes.get())}") }
+    }
+
+    private fun buildHero(snap: Snapshot?) {
         heroBar.visibility = View.GONE
         heroButton.visibility = View.VISIBLE
         when {
@@ -132,14 +169,11 @@ class HomePage(a: MainActivity) : Page(a) {
             }
             Jobs.cleaning -> {
                 state.text = "Cleaning…"
-                sub.text = "${Fmt.number(Jobs.cleanDone.toLong())} of ${Fmt.count(Jobs.cleanTotal, "item")}"
                 heroBar.visibility = View.VISIBLE
                 heroButton.visibility = View.GONE
             }
             Jobs.scanning -> {
-                val p = Jobs.scanProgress
                 state.text = "Looking through your storage…"
-                sub.text = if (p == null) "" else "${Fmt.count(p.files.get(), "file")} · ${Fmt.size(p.bytes.get())}"
                 heroBar.visibility = View.VISIBLE
                 heroButton.text = "Stop"
                 heroButton.setOnClickListener { Jobs.stopScan() }
@@ -275,10 +309,9 @@ class HomePage(a: MainActivity) : Page(a) {
     }
 
     private fun footer(snap: Snapshot?) {
-        val p = Prefs(a)
         val lines = ArrayList<String>()
-        if (p.freedTotal > 0) lines += "Freed with Lean Cleaner so far: ${Fmt.size(p.freedTotal)}"
-        if (p.autoLast > 0) lines += "Cleaned on its own ${Fmt.age(p.autoLast)}: freed ${Fmt.size(p.autoFreed)}"
+        if (prefs.freedTotal > 0) lines += "Freed with Lean Cleaner so far: ${Fmt.size(prefs.freedTotal)}"
+        if (prefs.autoLast > 0) lines += "Cleaned on its own ${Fmt.age(prefs.autoLast)}: freed ${Fmt.size(prefs.autoFreed)}"
         if (snap != null) lines += "Last scan: ${Fmt.count(snap.files, "file")} in ${String.format(java.util.Locale.US, "%.1f", snap.tookMs / 1000.0)} s"
         lines += "No internet access: what's on your phone stays there."
         rest.addView(Kit.text(a, lines.joinToString("\n"), 13f, R.color.text3).apply {

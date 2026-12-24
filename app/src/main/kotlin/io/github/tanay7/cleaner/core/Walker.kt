@@ -5,6 +5,7 @@ import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.Paths
 import java.nio.file.attribute.BasicFileAttributes
+import java.util.concurrent.Executors
 import java.util.concurrent.ForkJoinPool
 import java.util.concurrent.ForkJoinTask
 import java.util.concurrent.RecursiveAction
@@ -41,7 +42,6 @@ class Progress {
     val files = AtomicInteger()
     val folders = AtomicInteger()
     val bytes = AtomicLong()
-    @Volatile var current: String = ""
 }
 
 /**
@@ -59,7 +59,12 @@ class Walker(
         /** Whether to go into a subfolder (rel: below its volume). */
         fun enter(root: String, path: String, rel: String): Boolean = true
 
-        fun file(root: String, dir: String, rel: String, name: String, size: Long, mtime: Long)
+        /**
+         * What takes the files right in a folder, asked once, at its first file (rel: below its volume, "" for the
+         * volume itself). What holds for all of them is worked out here, once, not for each file. Null: not interested
+         * (they still count in the folder's size).
+         */
+        fun files(root: String, path: String, rel: String): Files?
 
         /**
          * A folder's own contents, once they're listed: the bytes and number of its files, its subfolders (names), and
@@ -67,6 +72,11 @@ class Walker(
          * folder itself couldn't be read.
          */
         fun folder(root: String, path: String, rel: String, bytes: Long, files: Int, subdirs: List<String>, others: Int, listed: Boolean) {}
+    }
+
+    /** Takes the files of one folder, one after the other on one thread. */
+    fun interface Files {
+        fun file(path: String, name: String, size: Long, mtime: Long)
     }
 
     fun walk(roots: List<String>, sink: Sink) {
@@ -80,13 +90,23 @@ class Walker(
         }
     }
 
+    /** Does [work] for each of [items] on the walk's threads, and ends when they're done or the walk is cancelled. */
+    fun <T> each(items: Collection<T>, work: (T) -> Unit) {
+        if (items.isEmpty()) return
+        val pool = Executors.newFixedThreadPool(threads.coerceIn(1, 8))
+        try {
+            for (f in items.map { pool.submit { if (!cancel.get()) work(it) } }) runCatching { f.get() }
+        } finally {
+            pool.shutdownNow()
+        }
+    }
+
     private inner class Visit(val root: String, val path: String, val rel: String, val sink: Sink) : RecursiveAction() {
         override fun compute() {
             if (cancel.get()) return
             val sub = ArrayList<Visit>()
             try {
                 progress.folders.incrementAndGet()
-                progress.current = path
                 val names = File(path).list()
                 if (names == null) {
                     sink.folder(root, path, rel, 0, 0, emptyList(), 0, listed = false)
@@ -95,6 +115,9 @@ class Walker(
                 var bytes = 0L
                 var files = 0
                 var others = 0
+                var told = 0 // files and bytes the progress knows of already
+                var toldBytes = 0L
+                var taker: Files? = null
                 val dirs = ArrayList<String>()
                 for (name in names) {
                     if (cancel.get()) return
@@ -104,22 +127,30 @@ class Walker(
                         others++
                         continue
                     }
-                    val childRel = if (rel.isEmpty()) name else "$rel/$name"
                     when (st.type) {
                         Stat.FILE -> {
+                            if (files == 0) taker = sink.files(root, path, rel)
                             files++
                             bytes += st.size
-                            progress.files.incrementAndGet()
-                            progress.bytes.addAndGet(st.size)
-                            sink.file(root, path, childRel, name, st.size, st.mtime)
+                            // In lots: every thread adds to these, and each addition makes the others wait.
+                            if (files - told == 64) {
+                                progress.files.addAndGet(files - told)
+                                progress.bytes.addAndGet(bytes - toldBytes)
+                                told = files
+                                toldBytes = bytes
+                            }
+                            taker?.file(child, name, st.size, st.mtime)
                         }
                         Stat.DIR -> {
                             dirs += name
+                            val childRel = if (rel.isEmpty()) name else "$rel/$name"
                             if (!isPrivate(childRel) && sink.enter(root, child, childRel)) sub += Visit(root, child, childRel, sink)
                         }
                         else -> others++
                     }
                 }
+                progress.files.addAndGet(files - told)
+                progress.bytes.addAndGet(bytes - toldBytes)
                 sink.folder(root, path, rel, bytes, files, dirs, others, listed = true)
             } catch (_: Throwable) {
                 // An unreadable or vanished folder: the rest of the walk goes on.

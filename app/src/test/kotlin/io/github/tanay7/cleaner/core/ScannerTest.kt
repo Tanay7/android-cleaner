@@ -9,9 +9,12 @@ import java.io.File
 
 class ScannerTest {
     private fun scan(t: TestTree, installed: Set<String> = setOf("com.installed.app"), exclusions: List<String> = emptyList(),
-                     apk: (String) -> ApkInfo? = { null }, clutter: Clutter? = null): Snapshot =
-        Scanner(listOf(t.volume()), Guard(listOf(t.root), exclusions), clutter, null, installed, apk,
+                     apk: (String) -> ApkInfo? = { null }, clutter: Clutter? = null, junk: AppJunk? = null): Snapshot =
+        Scanner(listOf(t.volume()), Guard(listOf(t.root), exclusions), clutter, junk, installed, apk,
             Scanner.Options(largeMin = 1000, now = t.now)).run()
+
+    /** The app junk rules the app ships with. */
+    private val shippedJunk by lazy { File("src/main/assets/appjunk.tsv").bufferedReader().useLines { AppJunk.parse(it) } }
 
     private fun Snapshot.paths(cat: Cat) = of(cat)?.items?.map { it.path }?.toSet().orEmpty()
 
@@ -56,8 +59,7 @@ class ScannerTest {
         // SD Maid SE's app junk database lists every Download/*.crdownload: one changed today may still be downloading.
         t.file("Download/old.zip.crdownload", 50, daysAgo = 3)
         t.file("Download/now.zip.crdownload", 50)
-        val junk = File("src/main/assets/appjunk.tsv").bufferedReader().useLines { AppJunk.parse(it) }
-        val s = Scanner(listOf(t.volume()), Guard(listOf(t.root)), null, junk, emptySet(), { null }, Scanner.Options(now = t.now)).run()
+        val s = scan(t, junk = shippedJunk)
         assertEquals(setOf(t.path("Download/old.zip.crdownload")), s.paths(Cat.TEMP))
         assertTrue(s.found.none { f -> f.items.any { it.path == t.path("Download/now.zip.crdownload") } })
     }
@@ -173,6 +175,53 @@ class ScannerTest {
         assertTrue(s.paths(Cat.LOGS).isEmpty())
         assertTrue(s.paths(Cat.EMPTY).isEmpty())
         assertTrue(s.paths(Cat.LEFTOVERS).isEmpty())
+    }
+
+    @Test
+    fun protectedFilesArentAmongTheLargest() = TestTree().use { t ->
+        t.file("Keep/movie.mkv", 9000)
+        t.file("Films/mine.mkv", 8000)
+        t.file("Films/other.mkv", 7000)
+        val s = scan(t, exclusions = listOf(t.path("Keep"), t.path("Films/mine.mkv")))
+        assertEquals(listOf(t.path("Films/other.mkv")), s.large.map { it.path })
+        assertEquals("their sizes still count", 24000L, s.dirs[t.root]!!.total)
+    }
+
+    @Test
+    fun nothingIsListedInTwoKinds() = TestTree().use { t ->
+        val clutter = Clutter.parse(sequenceOf("gone.log\t\tcom.gone.one", "GoneEmpty\t\tcom.gone.two", "gone.apk\t\tcom.gone.three"))
+        t.file("gone.log", 40)
+        t.file("gone.apk", 40)
+        t.folder("GoneEmpty/Sub")
+        t.folder("adhub/cache")
+        val s = scan(t, clutter = clutter)
+        assertEquals(setOf(t.path("gone.log"), t.path("gone.apk"), t.path("GoneEmpty")), s.paths(Cat.LEFTOVERS))
+        assertEquals(setOf(t.path("adhub")), s.paths(Cat.APP_JUNK))
+        val all = s.found.flatMap { f -> f.items.map { it.path } }
+        assertEquals("each path once: $all", all.toSet().size, all.size)
+        assertEquals(4, all.size)
+    }
+
+    @Test
+    fun anInstalledAppsFolderInOtherLettersIsStillItsOwn() = TestTree().use { t ->
+        // Shared storage ignores letter case: this is the installed app's folder, whatever the letters.
+        t.file("COM.Installed.App/data.bin", 300)
+        t.file("Android/media/Com.Installed.App/a.jpg", 200)
+        assertNull(scan(t).of(Cat.LEFTOVERS))
+    }
+
+    @Test
+    fun otherTrashWaitsForALook() = TestTree().use { t ->
+        // What you deleted in another app, or on a computer, can still be brought back there: never a safe kind.
+        val bins = listOf(".FilesByGoogleTrash/a.jpg", ".\$recycle_bin\$/b.pdf", ".FileManagerRecycler/c.doc", ".estrongs/recycle/d.jpg",
+            "MIUI/Gallery/cloud/.trashBin/e.jpg", ".Trash-1000/files/f.txt", ".Trashes/501/g.txt")
+        for (b in bins) t.file(b, 20, daysAgo = 5)
+        // A folder of that name deeper down is an app's own (Obsidian keeps the notes you delete in <vault>/.trash).
+        t.file("Notes/Vault/.trash/idea.md", 20, daysAgo = 5)
+        val s = scan(t, junk = shippedJunk)
+        assertEquals(bins.map { t.path(it) }.toSet(), s.paths(Cat.TRASH))
+        assertTrue(s.found.none { f -> f.cat != Cat.TRASH && f.items.isNotEmpty() })
+        assertFalse(Cat.TRASH.safe)
     }
 
     @Test

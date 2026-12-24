@@ -11,7 +11,6 @@ import io.github.tanay7.cleaner.core.Clutter
 import io.github.tanay7.cleaner.core.Deleter
 import io.github.tanay7.cleaner.core.Found
 import io.github.tanay7.cleaner.core.DupeFinder
-import io.github.tanay7.cleaner.core.DupeGroup
 import io.github.tanay7.cleaner.core.DupeResult
 import io.github.tanay7.cleaner.core.Guard
 import io.github.tanay7.cleaner.core.Item
@@ -71,7 +70,7 @@ object Jobs {
         if (appJunk == null) appJunk = runCatching { ctx.assets.open("appjunk.tsv").bufferedReader().useLines { AppJunk.parse(it) } }.getOrNull()
     }
 
-    fun guard(ctx: Context): Guard = Guard(Storage.volumes(ctx).map { it.path }, Prefs(ctx).exclusions)
+    private fun guard(ctx: Context): Guard = Guard(Storage.volumes(ctx).map { it.path }, Prefs(ctx).exclusions)
 
     /**
      * Held while the bin changes: the scan's emptying of what waited its days never meets a cleanup moving files in
@@ -168,12 +167,12 @@ object Jobs {
     /**
      * Deletes [items] (each checked once more as it goes), then takes what's gone out of what the scan found, so every
      * screen is right at once without scanning again; [done] gets what was freed. With the bin on, what [mine] picks
-     * (by default, junk of the kinds that may hold your files) goes to the bin instead. [left] hears, on the main thread
-     * and before [done], the paths of [items] that are gone. False (and neither is called) if there's nothing to delete
-     * or another cleanup is running.
+     * (by default, junk of the kinds that may hold your files) goes to the bin instead. [check], if given, picks what of
+     * [items] still may go, just before (off the main thread: it looks at the disk). False (and [done] isn't called) if
+     * there's nothing to delete or another cleanup is running.
      */
     fun clean(
-        ctx: Context, items: List<Item>, mine: ((Item) -> Boolean)? = null, left: (gone: Set<String>) -> Unit = {},
+        ctx: Context, items: List<Item>, mine: ((Item) -> Boolean)? = null, check: (() -> List<Item>)? = null,
         done: (Report) -> Unit = {},
     ): Boolean {
         if (items.isEmpty() || !claim()) return false
@@ -190,31 +189,30 @@ object Jobs {
         ticking { cleaning }
         background("clean") {
             var report = Report.NONE
-            var gone: List<Item> = emptyList()
-            var moved: Set<String> = emptySet()
-            var binItems: List<Item>? = null
-            var guard: Guard? = null
             try {
-                val g = guard(app).also { guard = it }
+                val g = guard(app)
                 val prefs = Prefs(app)
                 val bin = Bin(g)
                 val binOn = prefs.binDays > 0
+                val going = check?.invoke() ?: items
+                cleanTotal = going.size
                 synchronized(binLock) {
-                    report = Deleter(g, bin = bin.takeIf { binOn }, toBin = toBin).delete(items) { d, _ -> cleanDone = d }
+                    report = Deleter(g, bin = bin.takeIf { binOn }, toBin = toBin).delete(going) { d, _ -> cleanDone = d }
                     runCatching { bin.tidy() }
                 }
-                gone = items.filter { Stat.of(it.path) == null }
-                if (report.inBin.isNotEmpty()) moved = gone.filter { toBin(it) && !inBin(it.path) }.map { it.path }.toHashSet()
-                tellMediaIndex(app, gone.map { it.path } + report.inBin)
-                if (report.inBin.isNotEmpty() || items.any { inBin(it.path) }) binItems = bin.items(Storage.volumes(app))
+                val gone = going.filter { Stat.of(it.path) == null }
                 prefs.freedTotal = prefs.freedTotal + report.freed
                 lastReport = report
+                // What was left alone isn't what the scan saw any more, a folder may have gone in part, and what's newer
+                // than the scan was never counted: look again.
+                val at = snapshot?.at ?: 0
+                if (report.skipped > 0 || report.failed.isNotEmpty() || going.any { it.mtime > at }) wantScan = true
+                forget(gone, report.moved.toHashSet()) { p -> g.rootOf(p)?.let { "$it/${Bin.DIR}" } }
+                if (report.inBin.isNotEmpty() || going.any { inBin(it.path) }) snapshot = snapshot?.withBin(bin.items(Storage.volumes(app)))
+                tellMediaIndex(app, gone.map { it.path } + report.inBin)
             } finally {
                 main.post {
-                    forget(gone, moved) { p -> guard?.rootOf(p)?.let { "$it/${Bin.DIR}" } }
-                    binItems?.let { showBin(it) }
                     cleaning = false
-                    left(gone.mapTo(HashSet()) { it.path })
                     done(report)
                     if (wantScan && !scanning) scan(app)
                     changed()
@@ -248,8 +246,6 @@ object Jobs {
         cleanDone = 0
         cleanTotal = 0
         changed()
-        var gone: List<Item> = emptyList()
-        var binItems: List<Item>? = null
         try {
             rules(app)
             val prefs = Prefs(app)
@@ -257,7 +253,8 @@ object Jobs {
             val guard = Guard(volumes.map { it.path }, prefs.exclusions)
             val bin = Bin(guard)
             val expired = synchronized(binLock) { runCatching { bin.expire(prefs.binDays.takeIf { it > 0 } ?: 7) }.getOrDefault(Report.NONE) }
-            if (expired.deleted > 0) binItems = bin.items(volumes)
+            prefs.freedTotal = prefs.freedTotal + expired.freed
+            if (expired.deleted > 0) snapshot = snapshot?.withBin(bin.items(volumes))
             val found = Scanner(
                 volumes, guard, clutter, appJunk, Apps.installed(app), { path -> Apps.apkInfo(app, path) },
                 Scanner.Options(oldDownloadDays = prefs.oldDownloadDays, largeCount = 0), Walker(threads = 2, cancel = cancel),
@@ -266,19 +263,17 @@ object Jobs {
             val items = safeJunk(app, found).flatMap { it.items }
             cleanTotal = items.size
             val report = Deleter(guard, cancel).delete(items) { d, _ -> cleanDone = d }
-            gone = items.filter { Stat.of(it.path) == null }
+            val gone = items.filter { Stat.of(it.path) == null }
+            // Out of what the app found before, only what it had found: what's new since was never counted there.
+            val known = snapshot?.found?.flatMapTo(HashSet()) { f -> f.items.map { it.path } }.orEmpty()
+            forget(gone.filter { it.path in known })
             tellMediaIndex(app, gone.map { it.path })
-            val freed = report.freed + expired.freed
-            prefs.freedTotal = prefs.freedTotal + freed
+            prefs.freedTotal = prefs.freedTotal + report.freed
             prefs.autoLast = System.currentTimeMillis()
-            prefs.autoFreed = freed
+            prefs.autoFreed = report.freed + expired.freed
             return !cancel.get()
         } finally {
             main.post {
-                // Out of what the app found before, only what it had found: what's new since was never counted there.
-                val known = snapshot?.found?.flatMapTo(HashSet()) { f -> f.items.map { it.path } }.orEmpty()
-                forget(gone.filter { it.path in known })
-                binItems?.let { showBin(it) }
                 cleaning = false
                 if (wantScan && !scanning) scan(app)
                 changed()
@@ -338,15 +333,6 @@ object Jobs {
         return true
     }
 
-    /** The bin's kind in what the scan found, as it is now. */
-    private fun showBin(items: List<Item>) {
-        val s = snapshot ?: return
-        val found = s.found.filter { it.cat != Cat.BIN }.toMutableList()
-        if (items.isNotEmpty()) found += Found(Cat.BIN, items.sortedByDescending { it.size })
-        found.sortBy { it.cat.ordinal }
-        snapshot = Snapshot(s.volumes, s.dirs, found, s.large, s.files, s.bytes, s.tookMs, s.at)
-    }
-
     /**
      * Tells Android's media index what went, as File Explorer's Disk Cleanup does after deleting, so galleries and
      * players don't show what isn't there any more. Android mostly knows already; this makes sure.
@@ -356,65 +342,14 @@ object Jobs {
         runCatching { MediaScannerConnection.scanFile(ctx, paths.take(2000).toTypedArray(), null, null) }
     }
 
-    /**
-     * Takes deleted files and folders out of the scan: out of the lists, and their sizes out of every folder above.
-     * What was [moved] to the bin counts in the bin's folder ([binOf] a path) instead.
-     */
+    /** Takes what was deleted out of what the scan and the duplicates search found ([Snapshot.without]). */
     private fun forget(gone: List<Item>, moved: Set<String> = emptySet(), binOf: (String) -> String? = { null }) {
-        val s = snapshot ?: return
-        if (gone.isEmpty()) return
-        val trees = HashSet<String>()
-        val files = HashSet<String>()
-        var bytes = 0L
-        var count = 0
-        for (it in gone) if (it.kind == Item.FILE) files += it.path else trees += it.path
-        for (it in gone) {
-            // What lies in another deleted folder was counted with it.
-            if (ancestorIn(it.path, trees, self = false)) continue
-            val d = if (it.kind == Item.FILE) null else s.dirs[it.path]
-            val size = d?.total ?: it.size
-            val n = d?.totalFiles ?: if (it.kind == Item.FILE) 1 else 0
-            var p = it.path.substringBeforeLast('/', "")
-            // A folder that came after the scan (a new holder in the bin) isn't known: the ones above it still are.
-            while (p.isNotEmpty()) {
-                s.dirs[p]?.let { up ->
-                    up.total = (up.total - size).coerceAtLeast(0)
-                    up.totalFiles = (up.totalFiles - n).coerceAtLeast(0)
-                }
-                p = p.substringBeforeLast('/', "")
-            }
-            val into = if (it.path in moved) binOf(it.path) else null
-            if (into == null) {
-                bytes += size
-                count += n
-            } else {
-                p = into
-                while (p.isNotEmpty()) {
-                    s.dirs[p]?.let { up ->
-                        up.total += size
-                        up.totalFiles += n
-                    }
-                    p = p.substringBeforeLast('/', "")
-                }
-            }
+        snapshot = snapshot?.without(gone, moved, binOf)
+        for (i in gone) unticked -= i.path
+        dupes?.without(gone)?.let { left ->
+            dupes = left
+            dupeTicked.retainAll(left.groups.flatMapTo(HashSet()) { g -> g.files.map { it.path } })
         }
-        fun goneItem(path: String) = path in files || ancestorIn(path, trees, self = true)
-        val dirs = if (trees.isEmpty()) s.dirs else s.dirs.filterKeys { !ancestorIn(it, trees, self = true) }
-        val found = s.found.mapNotNull { f -> f.items.filterNot { goneItem(it.path) }.takeIf { it.isNotEmpty() }?.let { Found(f.cat, it) } }
-        snapshot = Snapshot(s.volumes, dirs, found, s.large.filterNot { goneItem(it.path) }, (s.files - count).coerceAtLeast(0),
-            (s.bytes - bytes).coerceAtLeast(0), s.tookMs, s.at)
-        unticked.removeAll { goneItem(it) }
-    }
-
-    /** Whether [path] (or, with [self], the path itself) lies in one of [trees]. */
-    private fun ancestorIn(path: String, trees: Set<String>, self: Boolean): Boolean {
-        if (trees.isEmpty()) return false
-        var p = if (self) path else path.substringBeforeLast('/', "")
-        while (p.isNotEmpty()) {
-            if (p in trees) return true
-            p = p.substringBeforeLast('/', "")
-        }
-        return false
     }
 
     // ------------------------------------------------------------------ identical files
@@ -461,60 +396,46 @@ object Jobs {
         dupeCancel.set(true)
     }
 
-    /**
-     * The ticked copies, only from groups where at least one copy stays unticked and still exists unchanged: deleting
-     * never leaves you without the file.
-     */
-    fun dupesToDelete(): List<Item> {
-        val r = dupes ?: return emptyList()
-        val out = ArrayList<Item>()
-        for (g in r.groups) {
-            val ticked = g.files.filter { it.path in dupeTicked }
-            val kept = g.files.filter { it.path !in dupeTicked }
-            if (ticked.isEmpty() || kept.isEmpty()) continue
-            val keeperThere = kept.any { k -> Stat.of(k.path)?.let { it.type == Stat.FILE && it.size == k.size } == true }
-            if (keeperThere) out += ticked
-        }
-        return out
-    }
+    /** The ticked copies, less those of a group that would be left without the file (looks at the disk). */
+    fun dupesToDelete(): List<Item> = dupes?.groups.orEmpty().flatMap { it.deletable(dupeTicked) }
 
-    /** Deletes [dupesToDelete] (your own files: to the bin, when it's on). False if nothing goes or another cleanup runs. */
+    /** Deletes [dupesToDelete] (your own files: to the bin, when it's on). False if nothing is ticked or another cleanup runs. */
     fun cleanDupes(ctx: Context, done: (Report) -> Unit): Boolean {
-        val items = dupesToDelete()
-        return clean(ctx, items, { true }, left = { gone ->
-            val r = dupes
-            if (r != null) {
-                // Drop what's gone (known, so no file is looked at again here); a group with one copy left isn't a group.
-                val groups = r.groups.mapNotNull { g ->
-                    val left = g.files.filter { it.path !in gone }
-                    if (left.size > 1) DupeGroup(g.size, left) else null
-                }
-                dupes = DupeResult(groups, r.filesSeen, r.tookMs, r.at, r.minSize)
-                dupeTicked.retainAll(groups.flatMap { g -> g.files.map { it.path } }.toSet())
-            }
-        }, done = done)
+        val ticked = dupes?.groups.orEmpty().flatMap { g -> g.files.filter { it.path in dupeTicked } }
+        return clean(ctx, ticked, { true }, check = { dupesToDelete() }, done = done)
     }
 
     // ------------------------------------------------------------------ apps
 
     @Volatile var apps: List<AppRow>? = null
-    @Volatile var appsLoading = false
+    private var appsLoading = false
     /** When [apps] was read (elapsed time). */
     @Volatile var appsAt = 0L
 
+    private var appsAgain = false
+
+    /** Reads the list of apps; once more right after, if it's asked for while it's being read (the first may miss a change). */
     fun loadApps(ctx: Context) {
-        if (appsLoading) return
+        if (appsLoading) {
+            appsAgain = true
+            return
+        }
         val app = ctx.applicationContext
         appsLoading = true
-        changed()
         background("apps") {
             try {
                 val prefs = Prefs(app)
                 apps = Apps.list(app, prefs.systemApps, Storage.hasUsage(app))
                 appsAt = android.os.SystemClock.elapsedRealtime()
             } finally {
-                appsLoading = false
-                changed()
+                main.post {
+                    appsLoading = false
+                    if (appsAgain) {
+                        appsAgain = false
+                        loadApps(app)
+                    }
+                    changed()
+                }
             }
         }
     }

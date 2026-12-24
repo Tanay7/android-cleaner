@@ -2,8 +2,8 @@
 # On-device test, run by CI inside an Android emulator:   device-test.sh APK
 #   1. install the APK and give it all files access and usage access, as a person would in Settings
 #   2. put junk on the phone next to things that must stay: a person's photos and documents, the
-#      leftover of a removed app and an old download (offered, but never ticked for you), and a pair
-#      of identical documents
+#      leftover of a removed app, an old download and another app's recycle bin (offered, but never
+#      ticked for you), and a pair of identical documents
 #   3. Home: wait for the scan, clean the safe junk through the real button and dialog, and check
 #      that the junk is gone and everything else is still there
 #   4. Duplicates: find the identical pair, delete the ticked copy, check exactly one is left and the
@@ -45,7 +45,8 @@ here() { adb shell "[ -e '/sdcard/$1' ]" </dev/null; }
 
 SAFE=('DCIM/.thumbnails/t1.jpg' 'Music/.DS_Store' 'Music/Thumbs.db' 'Download/movie.mp4.crdownload' '.tlocalcookieid')
 KEEP=('DCIM/Camera/IMG_20260101_120000.jpg' 'Documents/Lease.pdf' 'Documents/notes/app.log' 'com.removed.game/saves/slot1.dat'
-  'Download/Map of Lisbon.pdf' 'Pictures/Screenshots/Screenshot_1.png' 'Download/in-progress.zip.crdownload')
+  'Download/Map of Lisbon.pdf' 'Pictures/Screenshots/Screenshot_1.png' 'Download/in-progress.zip.crdownload'
+  '.FilesByGoogleTrash/old.jpg' 'Notes/Vault/.trash/idea.md')
 mk "${SAFE[0]}" 200
 mk "${SAFE[1]}" 6
 mk "${SAFE[2]}" 18
@@ -58,6 +59,8 @@ mk "${KEEP[3]}" 4000
 mk "${KEEP[4]}" 1200 202401010000
 mk "${KEEP[5]}" 700
 mk "${KEEP[6]}" 300  # a download still being written: changed just now
+mk "${KEEP[7]}" 90   # another app's recycle bin: waits for a look
+mk "${KEEP[8]}" 2    # a notes app's own trash
 mk 'Documents/Tax return.pdf' 500
 adb shell "mkdir -p /sdcard/Download && cp '/sdcard/Documents/Tax return.pdf' '/sdcard/Download/Tax return.pdf'"
 adb shell "mkdir -p '/sdcard/Old phone backup/2019'"
@@ -98,7 +101,7 @@ waitfor() {  # waitfor REGEX SECONDS
 }
 
 # -- Home: scan, then clean the safe junk ---------------------------------------------------------
-adb shell am start -W -n $PKG/.ui.MainActivity >/dev/null
+adb shell am start -W -n $PKG/.ui.MainActivity </dev/null | grep TotalTime # how long until the first screen, in ms
 waitfor 'of junk can go$' 90 && ok "the scan found junk" || fail "no junk found on Home"
 shot 1-home
 indexed "${SAFE[2]}" && was_indexed=1 || was_indexed=0

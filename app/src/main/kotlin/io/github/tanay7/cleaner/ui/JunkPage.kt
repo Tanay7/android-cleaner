@@ -12,6 +12,7 @@ import io.github.tanay7.cleaner.core.Cat
 import io.github.tanay7.cleaner.core.Fmt
 import io.github.tanay7.cleaner.core.Found
 import io.github.tanay7.cleaner.core.Item
+import io.github.tanay7.cleaner.sys.FileShare
 import io.github.tanay7.cleaner.sys.Jobs
 import io.github.tanay7.cleaner.sys.Prefs
 
@@ -61,11 +62,11 @@ class JunkPage(a: MainActivity) : Page(a) {
         listView.setPadding(dp(16), dp(4), dp(16), dp(96) + a.pageBottomInset)
     }
 
-    override fun actions(bar: LinearLayout) {
+    override fun actions() {
         if (!hasFiles()) return
-        if (Jobs.scanning) a.addAction(bar, R.drawable.ic_close, "Stop the scan") { Jobs.stopScan() }
-        else if (!Jobs.cleaning) a.addAction(bar, R.drawable.ic_history, "Scan again") { Jobs.scan(a) }
-        if (Jobs.snapshot != null && !Jobs.cleaning) a.addAction(bar, R.drawable.ic_select_all, "Tick") { v -> tickMenu(v) }
+        if (Jobs.scanning) a.addAction(R.drawable.ic_close, "Stop the scan") { Jobs.stopScan() }
+        else if (!Jobs.cleaning) a.addAction(R.drawable.ic_history, "Scan again") { Jobs.scan(a) }
+        if (Jobs.snapshot != null && !Jobs.cleaning) a.addAction(R.drawable.ic_select_all, "Tick") { v -> tickMenu(v) }
     }
 
     override fun scrollToTop() = listView.smoothScrollToPosition(0)
@@ -93,6 +94,7 @@ class JunkPage(a: MainActivity) : Page(a) {
         if (key != built) {
             built = key
             build()
+            updateBottom()
         }
         if (Jobs.scanning) {
             val p = Jobs.scanProgress
@@ -101,7 +103,6 @@ class JunkPage(a: MainActivity) : Page(a) {
             working.set("Cleaning…", "${Fmt.number(Jobs.cleanDone.toLong())} of ${Fmt.count(Jobs.cleanTotal, "item")}",
                 if (Jobs.cleanTotal > 0) Jobs.cleanDone.toFloat() / Jobs.cleanTotal else -1f, null)
         }
-        updateBottom()
     }
 
     private fun build() {
@@ -228,7 +229,7 @@ class JunkPage(a: MainActivity) : Page(a) {
     private fun binMenu(anchor: View, it: Item, dir: Boolean) {
         val e = ArrayList<Pair<String, () -> Unit>>()
         e += "Put back" to { a.putBack(listOf(it.path)) }
-        if (!dir) e += "Open" to { if (!io.github.tanay7.cleaner.sys.FileShare.open(a, it.path)) a.snack("No app here opens this kind of file") }
+        if (!dir) e += "Open" to { if (!FileShare.open(a, it.path)) a.snack("No app here opens this kind of file") }
         e += "Delete for good" to { a.deleteWithConfirm(listOf(it), it.name) }
         a.itemMenu(anchor, e)
     }

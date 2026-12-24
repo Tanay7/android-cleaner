@@ -8,14 +8,14 @@ ads	.appodeal			^(?:\.appodeal)$
 ads	data/.push_deviceid|data/.push_udid			^(?:data/\.push_deviceid)$^(?:data/\.push_udid)$
 ads	tencent/beacon/			^(?>tencent/beacon/)(.+?)$
 ads	.sysdv/			^(?>.sysdv/)(.+?)$
-logs		Splashtop.log.		^(?:Splashtop\.log\.[0-9]+?)$
+logs	Splashtop.log.			^(?:Splashtop\.log\.[0-9]+?)$
 logs	yahoo/atom/Debug/|yahoo/mail/Debug/|yahoo/weather/Debug/|yahoo/yeti/Debug/|yahoo/ecauction/Debug/|yahoo/fantasyfootball/Debug/|yahoo/search/Debug/|yahoo/finance/Debug/|yahoo/im/Debug/|yahoo/flickr/Debug/|yahoo/cricket/Debug/|yahoo/com.yahoo.mobile.client.android			^(?:yahoo/[\w.]+/Debug/)([\W\w]+)$
 logs	tapatalkLog/			^(?:tapatalkLog/)([0-9\-]+?Log.txt)$
 logs	amazonmp3/temp/			^(?:amazonmp3/temp/)(log.txt)$^(?:amazonmp3/temp/)(AMPmetrics_v2.txt)$
 logs	com.kanjian.radio_			^(?>com\.kanjian\.radio_[0-9]+?\.log)$
 logs	mobilecare/			^(?:mobilecare/)(update.log)$^(?:mobilecare/)(screen_shot.log)$
 logs	FrostWire/.azureus/logs/			^(?:FrostWire/\.azureus/logs/)(debug_.\.log)$^(?:FrostWire/\.azureus/logs/)(UPnP_.\.log)$
-logs		btsnoop_hci.log		^(?:btsnoop_hci.log(?:\.last)?)$
+logs	btsnoop_hci.log			^(?:btsnoop_hci.log(?:\.last)?)$
 logs	MaleWorkout/crash/			^(?:MaleWorkout/crash/)(.+?)$
 logs	archos_debug/			^(?:archos_debug/)(.+?)$
 logs	tencent/MicroMsg/			^(?>tencent/MicroMsg/crash/)(.+?)$^(?>tencent/MicroMsg/xlog/)(.+?)$^(?>tencent/MicroMsg/locallog/)(.+?)$^(?>tencent/MicroMsg/watchdog/)(.+?)$^(?>tencent/MicroMsg/failmsgfilecache/)(.+?)$^(?>tencent/MicroMsg/)(FTS5IndexMicroMsgInfo.txt)$^(?>tencent/MicroMsg/[0-9a-z-]{32}/logcat/)(?>.+)
@@ -60,7 +60,7 @@ cache	.lbsGo/avatar_cache/			^(?:\.lbsGo/avatar_cache/)([\W\w]+)$
 cache	wuba/jiaoyou/			^(?:wuba/jiaoyou/casheimage/)([\W\w]+)$
 cache	Skitch/Temp/			^(?:Skitch/Temp/)([\W\w]+)$
 cache	yahoo/weather/imgCache/			^(?:yahoo/weather/imgCache/)([\W\w]+)$
-cache		cache/mc.json		^(?:cache/)(mc.json)$
+cache	cache/mc.json			^(?:cache/)(mc.json)$
 cache	Pictures/perfectscreenshot_tmp/		.nomedia	^(?:Pictures/perfectscreenshot_tmp/)([\W\w]+)$
 cache	Magix/.tmp/			^(?:Magix/\.tmp/)([\W\w]+)$
 cache	amazonmp3/temp/			^(?:amazonmp3/temp/)([\W\w]+)$
@@ -118,11 +118,6 @@ cache	com.suning.mobile.ebuy/files/Pictures/cache/|oneplayer/.local/
 cache	SHAREit/.status/|SHAREit Lite/.status/|SHAREit Premium/.status/			
 cache	WhatsApp/Media/.Links/			^(?>WhatsApp/Media/\.Links/)(.+?)$
 cache	WhatsApp Business/Media/.Links/			^(?>WhatsApp Business/Media/\.Links/)(.+?)$
-cache	LocalKingMapN5/			^(?>LocalKingMapN5/)(.+?)$
-cache	inshot/.sound/			^(?>inshot/\.sound/)(.+?)$
-cache	Books/cr3_manual_			^Books/cr3_manual_.+?\.fb2$
-cache	.estrongs/.app_icon_back			^\.estrongs/\.app_icon_back/.+?$
-cache	SHAREit/.offline/|SHAREit Lite/.offline/|SHAREit Premium/.offline/			
 thumbs	.FX/CloudThumbnail/			^(?:\.FX/CloudThumbnail/)(.+?)$
 thumbs	.FX/ImageThumbnail/			^(?:\.FX/ImageThumbnail/)(.+?)$
 thumbs	infzm/thumb_image/			^(?:infzm/thumb_image/)([\W\w]+)$
@@ -132,13 +127,13 @@ thumbs	.thumbnails/		.nomedia	^(?:\.thumbnails/.+?/)(.+?)$
 thumbs	MIUI/music/album/.player_thumb			^(?:MIUI/music/album/\.player_thumb/)(.+?)$
 thumbs	MIUI/Video/thumb/			^(?:MIUI/Video/thumb/)(.+?)$
 thumbs	SHAREit/.thumbnails/|SHAREit Lite/.thumbnails/|SHAREit Premium/.thumbnails/|SHAREit/.mediathumbs/|SHAREit Lite/.mediathumbs/|SHAREit Premium/.mediathumbs/			
-cache	RecycleBin/			^(?:RecycleBin/)(.+?)$
-cache	.$recycle_bin$			^(?:\.\$recycle_bin\$/)(.+?)$
-cache	.recycle/			^(?:\.recycle/)(.+?)$
-cache	.SFM_trash/			^(?:\.SFM_trash/)(.+?)$
-cache	MIUI/Gallery/cloud/.trashBin			^(?:MIUI/Gallery/cloud/\.trashBin/)(.+?)$
-cache	.Android/.data/com.visky.gallery.data/.data/.secure/.recyclebin			^(?:\.Android/\.data/com\.visky\.gallery\.data/\.data/\.secure/\.recyclebin/)(.+?)$
-cache	.FileManagerRecycler			^(?:\.FileManagerRecycler/)(.+?)$
-cache	.$Trash$			^(?:\.\$Trash\$/)(.+?)$
-cache	.FilesByGoogleTrash			^(?:\.FilesByGoogleTrash/)(.+?)$
-cache	.estrongs/recycle/			^(?:\.estrongs/recycle/)(.+?)$
+bins	RecycleBin/			^(?:RecycleBin/)(.+?)$
+bins	.$recycle_bin$			^(?:\.\$recycle_bin\$/)(.+?)$
+bins	.recycle/			^(?:\.recycle/)(.+?)$
+bins	.SFM_trash/			^(?:\.SFM_trash/)(.+?)$
+bins	MIUI/Gallery/cloud/.trashBin			^(?:MIUI/Gallery/cloud/\.trashBin/)(.+?)$
+bins	.Android/.data/com.visky.gallery.data/.data/.secure/.recyclebin			^(?:\.Android/\.data/com\.visky\.gallery\.data/\.data/\.secure/\.recyclebin/)(.+?)$
+bins	.FileManagerRecycler			^(?:\.FileManagerRecycler/)(.+?)$
+bins	.$Trash$			^(?:\.\$Trash\$/)(.+?)$
+bins	.FilesByGoogleTrash			^(?:\.FilesByGoogleTrash/)(.+?)$
+bins	.estrongs/recycle/			^(?:\.estrongs/recycle/)(.+?)$

@@ -10,9 +10,9 @@ import android.widget.ListView
 import android.widget.TextView
 import io.github.tanay7.cleaner.R
 import io.github.tanay7.cleaner.core.Fmt
+import io.github.tanay7.cleaner.core.Guard
 import io.github.tanay7.cleaner.core.Item
 import io.github.tanay7.cleaner.core.Stat
-import io.github.tanay7.cleaner.core.Volume
 import io.github.tanay7.cleaner.sys.FileShare
 import io.github.tanay7.cleaner.sys.Jobs
 import io.github.tanay7.cleaner.sys.Storage
@@ -71,16 +71,16 @@ class FilesPage(a: MainActivity) : Page(a) {
         listView.setPadding(dp(16), dp(4), dp(16), dp(if (large) 96 else 24) + a.pageBottomInset)
     }
 
-    override fun actions(bar: LinearLayout) {
+    override fun actions() {
         if (!hasFiles()) return
-        if (!large) a.addAction(bar, R.drawable.ic_sort, "Sort") { v ->
+        if (!large) a.addAction(R.drawable.ic_sort, "Sort") { v ->
             a.itemMenu(v, listOf(
                 "Biggest first" to { setSort(SORT_SIZE) },
                 "By name" to { setSort(SORT_NAME) },
                 "Newest first" to { setSort(SORT_DATE) },
             ))
         }
-        if (!Jobs.scanning && !Jobs.cleaning) a.addAction(bar, R.drawable.ic_history, "Measure again") { Jobs.scan(a) }
+        if (!Jobs.scanning && !Jobs.cleaning) a.addAction(R.drawable.ic_history, "Measure again") { Jobs.scan(a) }
     }
 
     private fun setSort(s: Int) {
@@ -108,7 +108,7 @@ class FilesPage(a: MainActivity) : Page(a) {
             large = false
         } else {
             val p = path ?: return
-            val vols = volumes()
+            val vols = a.volumes()
             val vol = vols.firstOrNull { p == it.path || p.startsWith(it.path + "/") }
             path = when {
                 // On a card that was taken out: back where the tab starts.
@@ -134,10 +134,8 @@ class FilesPage(a: MainActivity) : Page(a) {
         sort = b.getInt("files.sort", SORT_SIZE)
     }
 
-    private fun volumes(): List<Volume> = Jobs.snapshot?.volumes ?: Storage.volumes(a)
-
     /** Where the Files tab starts: the list of volumes, or the phone's storage when there's only that. */
-    private fun home(): String? = volumes().let { if (it.size == 1) it[0].path else null }
+    private fun home(): String? = a.volumes().let { if (it.size == 1) it[0].path else null }
 
     override fun refresh() {
         view()
@@ -150,8 +148,8 @@ class FilesPage(a: MainActivity) : Page(a) {
         if (key != built) {
             built = key
             build()
+            updateBottom()
         }
-        updateBottom()
         if (insetFor != large) {
             insetFor = large
             insets()
@@ -200,7 +198,7 @@ class FilesPage(a: MainActivity) : Page(a) {
     }
 
     private fun buildVolumes(out: ArrayList<Any>) {
-        val vols = volumes()
+        val vols = a.volumes()
         for ((i, v) in vols.withIndex()) {
             val sp = if (v.removable) Storage.space(v.path) else Storage.space(a)
             val used = sp[0] - sp[1]
@@ -217,7 +215,7 @@ class FilesPage(a: MainActivity) : Page(a) {
         val d = snap?.dirs?.get(p)
         out += block(crumbs(p), 0, 8)
         val head = Kit.card(a)
-        val vol = volumes().firstOrNull { it.path == p }
+        val vol = a.volumes().firstOrNull { it.path == p }
         val name = vol?.name ?: p.substringAfterLast('/')
         head.addView(Kit.single(Kit.bold(a, name, 20f)))
         val sub = when {
@@ -237,7 +235,7 @@ class FilesPage(a: MainActivity) : Page(a) {
                 minimumHeight = dp(80)
             }, 8, 8)
             closed -> out += block(Kit.card(a).apply {
-                val rel = Jobs.guard(a).relOf(p)?.lowercase().orEmpty()
+                val rel = Guard(a.volumes().map { it.path }).relOf(p)?.lowercase().orEmpty()
                 val apps = listOf("android/data", "android/obb").any { rel == it || rel.startsWith("$it/") }
                 addView(Kit.empty(a, "🔒", if (apps) "Kept private by Android" else "Can't be read",
                     if (apps) "Android keeps this folder to the apps it belongs to: no other app can look inside." else "Android doesn't let apps read this folder."))
@@ -293,7 +291,7 @@ class FilesPage(a: MainActivity) : Page(a) {
         val scroll = HorizontalScrollView(a)
         scroll.isHorizontalScrollBarEnabled = false
         val row = Kit.row(a)
-        val vols = volumes()
+        val vols = a.volumes()
         val vol = vols.firstOrNull { p == it.path || p.startsWith(it.path + "/") }
         val steps = ArrayList<Pair<String, String?>>()
         if (vols.size > 1) steps += "Storage" to null

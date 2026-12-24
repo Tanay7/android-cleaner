@@ -5,6 +5,7 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Process
@@ -38,31 +39,30 @@ object Apps {
     }.getOrDefault(emptySet())
 
     /** The apps you installed (and updated system apps), or all of them; sizes and last use if [usage] is allowed. */
-    fun list(ctx: Context, withSystem: Boolean, usage: Boolean, stop: () -> Boolean = { false }): List<AppRow> {
+    fun list(ctx: Context, withSystem: Boolean, usage: Boolean): List<AppRow> {
         val pm = ctx.packageManager
-        val infos = runCatching { pm.getInstalledApplications(PackageManager.ApplicationInfoFlags.of(0)) }.getOrDefault(emptyList())
+        val packages = runCatching { pm.getInstalledPackages(PackageManager.PackageInfoFlags.of(0)) }.getOrDefault(emptyList())
         val lastUsed = if (usage) lastUsed(ctx) else emptyMap()
         val ssm = if (usage) ctx.getSystemService(StorageStatsManager::class.java) else null
         val user = Process.myUserHandle()
-        val out = ArrayList<AppRow>()
-        for (ai in infos) {
-            if (stop()) break
-            if (ai.packageName == ctx.packageName) continue
+        fun row(p: PackageInfo): AppRow? {
+            val ai = p.applicationInfo ?: return null
+            if (p.packageName == ctx.packageName) return null
             val system = (ai.flags and ApplicationInfo.FLAG_SYSTEM) != 0 && (ai.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0
-            if (system && !withSystem) continue
-            val pi = runCatching { pm.getPackageInfo(ai.packageName, PackageManager.PackageInfoFlags.of(0)) }.getOrNull()
-            val row = AppRow(ai.packageName, runCatching { ai.loadLabel(pm).toString() }.getOrDefault(ai.packageName), system,
-                pi?.versionName.orEmpty(), pi?.lastUpdateTime ?: 0)
+            if (system && !withSystem) return null
+            val row = AppRow(p.packageName, runCatching { ai.loadLabel(pm).toString() }.getOrDefault(p.packageName), system,
+                p.versionName.orEmpty(), p.lastUpdateTime)
             if (ssm != null) runCatching {
-                val st = ssm.queryStatsForPackage(ai.storageUuid, ai.packageName, user)
+                val st = ssm.queryStatsForPackage(ai.storageUuid, p.packageName, user)
                 row.appBytes = st.appBytes
                 row.dataBytes = st.dataBytes
                 row.cacheBytes = st.cacheBytes
             }
-            row.lastUsed = lastUsed[ai.packageName] ?: 0
-            out += row
+            row.lastUsed = lastUsed[p.packageName] ?: 0
+            return row
         }
-        return out
+        // Every app's name is read from its package and its sizes are a call to Android: several apps at a time.
+        return packages.parallelStream().map { row(it) }.toList().filterNotNull()
     }
 
     private fun lastUsed(ctx: Context): Map<String, Long> = runCatching {
