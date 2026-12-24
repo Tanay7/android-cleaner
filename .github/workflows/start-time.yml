@@ -19,11 +19,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - name: The three builds to compare
+      - name: The two builds to compare
         run: |
           mkdir -p "$RUNNER_TEMP/apk"
-          for c in e721818 c7c3acc c9aa736; do
-            git worktree add -q "$RUNNER_TEMP/$c" $c
+          for c in before after; do
+            git worktree add -q --detach "$RUNNER_TEMP/$c" $([ $c = before ] && echo c9aa736 || echo HEAD)
             (cd "$RUNNER_TEMP/$c" && ./gradlew --no-daemon -q :app:assembleRelease && cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/apk/$c.apk")
           done
           ls -l "$RUNNER_TEMP/apk"
@@ -33,15 +33,15 @@ jobs:
           adb wait-for-device; sleep 20
           adb shell 'for d in $(seq 1 60); do mkdir -p "/sdcard/Folder$d/Sub"; for f in $(seq 1 50); do echo x > "/sdcard/Folder$d/Sub/f$f.txt"; done; done' </dev/null
           start() { adb shell am start -S -W -n $P/.ui.MainActivity </dev/null | tr -d '\r' | sed -n 's/^TotalTime: //p'; }
-          for round in 1 2 3 4 5; do
-            case $((round % 3)) in 1) o="e721818 c7c3acc c9aa736";; 2) o="c7c3acc c9aa736 e721818";; 0) o="c9aa736 e721818 c7c3acc";; esac
+          for round in 1 2 3 4 5 6 7 8; do
+            [ $((round % 2)) = 1 ] && o="before after" || o="after before"
             for c in $o; do
               adb uninstall $P >/dev/null 2>&1
               adb install "$1/$c.apk" >/dev/null 2>&1 || { echo "no install of $c"; continue; }
               adb shell appops set $P MANAGE_EXTERNAL_STORAGE allow </dev/null
               adb shell appops set $P GET_USAGE_STATS allow </dev/null
               sleep 2; echo "START $c first $(start)"; sleep 3
-              for i in 1 2 3 4; do echo "START $c cold $(start)"; sleep 2; done
+              for i in 1 2 3; do echo "START $c cold $(start)"; sleep 2; done
             done
           done
           EOF
