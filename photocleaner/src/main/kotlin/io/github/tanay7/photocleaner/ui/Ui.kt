@@ -17,6 +17,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import io.github.tanay7.photocleaner.Bridge
 import kotlin.math.roundToInt
 
 const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
@@ -24,7 +25,7 @@ const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
 
 /** The host app's colours (Lean Cleaner's Kraft paper or Walnut), or Material You colours from the wallpaper. */
 class Palette(ctx: Context) {
-    private val host = io.github.tanay7.photocleaner.Bridge.colors?.let { pick -> runCatching { pick(ctx) }.getOrNull() }
+    private val host = Bridge.colors?.let { pick -> runCatching { pick(ctx) }.getOrNull() }
     val dark = host?.dark ?: ((ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES)
     private val c = { light: Int, night: Int -> ctx.getColor(if (dark) night else light) }
     val primary = host?.primary ?: c(android.R.color.system_accent1_600, android.R.color.system_accent1_200)

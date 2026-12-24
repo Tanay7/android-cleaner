@@ -4,7 +4,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import io.github.tanay7.photocleaner.Log
+import android.util.Log
 import io.github.tanay7.photocleaner.core.ImageFeatures
 
 /** What was learnt about one file: its fingerprint, and for photos what its pixels look like. */
@@ -83,47 +83,51 @@ class FeatureCache(private val ctx: Context) : SQLiteOpenHelper(ctx, NAME, null,
     private fun read(): HashMap<String, FeatureRow> {
         val out = HashMap<String, FeatureRow>()
         readableDatabase.rawQuery("SELECT * FROM features", null).use { c ->
-            val idx = (0 until c.columnCount).associateBy { c.getColumnName(it) }
-            fun i(n: String) = idx.getValue(n)
-            fun dbl(n: String): Double? = if (c.isNull(i(n))) null else c.getDouble(i(n))
-            fun flt(n: String): Float = if (c.isNull(i(n))) Float.NaN else c.getFloat(i(n))
+            // Each column's place is looked up once, not for every row.
+            fun at(name: String) = c.getColumnIndexOrThrow(name)
+            fun four(name: String) = IntArray(4) { at("$name$it") }
+            val key = at("key"); val size = at("size"); val modified = at("modified"); val sha = at("sha")
+            val w = at("w"); val h = at("h"); val taken = at("taken"); val camera = at("camera")
+            val error = at("error"); val orig = at("orig"); val analysed = at("analysed")
+            val phash = at("phash"); val variants = four("v"); val crop = at("crop"); val fine = four("f"); val cropFine = four("c")
+            val flat = at("flat"); val cb = at("cb"); val cr = at("cr"); val sat = at("sat"); val mean = at("mean")
+            val contrast = at("contrast"); val sharp = at("sharp"); val detail = at("detail"); val med = at("med")
+            val black = at("black"); val white = at("white")
+            fun longs(columns: IntArray) = LongArray(4) { c.getLong(columns[it]) }
+            fun flt(column: Int): Float = if (c.isNull(column)) Float.NaN else c.getFloat(column)
             while (c.moveToNext()) {
-                val features = if (c.getInt(i("analysed")) != 0) {
-                    ImageFeatures(
-                        phash = c.getLong(i("phash")),
-                        variants = longArrayOf(c.getLong(i("v0")), c.getLong(i("v1")), c.getLong(i("v2")), c.getLong(i("v3"))),
-                        cropHash = c.getLong(i("crop")),
-                        fine = longArrayOf(c.getLong(i("f0")), c.getLong(i("f1")), c.getLong(i("f2")), c.getLong(i("f3"))),
-                        cropFine = longArrayOf(c.getLong(i("c0")), c.getLong(i("c1")), c.getLong(i("c2")), c.getLong(i("c3"))),
-                        flat = c.getInt(i("flat")) != 0,
-                        cb = flt("cb"),
-                        cr = flt("cr"),
-                        saturation = flt("sat"),
-                        mean = flt("mean"),
-                        contrast = flt("contrast"),
-                        sharpness = flt("sharp"),
-                        detail = flt("detail"),
-                        median = flt("med"),
-                        black = flt("black"),
-                        white = flt("white"),
-                    )
-                } else {
-                    null
-                }
-                val key = c.getString(i("key"))
-                out[key] = FeatureRow(
-                    key = key,
-                    size = c.getLong(i("size")),
-                    modified = c.getLong(i("modified")),
-                    sha = c.getString(i("sha")),
-                    width = c.getInt(i("w")),
-                    height = c.getInt(i("h")),
-                    takenAt = dbl("taken"),
-                    camera = c.getString(i("camera")),
-                    features = features,
-                    error = c.getString(i("error")),
-                    original = c.getInt(i("orig")) != 0,
+                val features = if (c.getInt(analysed) == 0) null else ImageFeatures(
+                    phash = c.getLong(phash),
+                    variants = longs(variants),
+                    cropHash = c.getLong(crop),
+                    fine = longs(fine),
+                    cropFine = longs(cropFine),
+                    flat = c.getInt(flat) != 0,
+                    cb = flt(cb),
+                    cr = flt(cr),
+                    saturation = flt(sat),
+                    mean = flt(mean),
+                    contrast = flt(contrast),
+                    sharpness = flt(sharp),
+                    detail = flt(detail),
+                    median = flt(med),
+                    black = flt(black),
+                    white = flt(white),
                 )
+                val row = FeatureRow(
+                    key = c.getString(key),
+                    size = c.getLong(size),
+                    modified = c.getLong(modified),
+                    sha = c.getString(sha),
+                    width = c.getInt(w),
+                    height = c.getInt(h),
+                    takenAt = if (c.isNull(taken)) null else c.getDouble(taken),
+                    camera = c.getString(camera),
+                    features = features,
+                    error = c.getString(error),
+                    original = c.getInt(orig) != 0,
+                )
+                out[row.key] = row
             }
         }
         return out

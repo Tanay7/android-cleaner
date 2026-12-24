@@ -38,6 +38,7 @@ class RingView(c: Context, trackColor: Int, arcColor: Int, textColor: Int, capti
     }
 
     fun set(fraction: Float, center: String, caption: String) {
+        if (this.fraction == fraction.coerceIn(0f, 1f) && this.center == center && this.caption == caption) return
         this.fraction = fraction.coerceIn(0f, 1f)
         this.center = center
         this.caption = caption

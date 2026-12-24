@@ -34,7 +34,7 @@ class Scanner(
         val now: Long = System.currentTimeMillis(),
     )
 
-    private class Hit(val path: String, val isDir: Boolean, val size: Long, val alive: Boolean, val note: String)
+    private class Hit(val path: String, val isDir: Boolean, val size: Long, val mtime: Long, val alive: Boolean, val note: String)
 
     private val buckets = ConcurrentHashMap<Cat, ConcurrentLinkedQueue<Item>>()
     private val dirs = ConcurrentHashMap<String, Dir>()
@@ -69,7 +69,7 @@ class Scanner(
                 up.isNotEmpty()
             }
             fun listed(i: Item) = i.kind == Item.FILE && (folderIn(parent(i.path)) || i.path.lowercase() in trees)
-            for (q in buckets.values) q.removeIf(::listed)
+            for ((cat, q) in buckets) if (cat != Cat.LEFTOVERS) q.removeIf(::listed)
             apks.removeIf(::listed)
         }
         emptyFolders(trees)
@@ -111,20 +111,20 @@ class Scanner(
             if (top && relLower in AD_DIRS) adDirs += path
             if (installed.isEmpty()) return
             val marker = clutter?.lookup(relLower)
-            if (marker != null) marker(path, relLower, true, 0, marker)
+            if (marker != null) marker(path, relLower, true, 0, 0, marker)
             // A folder named after an app, in Android/media (where every folder is one) or at the top (only a name that
             // can't be anything else, such as com.example.app): the app's, if it's installed (whatever the letter case).
             val name = rel.substringAfterLast('/')
             val mediaPkg = !top && rel.length - name.length == MEDIA.length && relLower.startsWith(MEDIA)
             if (!mediaPkg && !(top && relLower.substringBefore('.') in PACKAGE_STARTS) || !PACKAGE.matches(name)) return
             val alive = name.lowercase() in installedLower
-            if (alive || mediaPkg || marker == null) hits += Hit(path, true, 0, alive, "$name isn't installed")
+            if (alive || mediaPkg || marker == null) hits += Hit(path, true, 0, 0, alive, "$name isn't installed")
         }
     }
 
     private fun parent(path: String): String = path.substringBeforeLast('/', "")
 
-    private fun marker(path: String, relLower: String, isDir: Boolean, size: Long, m: Clutter.Marker) {
+    private fun marker(path: String, relLower: String, isDir: Boolean, size: Long, mtime: Long, m: Clutter.Marker) {
         val owned = m.custodian || m.ownedBy(installed)
         // Your media folders (DCIM, Pictures, Documents…) hold what you made: what an app put there counts as yours.
         val inYourFolder = USER_FOLDERS.any { relLower.startsWith(it) }
@@ -136,7 +136,7 @@ class Scanner(
             if (m.owners.size > 1) append(" and others")
             if (risky) append(" · may hold your files")
         }
-        hits += Hit(path, isDir, size, alive, note)
+        hits += Hit(path, isDir, size, mtime, alive, note)
     }
 
     /**
@@ -168,7 +168,7 @@ class Scanner(
             if (hasProtected && guard.isExcluded(path)) return
             if (size >= options.largeMin && options.largeCount > 0) offerLarge(path, size, mtime)
             val lower = name.lowercase()
-            if (hasMarkers) (underLower + lower).let { r -> clutter?.lookup(r)?.let { marker(path, r, false, size, it) } }
+            if (hasMarkers) (underLower + lower).let { r -> clutter?.lookup(r)?.let { marker(path, r, false, size, mtime, it) } }
             val age = if (mtime > 0) now - mtime else 0L
             val ext = lower.substringAfterLast('.', "")
             fun item(note: String = "") = Item(path, size, mtime, Item.FILE, note)
@@ -283,7 +283,7 @@ class Scanner(
         }
         val items = outer.map { h ->
             if (h.isDir) Item(h.path, dirs[h.path]?.total ?: 0, 0, Item.TREE, h.note)
-            else Item(h.path, h.size, 0, Item.TREE, h.note)
+            else Item(h.path, h.size, h.mtime, Item.FILE, h.note)
         }
         for (i in items) add(Cat.LEFTOVERS, i)
         return items

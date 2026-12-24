@@ -84,7 +84,8 @@ class Walker(
         if (tasks.isEmpty()) return
         val pool = ForkJoinPool(threads.coerceIn(1, 8))
         try {
-            for (t in tasks) pool.invoke(t)
+            // The phone and a memory card at the same time: neither waits for the other.
+            tasks.map { pool.submit(it) }.forEach { it.join() }
         } finally {
             pool.shutdownNow()
         }

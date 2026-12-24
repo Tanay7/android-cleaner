@@ -2,7 +2,7 @@ package io.github.tanay7.photocleaner.ui
 
 import android.os.Handler
 import android.os.Looper
-import io.github.tanay7.photocleaner.Log
+import android.util.Log
 import java.util.concurrent.Executors
 
 /** Small jobs off the main thread (media-index checks), answered on it. Nothing thrown escapes. */

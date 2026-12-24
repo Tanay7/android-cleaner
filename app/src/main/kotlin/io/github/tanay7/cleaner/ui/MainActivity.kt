@@ -452,7 +452,7 @@ class MainActivity : Activity() {
         deleteWithConfirm(listOf(item), what, { true }, onDeleted)
     }
 
-    /** Android's own dialog that empties every app's cache. */
+    /** Android's own dialog that empties every app's cache in shared storage (not the ones inside the apps). */
     fun clearAppCaches() {
         if (!Storage.hasAllFiles()) {
             askAllFiles()
@@ -469,10 +469,11 @@ class MainActivity : Activity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQ_CLEAR_CACHES && resultCode == RESULT_OK) {
-            snack("Apps' caches cleared")
+        if (requestCode != REQ_CLEAR_CACHES) return
+        if (resultCode == RESULT_OK) {
+            snack("Apps' caches in shared storage cleared")
             Jobs.loadApps(this)
-        }
+        } else if (resultCode != RESULT_CANCELED) snack("Android couldn't clear them all")
     }
 
     /** The Files tab, in a folder. */

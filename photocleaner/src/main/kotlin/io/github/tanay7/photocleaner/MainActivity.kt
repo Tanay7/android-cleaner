@@ -222,7 +222,7 @@ class MainActivity : Activity() {
     /** Asks for photos and videos; [done] runs once the person has answered. */
     fun requestMedia(done: () -> Unit) {
         permissionDone = done
-        getSharedPreferences(io.github.tanay7.photocleaner.Bridge.PREFS, MODE_PRIVATE).edit().putBoolean("askedMedia", true).apply()
+        getSharedPreferences(Bridge.PREFS, MODE_PRIVATE).edit().putBoolean("askedMedia", true).apply()
         // ACCESS_MEDIA_LOCATION belongs to the same question (it adds no second one): with it Android
         // hands out the files' own bytes, not copies with the place a photo was taken blanked out.
         requestPermissions(
@@ -237,14 +237,14 @@ class MainActivity : Activity() {
     /** Android no longer shows the question after two refusals: then only Settings can grant it. */
     fun mediaBlocked(): Boolean =
         access() == Access.NONE &&
-            getSharedPreferences(io.github.tanay7.photocleaner.Bridge.PREFS, MODE_PRIVATE).getBoolean("askedMedia", false) &&
+            getSharedPreferences(Bridge.PREFS, MODE_PRIVATE).getBoolean("askedMedia", false) &&
             !shouldShowRequestPermissionRationale(Manifest.permission.READ_MEDIA_IMAGES)
 
     fun openAppSettings() {
         try {
             startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
         } catch (_: Exception) {
-            toast("Open Settings, then Apps, then ${io.github.tanay7.photocleaner.Bridge.hostName(this)}, to allow access")
+            toast("Open Settings, then Apps, then ${Bridge.hostName(this)}, to allow access")
         }
     }
 

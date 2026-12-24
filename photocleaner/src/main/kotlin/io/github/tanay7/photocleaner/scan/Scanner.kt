@@ -9,7 +9,8 @@ import android.content.pm.PackageManager
 import android.os.PowerManager
 import android.os.Process
 import android.os.SystemClock
-import io.github.tanay7.photocleaner.Log
+import android.util.Log
+import io.github.tanay7.photocleaner.Bridge
 import io.github.tanay7.photocleaner.Prefs
 import io.github.tanay7.photocleaner.core.Budget
 import io.github.tanay7.photocleaner.core.CopyNames
@@ -103,7 +104,7 @@ class Scanner(
             Analyzer.givesOriginals(ctx.contentResolver, items)
         reading = Analyzer.Reading(ctx.contentResolver, original, Budget(decodeBudget()))
         cache = FeatureCache(ctx)
-        val journalFile = File(io.github.tanay7.photocleaner.Bridge.dataDir(ctx), "in-flight")
+        val journalFile = File(Bridge.dataDir(ctx), "in-flight")
         try {
             val known = cache.load()
             val liveKeys = everything.mapTo(HashSet()) { it.key }

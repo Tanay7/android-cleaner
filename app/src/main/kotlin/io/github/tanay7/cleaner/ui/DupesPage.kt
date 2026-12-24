@@ -86,7 +86,7 @@ class DupesPage(a: MainActivity) : Page(a) {
             if (total > 0) working.set("Comparing files…", "${Fmt.size(f.hashed.get())} of ${Fmt.size(total)} read", f.hashed.get().toFloat() / total) { Jobs.stopDupes() }
             else working.set("Looking for files of the same size…", "${Fmt.count(p.files.get(), "file")} · ${Fmt.size(p.bytes.get())}", -1f) { Jobs.stopDupes() }
         } else if (Jobs.cleaning) {
-            working.set("Deleting copies…", "${Fmt.number(Jobs.cleanDone.toLong())} of ${Fmt.count(Jobs.cleanTotal, "copy", "copies")}",
+            working.set("Cleaning…", "${Fmt.number(Jobs.cleanDone.toLong())} of ${Fmt.count(Jobs.cleanTotal, "item")}",
                 if (Jobs.cleanTotal > 0) Jobs.cleanDone.toFloat() / Jobs.cleanTotal else -1f, null)
         }
     }

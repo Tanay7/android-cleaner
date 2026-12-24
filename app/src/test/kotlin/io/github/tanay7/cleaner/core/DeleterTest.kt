@@ -57,6 +57,14 @@ class DeleterTest {
     }
 
     @Test
+    fun whatTookAFoldersPlaceStays() = TestTree().use { t ->
+        t.file("old.app", 40)
+        val r = Deleter(Guard(listOf(t.root))).delete(listOf(Item(t.path("old.app"), 180, 0, Item.TREE)))
+        assertEquals(1, r.skipped)
+        assertTrue(File(t.path("old.app")).exists())
+    }
+
+    @Test
     fun aFileNextToAProtectedOneGoesAlone() = TestTree().use { t ->
         t.file("x/a.bin", 10)
         t.file("x/sub/b.bin", 10)

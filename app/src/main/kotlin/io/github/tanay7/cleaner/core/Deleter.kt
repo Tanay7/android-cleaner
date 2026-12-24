@@ -75,12 +75,9 @@ class Deleter(
             }
             Item.EMPTY -> if (st.type == Stat.DIR) emptyTree(item.path) else Report(0, 0, 1, emptyList())
             else -> when {
-                keep && st.type == Stat.DIR -> binned(item.path, item.size)
-                keep && st.type == Stat.FILE -> binned(item.path, st.size)
-                st.type == Stat.DIR -> tree(item.path)
-                st.type == Stat.FILE || st.type == Stat.LINK ->
-                    if (File(item.path).delete()) Report(st.size, 1, 0, emptyList()) else Report(0, 0, 0, listOf(item.path))
-                else -> Report(0, 0, 1, emptyList())
+                st.type != Stat.DIR -> Report(0, 0, 1, emptyList()) // something else has taken the folder's place
+                keep -> binned(item.path, item.size)
+                else -> tree(item.path)
             }
         }
     }

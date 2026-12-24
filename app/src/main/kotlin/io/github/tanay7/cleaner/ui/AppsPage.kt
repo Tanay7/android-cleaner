@@ -76,7 +76,7 @@ class AppsPage(a: MainActivity) : Page(a) {
         totals.addView(stats)
         val buttons = Kit.row(a)
         buttons.setPadding(0, dp(12), 0, 0)
-        buttons.addView(Kit.button(a, "Clear all caches", 1) { a.clearAppCaches() })
+        buttons.addView(Kit.button(a, "Clear shared caches", 1) { a.clearAppCaches() })
         buttons.addView(Kit.hspace(a, 8))
         buttons.addView(Kit.chip(a, "System apps", prefs.systemApps) {
             prefs.systemApps = !prefs.systemApps

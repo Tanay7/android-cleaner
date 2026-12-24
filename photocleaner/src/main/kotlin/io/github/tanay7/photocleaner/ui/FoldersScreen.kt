@@ -2,11 +2,12 @@ package io.github.tanay7.photocleaner.ui
 
 import android.app.AlertDialog
 import android.database.ContentObserver
-import android.provider.MediaStore
 import android.content.res.ColorStateList
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.provider.MediaStore
+import android.util.Log
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -20,6 +21,7 @@ import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
+import io.github.tanay7.photocleaner.Bridge
 import io.github.tanay7.photocleaner.MainActivity
 import io.github.tanay7.photocleaner.Prefs
 import io.github.tanay7.photocleaner.R
@@ -226,7 +228,7 @@ class FoldersScreen(act: MainActivity) : Screen(act) {
             val volumes = MediaIndex.volumes(appCtx)
             val tree = FolderTree.build(f) { labels[it] ?: if (it == "external_primary") "Phone" else "SD card" }
             // Files still noted as being read: the last scan didn't end in order (the app was closed or died).
-            val left = !Journal.read(java.io.File(io.github.tanay7.photocleaner.Bridge.dataDir(appCtx), "in-flight")).isEmpty
+            val left = !Journal.read(java.io.File(Bridge.dataDir(appCtx), "in-flight")).isEmpty
             main.post {
                 if (!destroyed) {
                     mounted = volumes
@@ -454,9 +456,9 @@ class FoldersScreen(act: MainActivity) : Screen(act) {
         act.push(ResultsScreen(act, r))
     }
 
-    /** Called with the on-device test's extras: tick [folders] (comma-separated, "*" for all), maybe scan. */
     private var testSince = 0L
 
+    /** Called with the on-device test's extras: tick [folders] (comma-separated, "*" for all), maybe scan. */
     fun testRequest(folders: String?, autoscan: Boolean) {
         testSince = SystemClock.elapsedRealtime()
         if (loading || loadedAt == 0L) {
@@ -474,7 +476,7 @@ class FoldersScreen(act: MainActivity) : Screen(act) {
             val missing = list.filter { w -> w != "*" && folders.none { it.path.equals(w, ignoreCase = true) } }
             if ((match.isEmpty() || missing.isNotEmpty()) && SystemClock.elapsedRealtime() - testSince < 120_000) {
                 // Not indexed yet: wait for the media index to catch up (the observer reloads the list).
-                io.github.tanay7.photocleaner.Log.i("PhotoCleaner", "TEST waiting for folders: $missing")
+                Log.i("PhotoCleaner", "TEST waiting for folders: $missing")
                 pendingTest = wanted to autoscan
                 main.postDelayed(reloadSoon, 3000)
                 return
@@ -556,7 +558,7 @@ class FoldersScreen(act: MainActivity) : Screen(act) {
 
     private fun showAbout() {
         val version = try {
-            io.github.tanay7.photocleaner.Bridge.VERSION + " in " + io.github.tanay7.photocleaner.Bridge.hostName(ctx) + " " +
+            Bridge.VERSION + " in " + Bridge.hostName(ctx) + " " +
                 ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName
         } catch (_: Exception) {
             ""

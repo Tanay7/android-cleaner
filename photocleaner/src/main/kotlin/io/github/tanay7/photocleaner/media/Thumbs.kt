@@ -6,6 +6,7 @@ import android.graphics.ImageDecoder
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.util.LruCache
 import android.util.Size
 import android.widget.ImageView
@@ -40,7 +41,8 @@ object Thumbs {
         exec.execute {
             // Scrolled past already: skip the work.
             if (wanted[view] != key) return@execute
-            val bmp = try {
+            // Asked for twice while it was on its way (a list brought up to date): made once all the same.
+            val bmp = cache.get(key) ?: try {
                 cr.loadThumbnail(uri, Size(px, px), null)
             } catch (_: Throwable) {
                 null       // unreadable, or no memory for it right now: show the placeholder
@@ -95,7 +97,7 @@ object Thumbs {
         try {
             task.run()
         } catch (t: Throwable) {
-            io.github.tanay7.photocleaner.Log.w("PhotoCleaner", "Background task failed", t)
+            Log.w("PhotoCleaner", "Background task failed", t)
         }
     }
 }

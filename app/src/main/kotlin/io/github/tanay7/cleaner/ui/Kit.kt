@@ -54,7 +54,6 @@ object Kit {
 
     fun column(c: Context): LinearLayout = LinearLayout(c).apply { orientation = LinearLayout.VERTICAL }
 
-    fun space(c: Context, h: Int) = View(c).apply { layoutParams = lp(MATCH, dp(c, h)) }
     fun hspace(c: Context, w: Int) = View(c).apply { layoutParams = lp(dp(c, w), 1) }
 
     fun divider(c: Context) = View(c).apply {

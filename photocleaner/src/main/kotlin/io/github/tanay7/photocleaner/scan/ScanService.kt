@@ -13,7 +13,7 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
-import io.github.tanay7.photocleaner.Log
+import android.util.Log
 import io.github.tanay7.photocleaner.MainActivity
 import io.github.tanay7.photocleaner.Prefs
 import io.github.tanay7.photocleaner.R

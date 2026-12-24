@@ -139,8 +139,8 @@ enum class Cat(val title: String, val about: String, val safe: Boolean, val your
 }
 
 /**
- * Something to delete. FILE: one file, only if unchanged since the scan; TREE: a folder and all in it (or a lone file,
- * as it is now); EMPTY: empty folders only.
+ * Something to delete. FILE: one file, only if unchanged since the scan; TREE: a folder and all in it, as it is now;
+ * EMPTY: empty folders only.
  */
 class Item(val path: String, val size: Long, val mtime: Long, val kind: Int = FILE, val note: String = "") {
     val name: String get() = path.substringAfterLast('/')

@@ -13,7 +13,7 @@ import android.provider.Settings
 import io.github.tanay7.cleaner.core.ApkInfo
 
 /** An installed app, with its sizes and last use when usage access allows them (-1 / 0 when not known). */
-class AppRow(val pkg: String, val label: String, val system: Boolean, val version: String, val updated: Long) {
+class AppRow(val pkg: String, val label: String, val system: Boolean, val version: String) {
     var appBytes = -1L
     var dataBytes = -1L
     var cacheBytes = -1L
@@ -51,7 +51,7 @@ object Apps {
             val system = (ai.flags and ApplicationInfo.FLAG_SYSTEM) != 0 && (ai.flags and ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0
             if (system && !withSystem) return null
             val row = AppRow(p.packageName, runCatching { ai.loadLabel(pm).toString() }.getOrDefault(p.packageName), system,
-                p.versionName.orEmpty(), p.lastUpdateTime)
+                p.versionName.orEmpty())
             if (ssm != null) runCatching {
                 val st = ssm.queryStatsForPackage(ai.storageUuid, p.packageName, user)
                 row.appBytes = st.appBytes

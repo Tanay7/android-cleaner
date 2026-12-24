@@ -154,8 +154,8 @@ class JunkPage(a: MainActivity) : Page(a) {
 
     private fun cachesCard(): View = Kit.card(a).apply {
         addView(Kit.header(a, "Apps' own caches"))
-        addView(Kit.text(a, "Apps also keep caches where only Android can reach them. Android can empty all of them at once; apps then load a little slower the first time.", 14f, R.color.text2))
-        addView(Kit.button(a, "Clear all apps' caches", 1) { a.clearAppCaches() }, Kit.margins(a, WRAP, WRAP, 0, 12, 0, 2))
+        addView(Kit.text(a, "Apps also keep caches that only Android can reach. It can empty the ones in shared storage (Android/data) for every app at once. For the others, open an app from the Apps tab and clear its cache there.", 14f, R.color.text2))
+        addView(Kit.button(a, "Clear shared caches", 1) { a.clearAppCaches() }, Kit.margins(a, WRAP, WRAP, 0, 12, 0, 2))
     }
 
     private fun tickOf(f: Found): Int {

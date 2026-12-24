@@ -126,12 +126,14 @@ class FilesPage(a: MainActivity) : Page(a) {
         out.putString("files.path", path)
         out.putBoolean("files.large", large)
         out.putInt("files.sort", sort)
+        out.putStringArrayList("files.ticked", ArrayList(largeTicked))
     }
 
     override fun restore(b: Bundle) {
         path = b.getString("files.path")
         large = b.getBoolean("files.large")
         sort = b.getInt("files.sort", SORT_SIZE)
+        largeTicked += b.getStringArrayList("files.ticked").orEmpty()
     }
 
     /** Where the Files tab starts: the list of volumes, or the phone's storage when there's only that. */

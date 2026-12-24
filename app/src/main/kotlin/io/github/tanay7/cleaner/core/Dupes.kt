@@ -87,7 +87,8 @@ class DupeFinder(
             for ((g, futures) in alike.zip(hashes)) {
                 val copies = if (g.whole) listOf(g.files)
                 else g.files.zip(futures.map { it?.get() }).filter { it.second != null }.groupBy({ it.second }, { it.first }).values
-                for (c in copies) if (c.size > 1) groups += DupeGroup(g.size, orderForKeeping(c))
+                // One changed or deleted while the others were read is a copy no more.
+                for (c in copies) c.filter { it.isStill(Stat.of(it.path)) }.let { if (it.size > 1) groups += DupeGroup(g.size, orderForKeeping(it)) }
             }
         } finally {
             pool.shutdownNow()

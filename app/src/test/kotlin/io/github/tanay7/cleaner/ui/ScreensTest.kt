@@ -174,7 +174,7 @@ class ScreensTest {
         val day = 86_400_000L
         val now = System.currentTimeMillis()
         fun app(pkg: String, label: String, ver: String, app: Long, data: Long, cache: Long, used: Long, system: Boolean = false) =
-            AppRow(pkg, label, system, ver, now - 30 * day).apply { appBytes = app; dataBytes = data; cacheBytes = cache; lastUsed = used }
+            AppRow(pkg, label, system, ver).apply { appBytes = app; dataBytes = data; cacheBytes = cache; lastUsed = used }
         return listOf(
             app("com.whatsapp", "WhatsApp", "2.26.4.71", 180_000_000, 2_400_000_000, 310_000_000, now - 3_600_000),
             app("com.spotify.music", "Spotify", "9.1.10", 140_000_000, 1_900_000_000, 620_000_000, now - day),
@@ -513,6 +513,22 @@ class ScreensTest {
     }
 
     @Test
+    fun largeFilesStayTickedWhenTheScreenIsMadeAgain() {
+        val c = Robolectric.buildActivity(MainActivity::class.java).setup()
+        settle()
+        c.get().openLarge()
+        settle()
+        val box = find(c.get().window.decorView) { it.contentDescription?.startsWith("Not ticked: ") == true }!!
+        val name = box.contentDescription.toString().removePrefix("Not ticked: ")
+        box.performClick()
+        settle()
+        assertNotNull(find(c.get().window.decorView) { it.contentDescription == "Ticked: $name" })
+        c.recreate()
+        settle()
+        assertNotNull(find(c.get().window.decorView) { it.contentDescription == "Ticked: $name" })
+    }
+
+    @Test
     fun oneCleanupAtATime() {
         val a = main()
         settle()
@@ -578,7 +594,7 @@ class ScreensTest {
         // Read without usage access the apps have no sizes: given it, the list is read again however new it is.
         Storage.forceUsage = false
         val a = main()
-        Jobs.apps = listOf(AppRow("com.example.game", "Puzzle Quest", false, "3.2", 0))
+        Jobs.apps = listOf(AppRow("com.example.game", "Puzzle Quest", false, "3.2"))
         a.show(MainActivity.TAB_APPS)
         settle()
         assertEquals("com.example.game", Jobs.apps!!.single().pkg)

@@ -97,6 +97,52 @@ class ScannerTest {
     }
 
     @Test
+    fun thePhoneAndAMemoryCardTogetherGiveWhatEachGivesAlone() = TestTree().use { phone ->
+        TestTree().use { card ->
+            for ((t, n) in listOf(phone to 40, card to 25)) {
+                for (i in 1..n) {
+                    t.file("DCIM/.thumbnails/$i.jpg", 100L + i)
+                    t.file("Folder $i/Sub/debug.log", 10L + i)
+                    t.file("Folder $i/movie.mkv", 5000L + i)
+                }
+                t.file("com.removed.app/data.bin", 300)
+                t.folder("EmptyA/EmptyB")
+            }
+            fun scan(vararg on: TestTree) = Scanner(on.map { it.volume() }, Guard(on.map { it.root }), null, null, setOf("com.installed.app"), { null },
+                Scanner.Options(largeMin = 1000, now = phone.now)).run()
+            fun items(vararg of: Snapshot) = of.flatMap { s -> s.found.flatMap { f -> f.items.map { Triple(f.cat, it.path, it.size) } } }.toSet()
+            fun folders(vararg of: Snapshot) = of.flatMap { s -> s.dirs.map { it.key to it.value.total } }.toSet()
+            val both = scan(phone, card)
+            val one = scan(phone)
+            val other = scan(card)
+            assertEquals(65, both.of(Cat.THUMBS)!!.items.size)
+            assertEquals(items(one, other), items(both))
+            assertEquals(folders(one, other), folders(both))
+            assertEquals((one.large + other.large).map { it.path }.toSet(), both.large.map { it.path }.toSet())
+        }
+    }
+
+    @Test
+    fun aLeftoverThatIsOneFileIsAFile() = TestTree().use { t ->
+        val clutter = Clutter.parse(sequenceOf("gone_log.txt\t\tcom.gone.one", "Data/gone.log\t\tcom.gone.two"))
+        t.file("gone_log.txt", 40, daysAgo = 5)
+        t.file("Data/gone.log", 30, daysAgo = 5) // a log as well: listed once
+        val s = scan(t, clutter = clutter)
+        assertEquals(setOf(t.path("gone_log.txt"), t.path("Data/gone.log")), s.paths(Cat.LEFTOVERS))
+        assertNull(s.of(Cat.LOGS))
+        for (i in s.of(Cat.LEFTOVERS)!!.items) {
+            assertEquals(Item.FILE, i.kind)
+            assertTrue(i.isStill(Stat.of(i.path)))
+        }
+        // Like any other file, it stays if it was written to since.
+        File(t.path("gone_log.txt")).appendText("more")
+        val r = Deleter(Guard(listOf(t.root))).delete(s.of(Cat.LEFTOVERS)!!.items)
+        assertEquals(30L, r.freed)
+        assertEquals(1, r.skipped)
+        assertTrue(File(t.path("gone_log.txt")).exists())
+    }
+
+    @Test
     fun anInstalledAppsFolderIsNeverALeftoverWhateverAMarkerSays() = TestTree().use { t ->
         // The database names an old owner for the folder of an installed app, and an installed owner for the folder
         // of a removed one: either way, a folder an installed app has stays.

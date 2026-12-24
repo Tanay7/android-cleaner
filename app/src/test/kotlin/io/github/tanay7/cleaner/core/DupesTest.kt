@@ -26,6 +26,17 @@ class DupesTest {
     }
 
     @Test
+    fun copiesOnThePhoneAndAMemoryCardAreFound() = TestTree().use { phone ->
+        TestTree().use { card ->
+            val data = Random(10).nextBytes(60_000)
+            phone.bytes("DCIM/Camera/a.jpg", data, daysAgo = 5)
+            card.bytes("Backup/a.jpg", data, daysAgo = 1)
+            val r = DupeFinder(listOf(phone.volume(), card.volume()), Guard(listOf(phone.root, card.root)), 1).run()
+            assertEquals(listOf(phone.path("DCIM/Camera/a.jpg"), card.path("Backup/a.jpg")), r.groups.single().files.map { it.path })
+        }
+    }
+
+    @Test
     fun aDifferenceOutsideTheSamplesIsStillFound() = TestTree().use { t ->
         val a = Random(3).nextBytes(200_000)
         val b = a.copyOf().also { it[60_000] = (it[60_000] + 1).toByte() }
@@ -67,6 +78,24 @@ class DupesTest {
         assertEquals("another that stays will do", 1, g.deletable(setOf(t.path("Download/a.jpg"))).size)
         kept.delete()
         assertTrue("the one that stays is gone", g.deletable(copies).isEmpty())
+    }
+
+    @Test
+    fun aCopyDeletedWhileTheOthersAreReadIsntListed() = TestTree().use { t ->
+        // Two big files (no blocks on the disk) that take a while to read, and two small ones, read whole as the sample.
+        for (rel in listOf("a/big.bin", "b/big.bin")) java.io.RandomAccessFile(t.file(rel, 1), "rw").use { it.setLength(400_000_000) }
+        val data = Random(9).nextBytes(40_000)
+        t.bytes("a/small.bin", data)
+        val going = t.bytes("b/small.bin", data)
+        val finder = DupeFinder(listOf(t.volume()), Guard(listOf(t.root)), 1)
+        val deletes = kotlin.concurrent.thread {
+            // The first bytes counted are the small ones': found alike by now, with the big ones still to be read.
+            while (finder.hashed.get() == 0L) Thread.sleep(1)
+            going.delete()
+        }
+        val r = finder.run()
+        deletes.join()
+        assertEquals(listOf(400_000_000L), r.groups.map { it.size })
     }
 
     @Test

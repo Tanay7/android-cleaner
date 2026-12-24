@@ -9,7 +9,7 @@ import io.github.tanay7.photocleaner.scan.ScanOptions
  * the results, the files to read one at a time after the app died, and the questions already asked.
  */
 object Prefs {
-    private fun sp(ctx: Context): SharedPreferences = ctx.getSharedPreferences(io.github.tanay7.photocleaner.Bridge.PREFS, Context.MODE_PRIVATE)
+    private fun sp(ctx: Context): SharedPreferences = ctx.getSharedPreferences(Bridge.PREFS, Context.MODE_PRIVATE)
 
     /** The selected folders, or null if the user never chose. */
     fun selection(ctx: Context): Set<String>? = sp(ctx).getStringSet("selected", null)?.toHashSet()
