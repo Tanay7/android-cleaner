@@ -59,6 +59,7 @@ The screen tests draw every screen, in Kraft paper, Walnut and Mint, and the the
 | Ask to delete apps | Android's own uninstall dialog |
 | Run at startup | Only so an automatic cleanup you turned on stays scheduled after the phone restarts |
 | Photos and videos (Photo Cleaner only) | Asked for when you tap Allow access in Photo Cleaner, to list and compare your photos and videos (with their original bytes, not copies with the place a photo was taken blanked out) |
+| Work in the background and keep the phone awake (Photo Cleaner only) | Only while a photo scan you started is running, so it finishes with the screen off |
 | Notifications (Photo Cleaner only) | Asked for once, before the first photo scan, to show its progress while the app is closed |
 
 ## Building
