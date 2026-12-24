@@ -8,7 +8,9 @@
 #      that the junk is gone and everything else is still there
 #   4. Duplicates: find the identical pair, delete the ticked copy, check exactly one is left and the
 #      other waits in the bin, then Undo and check both are back
-#   5. every tab, Settings and the dark theme, then GUI exploration with monkey, with rotation
+#   5. every tab, Settings and the dark theme
+#   6. install the app over itself, as an update is, and check that the look chosen is still there
+#   7. GUI exploration with monkey, with rotation
 # Fails if a check fails, or the app crashes or stops responding (ANR) at any point.
 # shellcheck disable=SC2015  # "check && ok ... || fail ...": ok only prints, so it never fails
 set -u
@@ -162,6 +164,13 @@ python3 "$HERE/ui.py" '^Walnut · Cerulean$' >/dev/null && ok "an accent picked 
 shot 7-settings-walnut
 adb shell input keyevent KEYCODE_BACK && sleep 1
 tap '^Home$' && sleep 1 && shot 8-home-walnut
+
+# -- installed over itself, as an update is -------------------------------------------------------
+adb install -r "$APK" >/dev/null 2>&1 && ok "installed over itself" || fail "couldn't install the app over itself"
+adb shell am start -W -n $PKG/.ui.MainActivity </dev/null | grep TotalTime
+waitfor '^Settings$' 60 && tap '^Settings$' && sleep 1
+python3 "$HERE/ui.py" '^Walnut · Cerulean$' >/dev/null && ok "the look chosen before the update is still there" || fail "the update lost the look"
+adb shell input keyevent KEYCODE_BACK && sleep 1
 
 # -- GUI exploration ------------------------------------------------------------------------------
 # No system keys: Home would send the app away while monkey refuses to let the launcher in.

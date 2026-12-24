@@ -70,7 +70,7 @@ You need JDK 21 and the Android SDK (platform 37).
 ./gradlew testDebugUnitTest lintDebug assembleRelease
 ```
 
-The tests run the real scanner, deleter and duplicate finder on temporary folders. They also open every screen under Robolectric on a phone filled with fake files, draw it to `docs/screenshots`, and run a clean through the real buttons and confirm dialog. CI runs the same build, then installs the APK on Android 16 and 17 emulators, cleans real junk there, checks that only junk went, and explores the app with monkey.
+The tests run the real scanner, deleter and duplicate finder on temporary folders. They also open every screen under Robolectric on a phone filled with fake files, draw it to `docs/screenshots`, and run a clean through the real buttons and confirm dialog. Others check that what an older version (or a damaged file) left in the app's settings and fingerprints is carried over or started again. CI runs the same build, then installs the APK on Android 16 and 17 emulators, cleans real junk there, checks that only junk went, installs the app over itself as an update would, and explores it with monkey.
 
 The APK is signed with a committed key, so new builds install over old ones. That key is only meant for sideloading: sign with your own key before publishing the app in a store.
 
