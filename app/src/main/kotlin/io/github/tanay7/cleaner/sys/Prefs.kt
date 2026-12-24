@@ -67,6 +67,11 @@ class Prefs(context: Context) {
         get() = p.getLong("autoFreed", 0)
         set(v) = p.edit().putLong("autoFreed", v).apply()
 
+    /** How full the phone was when the app last asked, {total, free} bytes: shown until Android says it anew. */
+    var space: LongArray?
+        get() = p.getLong("spaceTotal", 0).takeIf { it > 0 }?.let { longArrayOf(it, p.getLong("spaceFree", 0)) }
+        set(v) = p.edit().putLong("spaceTotal", v?.get(0) ?: 0).putLong("spaceFree", v?.get(1) ?: 0).apply()
+
     /** Space freed by this app, in all. */
     var freedTotal: Long
         get() = p.getLong("freedTotal", 0)

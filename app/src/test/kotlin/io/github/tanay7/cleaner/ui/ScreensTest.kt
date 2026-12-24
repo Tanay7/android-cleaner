@@ -19,6 +19,7 @@ import io.github.tanay7.cleaner.core.Clutter
 import io.github.tanay7.cleaner.core.DupeFinder
 import io.github.tanay7.cleaner.core.DupeGroup
 import io.github.tanay7.cleaner.core.DupeResult
+import io.github.tanay7.cleaner.core.Fmt
 import io.github.tanay7.cleaner.core.Guard
 import io.github.tanay7.cleaner.core.Item
 import io.github.tanay7.cleaner.core.Scanner
@@ -486,6 +487,31 @@ class ScreensTest {
         Prefs(ctx).autoDays = 0
         AutoClean.schedule(ctx)
         assertNull(js.getPendingJob(AutoClean.JOB_ID))
+    }
+
+    @Test
+    fun homeFollowsHowFullThePhoneIs() {
+        fun words(a: MainActivity, s: String) = find(a.pageOf(MainActivity.TAB_HOME).view()) { it is android.widget.TextView && it.text.toString() == s }
+        val files = Jobs.snapshot!!.dirs.getValue(t.volume().path).total
+        val a = main()
+        settle()
+        assertNotNull(words(a, "${Fmt.size(158_600_000_000)} used"))
+        assertNotNull(words(a, Fmt.size(158_600_000_000 - files)))
+        // 60 GB freed elsewhere: back on Home, the top and the card below it both say so.
+        Storage.forceSpace = longArrayOf(256_000_000_000, 157_400_000_000)
+        a.show(MainActivity.TAB_HOME)
+        settle()
+        assertNotNull(words(a, "${Fmt.size(98_600_000_000)} used"))
+        assertNotNull("the card too", words(a, Fmt.size(98_600_000_000 - files)))
+        assertNull(words(a, Fmt.size(158_600_000_000 - files)))
+        // A new start shows what was known last until Android answers…
+        Storage.forceSpace = longArrayOf(0, 0)
+        assertNotNull(words(main(), "${Fmt.size(98_600_000_000)} used"))
+        // …and with nothing known yet, no made-up zero.
+        ctx.getSharedPreferences("cleaner", Context.MODE_PRIVATE).edit().clear().commit()
+        val first = main()
+        settle()
+        assertNull(words(first, "${Fmt.size(0)} used"))
     }
 
     @Test

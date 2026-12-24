@@ -31,8 +31,9 @@ class HomePage(a: MainActivity) : Page(a) {
     private var built: Any? = null
     private val prefs = Prefs(a)
     private var stateFor: Any? = null
-    private var space: LongArray? = null
+    private var space: LongArray? = prefs.space
     private var spaceAt = 0L
+    private var cardsSpace = ""
 
     override fun title() = "Lean Cleaner"
 
@@ -96,41 +97,47 @@ class HomePage(a: MainActivity) : Page(a) {
         stateFor = null
     }
 
-    /** {total, free}. Android takes a while to say how full it is: after the first time it's asked off the main thread. */
-    private fun space(): LongArray {
+    /**
+     * {total, free}: as the app last knew it, until Android says it anew; null the very first time. Android takes a while
+     * to say how full it is, so it's never asked on the main thread, and not more than once a second while a job
+     * refreshes the screen.
+     */
+    private fun space(): LongArray? {
         val now = SystemClock.elapsedRealtime()
-        val known = space
-        if (known == null) {
-            spaceAt = now
-            return Storage.space(a).also { space = it }
-        }
-        // Not more than once a second while a job refreshes the screen.
-        if (now - spaceAt > 1000) {
+        if (spaceAt == 0L || now - spaceAt > 1000) {
             spaceAt = now
             val app = a.applicationContext
             Bg.run({ Storage.space(app) }) { s ->
-                if (s != null && !s.contentEquals(space)) {
+                if (s == null || s[0] <= 0) return@run
+                // Kept for the next start; once a job is done, not every second while it runs.
+                if (!Jobs.scanning && !Jobs.cleaning) prefs.space = s
+                if (!s.contentEquals(space)) {
                     space = s
                     refresh()
                 }
             }
         }
-        return known
+        return space
     }
 
     override fun refresh() {
         view()
         heroState()
         val space = space()
-        val total = space[0]
-        val usedBytes = (space[0] - space[1]).coerceAtLeast(0)
-        ring.set(if (total > 0) usedBytes.toFloat() / total else 0f, Fmt.percent(usedBytes, total), "used")
-        Kit.show(used, "${Fmt.size(usedBytes)} used")
-        Kit.show(of, "of ${Fmt.size(total)} · ${Fmt.size(space[1])} free")
+        val total = space?.get(0) ?: 0L
+        val free = space?.get(1) ?: 0L
+        val usedBytes = (total - free).coerceAtLeast(0)
+        if (total > 0) {
+            ring.set(usedBytes.toFloat() / total, Fmt.percent(usedBytes, total), "used")
+            Kit.show(used, "${Fmt.size(usedBytes)} used")
+            Kit.show(of, "of ${Fmt.size(total)} · ${Fmt.size(free)} free")
+        }
 
-        // The cards below change only when there's something new to show.
+        // The cards below are made again only when there's something new to show (a card replaced under your finger
+        // never hears it lift): how full the phone is counts as it's written, and not while a scan or a cleanup runs.
         val snap = Jobs.snapshot
-        val key = listOf(snap, Jobs.dupes, Jobs.apps?.size, prefs.freedTotal, prefs.autoLast)
+        if (!Jobs.scanning && !Jobs.cleaning) cardsSpace = "${Fmt.size(total)} ${Fmt.size(usedBytes)}"
+        val key = listOf(snap, Jobs.dupes, Jobs.apps?.size, prefs.freedTotal, prefs.autoLast, cardsSpace)
         if (key != built) {
             built = key
             rest.removeAllViews()
